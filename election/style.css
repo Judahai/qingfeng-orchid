@@ -3270,3 +3270,6 @@ body.person-card-open {
 #regions { scroll-margin-top: 80px; padding-bottom: 32px; }
 
 .footer .footer-return-link { color: rgba(255, 255, 255, 0.8); border-color: rgba(255, 255, 255, 0.35); }
+
+/* 五個連結時，第三個佔整排，兩支電話並排 */
+@media (max-width: 768px) { .footer .footer-links a:nth-child(3):nth-last-child(3) { grid-column: 1 / -1; } }
