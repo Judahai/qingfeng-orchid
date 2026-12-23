@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/yunlin-funeral/style.css?v=2">
+  <link rel="stylesheet" href="/yunlin-funeral/style.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -225,37 +225,6 @@
       else if (href.startsWith('https://line.me/')) gtag('event', 'click_line');
     });
   </script>
-  <script>
-    // 一次只顯示一步；沒有 JavaScript 時整頁照順序往下讀
-    (function () {
-      const all = [...document.querySelectorAll('.guide-step')];
-      document.body.classList.add('guide-on');
-      function show(focus) {
-        const now = all.find(s => '#' + s.id === location.hash) || all[0];
-        all.forEach(s => { s.hidden = s !== now; });
-        if (focus) {
-          document.querySelector('.guide').scrollIntoView();
-          now.querySelector('h1, h2').focus({ preventScroll: true });
-        }
-      }
-      window.addEventListener('hashchange', () => show(true));
-      show(false);
-      const box = document.querySelector('.guide-date');
-      box.hidden = false;
-      document.getElementById('died').addEventListener('input', e => {
-        const [y, m, d] = e.target.value.split('-').map(Number);
-        document.querySelectorAll('.guide-dl b').forEach(b => {
-          if (!y || y < 1900) { b.textContent = ''; return; }
-          let t;
-          if (b.dataset.days) t = new Date(y, m - 1, d + Number(b.dataset.days) - 1);
-          else {
-            const end = m - 1 + Number(b.dataset.months);
-            t = new Date(y, end, Math.min(d, new Date(y, end + 1, 0).getDate()) - 1);
-          }
-          b.textContent = '最晚 ' + t.getFullYear() + ' 年 ' + (t.getMonth() + 1) + ' 月 ' + t.getDate() + ' 日';
-        });
-      });
-    })();
-  </script>
+  <script src="/guide.js?v=1"></script>
 </body>
 </html>

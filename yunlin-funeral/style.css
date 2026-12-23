@@ -567,3 +567,13 @@ footer a {
 .guide-nav a:not(.button) { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
 .guide-foot { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 20px 0 56px; color: var(--muted); }
 @media (max-width: 760px) { .guide { padding-top: 32px; } .guide-nav { flex-direction: column-reverse; align-items: stretch; text-align: center; } .guide-nav a:not(.button) { justify-content: center; } }
+
+/* 喜事流程：酒紅與金 */
+.guide-joy .guide-bar .on { background: #8a1c34; }
+.guide-joy .guide .button-primary, .guide-joy .guide .button-dark { background: #8a1c34; }
+.guide-joy .guide .button-line { border-color: #8a1c34; color: #8a1c34; }
+.guide-joy .guide h1, .guide-joy .guide h2, .guide-joy .guide-pick strong { color: #6d1426; }
+.guide-dl a { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; color: var(--muted); }
+.guide-card { margin: 0 0 18px; padding: 18px 20px; display: grid; grid-template-columns: 3.4em 1fr; gap: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.guide-card dt { color: var(--muted); }
+.guide-card dd { margin: 0; font-family: "Noto Serif TC", serif; font-size: 1.15rem; font-weight: 700; }

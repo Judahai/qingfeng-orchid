@@ -369,6 +369,8 @@
 
             // 綁定事件
             elCategory.addEventListener('change', updateSubCategory);
+            const wanted = new URLSearchParams(location.search).get('type');
+            if (Object.hasOwn(subCategoryOptions, wanted)) elCategory.value = wanted;
             elSubCategory.addEventListener('change', updateUI);
             elReceiver.addEventListener('input', updateUI);
             elSender.addEventListener('input', updateUI);
