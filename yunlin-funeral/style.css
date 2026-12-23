@@ -600,8 +600,24 @@ body:has(.guide-hero) { overflow-x: clip; }
 .hero-gift::after { background-image: url('../images/site/occasion-opening.jpg'); background-position: center 24%; background-size: cover; mix-blend-mode: lighten; }
 .hero-temple { background: linear-gradient(#470b19, #8a1f37); }
 .hero-temple::after { width: min(64%, 860px); background: url('../images/temples/hero.svg') center bottom / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
-.hero-quiet::after { background-position: 30% 24%; background-size: 155%; }
-.hero-venue::after { background-image: url('../images/site/white-wide.jpg'); background-position: center; background-size: cover; }
+.guide-card span { font-family: "Noto Serif TC", serif; font-weight: 700; letter-spacing: .08em; }
+.guide-card div:nth-child(2) span { font-weight: 900; line-height: 1.1; }
+.hero-card.guide-card { position: absolute; z-index: 1; left: max(56%, calc(50% + 40px)); top: 50%; width: 178px; margin: 0; padding: 24px 20px; transform: translateY(-50%) rotate(-3deg); box-shadow: 0 18px 40px rgba(30, 4, 10, .55); }
+.hero-card div:nth-child(2) span { font-size: 2.35rem; }
+.hero-card span { font-size: .8rem; }
+.hero-quiet { background: #f1e8d8; color: var(--text); }
+.hero-quiet::after { width: min(50%, 620px); background: url('../images/site/orchid-line.svg') right center / contain no-repeat; -webkit-mask-image: none; mask-image: none; }
+.guide .hero-quiet h1.hero-title, .guide .guide-hero.hero-quiet h1 { color: #3a261c; }
+.guide .guide-hero.hero-quiet .hero-lead { color: #5c4a3c; }
+.hero-venue::after { display: none; }
+.hero-venue .qf-map { position: absolute; right: max(20px, calc(50% - 540px)); top: 50%; height: calc(100% - 36px); width: auto; max-width: 48%; transform: translateY(-50%); }
+.qf-map text { font: 500 21px "Noto Sans TC", sans-serif; fill: #f6ecda; stroke: #1f1613; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+.qf-map .river { fill: none; stroke: #3a2b24; stroke-width: 13; }
+.qf-map .way { fill: none; stroke: #b8934f; stroke-width: 1.7; }
+.qf-map .dot, .qf-map .home { fill: #e6c47c; }
+.qf-map .ring { fill: none; stroke: #e6c47c; stroke-width: 2; }
+.qf-map .here { font: 700 34px "Noto Serif TC", serif; fill: #e6c47c; }
+.qf-map .tip { font-size: 19px; fill: #e6c47c; }
 @media (min-width: 761px) and (max-width: 980px) { .guide-pics.guide-pics.guide-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .guide-pics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .guide-pics:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -620,6 +636,7 @@ body:has(.guide-hero) { overflow-x: clip; }
   .guide-on .guide:has(#start:not([hidden])), .guide-on:has(#start:not([hidden])) .guide-foot { width: min(1080px, calc(100% - 40px)); }
   .guide-pick:not(.guide-pics) { grid-template-columns: 1fr 1fr; }
   .hero .hero-lead { max-width: 25em; }
+  .guide .hero-temple .hero-lead { max-width: 19em; }
   .guide-hero .hero-inner { width: min(1080px, calc(100% - 40px)); }
   .guide-art { float: right; width: 300px; margin: 0 0 18px 30px; }
   .guide-step h3, .guide-step .guide-nav { clear: both; }
@@ -631,8 +648,14 @@ body:has(.guide-hero) { overflow-x: clip; }
   .hero-gift::after { background-position: center 20%; }
   .hero-temple { background: linear-gradient(#470b19, #7d1a31 230px, #5a0f1f 300px); }
   .hero-temple::after { width: 100%; height: 252px; background-size: auto 100%; -webkit-mask-image: none; mask-image: none; }
-  .hero-quiet::after { background-size: 165%; }
-  .hero-venue::after { background-position: center; background-size: cover; }
+  .hero-quiet::after { width: 100%; height: 246px; background-position: center 26px; background-size: min(88%, 340px) auto; }
+  .hero-card.guide-card { left: auto; right: 22px; top: 34px; width: 124px; padding: 18px 15px; transform: rotate(3deg); }
+  .hero-card.guide-card::before { inset: 7px; outline-offset: -4px; }
+  .hero-card div:nth-child(2) span { font-size: 1.62rem; }
+  .hero-card span { font-size: .6rem; }
+  .hero.hero-venue { display: flex; flex-direction: column-reverse; }
+  .hero.hero-venue .hero-inner { padding-top: 8px; }
+  .hero-venue .qf-map { position: static; width: min(100% - 24px, 430px); max-width: none; height: auto; margin: 10px auto 0; transform: none; }
   .guide-pics, .guide-pics:has(> :nth-child(5):last-child) { grid-template-columns: 1fr; gap: 12px; }
   .guide-pics a { position: relative; align-content: center; min-height: 108px; padding: 14px 12px 14px 134px; }
   .guide-pics img { position: absolute; inset: 0 auto 0 0; width: 118px; height: 100%; margin: 0; aspect-ratio: auto; }

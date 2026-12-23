@@ -3274,3 +3274,10 @@ body.person-card-open {
 
 /* 五個連結時，第三個佔整排，兩支電話並排 */
 @media (max-width: 768px) { .footer .footer-links a:nth-child(3):nth-last-child(3) { grid-column: 1 / -1; } }
+
+/* 首屏：忙的人，一則 LINE 就好 */
+.hero-elected .hero-desc { margin-bottom: 22px; }
+.hero-line.btn-line-solid { display: flex; width: fit-content; min-height: 50px; margin-bottom: 34px; font-size: 1rem; background: #e3c27c; color: #4a0c18; }
+.hero-line.btn-line-solid:hover { background: #f0d596; color: #4a0c18; }
+.hero-find { margin: 30px 0 12px; color: rgba(255, 255, 255, .82); }
+@media (max-width: 768px) { .hero-line.btn-line-solid { margin-inline: auto; } }

@@ -73,6 +73,14 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .page-joy .page-header { background: var(--berry-deep); }
 .page-joy { --header-photo: url('images/site/occasion-opening.jpg'); }
 .page-info { --header-photo: url('images/site/occasion-temple.jpg'); }
+/* 寫卡片的頁面：開頭放卡片，不放花 */
+.tool-page .page-header::before { display: none; }
+.page-header img { display: none; }
+@media (max-width: 768px) {
+    .page-header img { display: block; position: absolute; right: 18px; top: 40px; width: 104px; height: auto; transform: rotate(4deg); box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+    .tool-page .page-header h1 { max-width: 7em; }
+    .tool-page .page-header p { max-width: calc(100% - 128px); }
+}
 
 /* ---------- 產生器頁 ---------- */
 @media (max-width: 768px) { body.tool-page { padding-top: 0; } }

@@ -17,6 +17,9 @@
     <link rel="canonical" href="https://chingfeng.tw/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_TW">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:site_name" content="慶豐蘭園">
     <meta property="og:title" content="雲林蘭花禮專送｜告別式、開幕蝴蝶蘭｜北港慶豐蘭園">
     <meta property="og:description" content="北港在地 26 年蘭園，告別式、開幕、喬遷蝴蝶蘭 NT$3,500 起，雲林、嘉義免運，台北到高雄可送。落款與輓詞不會寫，我們幫您確認。">
@@ -44,6 +47,7 @@
       "@id": "https://chingfeng.tw/#business",
       "name": "慶豐蘭園",
       "url": "https://chingfeng.tw/",
+      "logo": "https://chingfeng.tw/icon-512.png",
       "description": "雲林北港蝴蝶蘭園，提供告別式、開幕、喬遷與廟宇聖誕蘭花禮，雲林嘉義專人配送。",
       "image": "https://chingfeng.tw/images/og-orchid.jpg",
       "telephone": "+886-988-811-607",
@@ -123,7 +127,7 @@
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="theme.css?v=6">
+    <link rel="stylesheet" href="theme.css?v=7">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -143,6 +147,7 @@
         .home-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
         .hero-copy { position: relative; min-height: min(76vh, 680px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 64px 0; }
         .hero-copy h1 { font-size: 1.05rem; font-weight: 500; letter-spacing: .06em; color: var(--brass-light); max-width: none; }
+        .hero-copy h1 span { display: inline-block; }
         .hero-copy .headline { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.24; margin: 14px 0 20px; }
         .hero-copy .lead { max-width: 25em; color: rgba(255, 255, 255, .84); font-size: 1.06rem; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; max-width: none; }
@@ -216,6 +221,22 @@
         .invite .urgent a, .more a { color: var(--cocoa); font-weight: 700; text-underline-offset: 5px; padding: 10px 0; }
         .more { text-align: center; margin-top: 28px; }
 
+        /* 我們在北港 */
+        .local .wrap { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 32px 64px; align-items: center; }
+        .local h2 { color: var(--cocoa); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.35; margin-bottom: 16px; }
+        .local dl { margin-top: 26px; }
+        .local dl div { padding: 14px 0; border-top: 1px solid rgba(74, 48, 32, .18); }
+        .local dt { font-family: var(--serif); font-weight: 700; color: var(--berry); font-size: 1.12rem; }
+        .local dd { margin: 2px 0 0; color: var(--ink-soft); }
+        .qf-map { display: block; width: 100%; height: auto; }
+        .qf-map text { font-size: 21px; font-weight: 500; fill: var(--cocoa); stroke: var(--paper); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+        .qf-map .river { fill: none; stroke: #dccba8; stroke-width: 13; }
+        .qf-map .way { fill: none; stroke: #b08d4a; stroke-width: 1.7; }
+        .qf-map .dot, .qf-map .home { fill: var(--berry); }
+        .qf-map .ring { fill: none; stroke: var(--berry); stroke-width: 2; }
+        .qf-map .here { font-family: var(--serif); font-size: 34px; font-weight: 700; fill: var(--berry); }
+        .qf-map .county { font-family: var(--serif); font-size: 44px; fill: #cdb98f; stroke: none; }
+
         /* 小遊戲 */
         .game { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-deep); border-radius: 4px; overflow: hidden; margin-bottom: 88px; }
         .game img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -247,7 +268,7 @@
             .promise span { font-size: .8rem; }
             .section { padding: 60px 0; }
             .occasions { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
-            .paths { grid-template-columns: 1fr; }
+            .paths, .local .wrap { grid-template-columns: 1fr; }
             .paths-title { margin-top: 48px; }
             .path { min-height: 300px; padding: 26px 22px; }
             .products { grid-template-columns: 1fr; }
@@ -271,9 +292,9 @@
             <img src="images/site/hero.jpg" srcset="images/site/hero-800.jpg 800w, images/site/hero.jpg 1448w" sizes="(max-width: 768px) 134vw, 70vw" alt="慶豐蘭園的白色與紫紅色多梗蝴蝶蘭盆花" width="1448" height="1086" fetchpriority="high">
         </picture>
         <div class="wrap hero-copy">
-            <h1>雲林・嘉義蘭花禮免運，台北到高雄可送</h1>
-            <p class="headline">人到不了，<br>讓花代替您到</p>
-            <p class="lead">無論是莊重的喪禮致哀，還是體面的開幕祝賀，每一次送花，都是一份不能出錯的心意。</p>
+            <h1><span>北港蘭園直送，</span><span>雲林・嘉義免運，</span><span>台北到高雄可送</span></h1>
+            <p class="headline">您還沒到，<br>花已經在了</p>
+            <p class="lead">會到場的，一進門就看見自己的名字。到不了的，花先替您站在那裡。</p>
             <div class="hero-actions">
                 <a href="https://line.me/R/ti/p/%40775yvfxq" class="btn btn-line" target="_blank" rel="noopener">LINE 詢問訂花</a>
                 <a href="#catalog-section" class="btn btn-light">看款式與價格</a>
@@ -383,6 +404,21 @@
                 </a>
             </div>
             <p class="more"><a href="index-v2.html">看全部款式（含 $10,000 頂級款）</a></p>
+        </div>
+    </section>
+
+    <section class="section local" id="beigang">
+        <div class="wrap">
+            <div>
+                <h2>找北港花店送花？<br>我們的蘭園就在北港</h2>
+                <p>蘭花在自己的園裡養、自己組盆，再從北港直接送出去。</p>
+                <dl>
+                    <div><dt>雲林免運</dt><dd>北港、水林、口湖、四湖、元長、土庫、虎尾、斗六、西螺和其他鄉鎮</dd></div>
+                    <div><dt>嘉義免運</dt><dd>新港、六腳、朴子、民雄、大林、水上、嘉義市和其他鄉鎮</dd></div>
+                    <div><dt>更遠的地方</dt><dd>台北到高雄都能送，運費依距離報價</dd></div>
+                </dl>
+            </div>
+            <svg class="qf-map map-home" viewBox="0 0 560 570" role="img" aria-label="地圖示意：花從北港送到雲林和嘉義各鄉鎮"><path class="river" d="M750 309C715 296 595 250 542 235C490 220 465 219 433 218C400 217 375 219 347 229C319 238 284 260 265 275C245 290 238 305 229 319C220 333 222 348 211 359C200 371 182 382 165 388C147 395 128 396 104 399C79 402 59 405 18 406C-22 407 -114 406 -140 406"/><text class="county" x="60" y="120">雲林</text><text class="county" x="432" y="556">嘉義</text><path class="way" d="M204 342Q166 333 129 346"/><path class="way" d="M204 342Q134 315 61 329"/><path class="way" d="M204 342Q168 287 110 259"/><path class="way" d="M204 342Q196 291 216 243"/><path class="way" d="M204 342Q239 258 313 205"/><path class="way" d="M204 342Q258 231 362 165"/><path class="way" d="M204 342Q325 210 497 161"/><path class="way" d="M204 342Q260 166 400 45"/><path class="way" d="M204 342Q236 349 260 372"/><path class="way" d="M204 342Q181 394 189 450"/><path class="way" d="M204 342Q150 406 137 488"/><path class="way" d="M204 342Q285 336 357 374"/><path class="way" d="M204 342Q291 296 390 303"/><path class="way" d="M204 342Q289 423 321 537"/><path class="way" d="M204 342Q311 380 383 468"/><circle class="dot" cx="129" cy="346" r="5"/><text x="129" y="376" text-anchor="middle">水林</text><circle class="dot" cx="61" cy="329" r="5"/><text x="61" y="359" text-anchor="middle">口湖</text><circle class="dot" cx="110" cy="259" r="5"/><text x="110" y="244" text-anchor="middle">四湖</text><circle class="dot" cx="216" cy="243" r="5"/><text x="216" y="228" text-anchor="middle">元長</text><circle class="dot" cx="313" cy="205" r="5"/><text x="300" y="212" text-anchor="end">土庫</text><circle class="dot" cx="362" cy="165" r="5"/><text x="375" y="172" text-anchor="start">虎尾</text><circle class="dot" cx="497" cy="161" r="5"/><text x="497" y="191" text-anchor="middle">斗六</text><circle class="dot" cx="400" cy="45" r="5"/><text x="387" y="52" text-anchor="end">西螺</text><circle class="dot" cx="260" cy="372" r="5"/><text x="273" y="379" text-anchor="start">新港</text><circle class="dot" cx="189" cy="450" r="5"/><text x="202" y="457" text-anchor="start">六腳</text><circle class="dot" cx="137" cy="488" r="5"/><text x="137" y="518" text-anchor="middle">朴子</text><circle class="dot" cx="357" cy="374" r="5"/><text x="370" y="381" text-anchor="start">民雄</text><circle class="dot" cx="390" cy="303" r="5"/><text x="403" y="310" text-anchor="start">大林</text><circle class="dot" cx="321" cy="537" r="5"/><text x="321" y="567" text-anchor="middle">水上</text><circle class="dot" cx="383" cy="468" r="5"/><text x="383" y="498" text-anchor="middle">嘉義市</text><circle class="ring" cx="204" cy="342" r="17"/><circle class="home" cx="204" cy="342" r="9"/><text class="here" x="158" y="324" text-anchor="middle">北港</text></svg>
         </div>
     </section>
 
