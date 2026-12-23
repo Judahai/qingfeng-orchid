@@ -3281,3 +3281,5 @@ body.person-card-open {
 .hero-line.btn-line-solid:hover { background: #f0d596; color: #4a0c18; }
 .hero-find { margin: 30px 0 12px; color: rgba(255, 255, 255, .82); }
 @media (max-width: 768px) { .hero-line.btn-line-solid { margin-inline: auto; } }
+
+.event-poster-brand span { color: #5b6057; }
