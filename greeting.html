@@ -158,7 +158,7 @@
     </style>
     <!-- 引入 html2canvas 用於產圖 -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="stylesheet" href="theme.css?v=4">
+    <link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body class="page-joy tool-page">
 
@@ -239,9 +239,15 @@
         </div>
 
         <div class="cta-area">
-            <h3>寫好了？花禮含卡片代送，雲嘉當日達</h3>
-            <p>北港產地直營，代客打印卡片，大器喜慶紅底金字</p>
-            <a href="#" id="line-order-btn" class="btn-line" target="_blank">LINE 直接訂購花禮</a>
+            <h3>這張卡片，要配哪一款蘭花？</h3>
+            <p>點款式就能接著訂，卡片文字會自動帶過去，不用再寫一次</p>
+            <div class="card-products">
+                <a href="index-v2.html?product=level7&amp;card=1" data-product="level7"><img src="images/products/level7-800.jpg" alt="經典款蘭花" loading="lazy" width="800" height="640"><strong>經典款</strong><span>NT$ 3,500</span></a>
+                <a href="index-v2.html?product=level10&amp;card=1" data-product="level10"><img src="images/products/level10-800.jpg" alt="進階款蘭花" loading="lazy" width="800" height="640"><strong>進階款</strong><span>NT$ 5,000</span></a>
+                <a href="index-v2.html?product=level12&amp;card=1" data-product="level12"><img src="images/products/orchid-premium-800.jpg" alt="尊榮款蘭花" loading="lazy" width="800" height="640"><strong>尊榮款</strong><span>NT$ 6,000</span></a>
+            </div>
+            <p class="cta-note">雲林、嘉義免運，通常隔日送達</p>
+            <a href="#" id="line-order-btn" class="btn-line" target="_blank">想先問問，用 LINE 聯絡</a>
             <br>
             <a href="index-v2.html" class="btn-home">看開幕、喬遷蘭花款式與價格 →</a>
             <br>
@@ -257,6 +263,15 @@
         }
     </script>
     <script src="phrase-database.js"></script>
+    <script>
+        // 卡片只存在這個瀏覽器分頁，姓名不放進網址
+        document.querySelector('.card-products').addEventListener('click', e => {
+            const a = e.target.closest('a');
+            if (!a || !window.qfCard) return;
+            try { sessionStorage.setItem('qfCard', JSON.stringify(window.qfCard)); } catch { }
+            window.qfTrack?.('card_to_order', { product: a.dataset.product });
+        });
+    </script>
 
     <!-- 產生器邏輯 -->
     <script>
@@ -368,6 +383,14 @@
 
                 // 動態縮小字級防溢出
                 adjustFontSize();
+
+                // 帶去訂花頁的卡片；沒改過的範例姓名不帶
+                const own = el => el.value === el.defaultValue ? '' : el.value.trim();
+                window.qfCard = {
+                    scene: ['opening', 'temple'].includes(elCategory.value) ? elCategory.value : 'celebration',
+                    phrase: elPhraseHidden.value, prefix, footer: suffix.trim(),
+                    recipient: own(elReceiver), sender: own(elSender)
+                };
 
                 // 更新 LINE 連結
                 const lineMsg = `您好，我要訂購喜慶祝賀花禮：\n\n【卡片內容】\n上款：${topLine}\n中款：${elPhraseHidden.value}\n下款：${bottomLine}`;

@@ -159,3 +159,12 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .order-page .btn-line { background: var(--cocoa); color: #fff; }
 .order-page .btn-line:hover { background: var(--cocoa-deep); box-shadow: none; }
 .page-funeral .qf-nav-line { background: var(--cocoa) !important; }
+
+/* 產生器：做好卡片接著選蘭花 */
+.card-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 720px; margin: 24px auto 16px; }
+.card-products a { background: #fff; color: var(--cocoa-deep); text-decoration: none; border-radius: 4px; overflow: hidden; padding-bottom: 12px; display: grid; gap: 2px; }
+.card-products img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; display: block; margin-bottom: 8px; }
+.card-products a:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+.card-products span { font-variant-numeric: tabular-nums; }
+.cta-note { margin-bottom: 20px; }
+@media (max-width: 480px) { .card-products { gap: 8px; } .tool-page .cta-area { padding-inline: 14px; } }

@@ -927,7 +927,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="theme.css?v=4">
+    <link rel="stylesheet" href="theme.css?v=5">
 </head>
 
 <body class="order-page">
@@ -1144,7 +1144,7 @@
             <div class="step-header">
                 <div class="step-number">3</div>
                 <h2 class="step-title">卡片落款</h2>
-                <p class="step-desc">填寫卡片上的資訊</p>
+                <p class="step-desc" id="step3bDesc">填寫卡片上的資訊</p>
             </div>
 
             <!-- Funeral recipient fields -->
@@ -1207,7 +1207,7 @@
 
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="goStep(3)">上一步</button>
-                <button class="btn btn-primary" onclick="goStep(4)">確認送出</button>
+                <button class="btn btn-primary" onclick="confirmCard()">卡片沒問題，下一步</button>
             </div>
         </div>
 
@@ -1285,9 +1285,9 @@
                 <p style="font-weight:700; margin-bottom:8px;">💰 轉帳資訊</p>
                 <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.8;">
                     <p style="font-size:1.05rem; color:var(--text-dark);">合作金庫（006）<br>戶名：蔡哲宇<br>帳號：<strong style="letter-spacing:1px;">0270988010526</strong></p>
-                    <p>❶ 送出訂單後即可轉帳</p>
-                    <p>❷ 轉帳後於官方 LINE 回報帳號<strong>末五碼</strong></p>
-                    <p>❸ 核對付款後，客服確認花色、配送與日期</p>
+                    <p>❶ 送出訂單後，先在官方 LINE 確認花況與金額</p>
+                    <p>❷ 確認後再轉帳，並回報帳號<strong>末五碼</strong></p>
+                    <p>❸ 核對付款後，為您安排出貨</p>
                 </div>
                 <div class="form-group" style="margin-top:12px; margin-bottom:0;">
                     <label class="form-label">轉帳後五碼（選填，也可稍後透過 LINE 回報）</label>
@@ -1478,6 +1478,40 @@
             note.style.display = 'block';
         }
 
+        // ===== 從輓聯／賀詞產生器帶入做好的卡片（?product=…&card=1） =====
+        function applyToolCard() {
+            let card = null;
+            try { card = JSON.parse(sessionStorage.getItem('qfCard')); } catch { }
+            if (!presetProduct || !card || !SCENE_LABELS[card.scene]) return;
+            const product = presetProduct;
+            presetProduct = null;
+            Object.assign(order, {
+                scene: card.scene, fromTool: true, selectedPhrase: card.phrase || '', footerSuffix: card.footer || '',
+                cardPrefix: card.prefix || '', gender: card.gender || '', age: card.age || null, religion: card.religion || 'general',
+                useSenior: card.age >= 80, useHusbandSurname: card.useHusbandSurname !== false
+            });
+            const set = (id, v) => { document.getElementById(id).value = v || ''; };
+            set('lastName', card.lastName); set('firstName', card.firstName); set('husbandName', card.husbandName);
+            set('recipientName', card.recipient); set('senderName', card.sender);
+            document.getElementById('useHusbandSurnameToggle').checked = order.useHusbandSurname;
+            document.getElementById('seniorToggle').checked = order.useSenior;
+            document.getElementById('step3bDesc').textContent = `已帶入您做好的卡片，搭配 NT$ ${product.price.toLocaleString()} ${product.name}，請核對`;
+            renderProducts();
+            setupStep3();
+            goStep('3b');
+        }
+        if (new URLSearchParams(location.search).get('card') === '1') window.addEventListener('DOMContentLoaded', applyToolCard);
+
+        // 卡片必填沒填完，不進下一步
+        function confirmCard() {
+            const need = order.scene === 'funeral'
+                ? [['lastName', '往生者姓'], ['firstName', '往生者名'], ['senderName', '送禮人姓名']]
+                : [['recipientName', '收禮人或公司名稱'], ['senderName', '送禮人姓名']];
+            const miss = need.find(([id]) => !document.getElementById(id).value.trim());
+            if (miss) { alert('請填寫' + miss[1]); document.getElementById(miss[0]).focus(); return; }
+            goStep(4);
+        }
+
         // ===== Step 1: Scene =====
         function selectScene(scene) {
             order.scene = scene;
@@ -1661,6 +1695,7 @@
             // Footer options
             const footerContainer = document.getElementById('footerOptions');
             const hint = document.getElementById('footerHint');
+            const kept = order.footerSuffix;  // 回上一步再進來，保留已選的敬辭
             if (order.scene === 'funeral') {
                 const opts = ['敬輓', '泣輓', '拜輓'];
                 footerContainer.innerHTML = opts.map((o, i) =>
@@ -1669,13 +1704,15 @@
                 hint.textContent = '晚輩送長輩用「泣輓」，一般用「敬輓」';
                 order.footerSuffix = '敬輓';
             } else {
-                const opts = ['敬賀', '敬祝'];
+                const opts = kept === '敬獻' && order.scene === 'temple' ? ['敬賀', '敬祝', '敬獻'] : ['敬賀', '敬祝'];
                 footerContainer.innerHTML = opts.map((o, i) =>
                     `<button class="tag-btn${i === 0 ? ' selected' : ''}" onclick="setFooter('${o}',this)">${o}</button>`
                 ).join('');
                 hint.textContent = '一般用「敬賀」';
                 order.footerSuffix = '敬賀';
             }
+            const keptBtn = [...footerContainer.children].find(b => b.textContent === kept);
+            if (keptBtn) setFooter(kept, keptBtn);
 
             updatePreview();
         }
@@ -1709,12 +1746,13 @@
                         senderName: sender, phrase: phrase, relation: order.relation
                     });
                     topLine = card.topLine;
+                    if (order.fromTool && order.religion === 'buddhist' && order.gender === 'female' && order.age >= 80) topLine = topLine.replace('老夫人', '老菩薩');
                 } else {
                     topLine = `敬悼 ${ln}${fn}`;
                 }
             } else {
                 const rn = document.getElementById('recipientName')?.value || '（收禮人）';
-                topLine = `祝 ${rn}`;
+                topLine = `${order.scene === 'temple' && order.cardPrefix || '祝 '}${rn}`;
             }
 
             const previewInner = document.querySelector('.card-preview-inner');
@@ -1856,6 +1894,7 @@
                 const out = await res.json();
                 if (!res.ok || out.status !== 'success' || !out.orderId) throw new Error(out.error || '無法確認送出結果');
                 orderSubmitted = true;
+                try { sessionStorage.removeItem('qfCard'); } catch { }
                 window.qfTrack?.('order_success', { scene: order.scene });
 
                 const message = `您好，我要確認訂單 ${out.orderId}\n品項：${order.productName} × ${order.quantity}\n送達：${date}${timeNote ? `（${timeNote}）` : ''}\n${preferenceMessage}\n付款方式：${order.payment}\n請協助確認花況、配送日期與應付金額。`;
@@ -1863,7 +1902,7 @@
                     <div style="background:#FFF8E7; border:1px solid #E8D9A0; border-radius:10px; padding:14px; margin:16px 0; text-align:left;">
                         <p style="font-weight:700; margin-bottom:6px;">💰 轉帳資訊</p>
                         <p style="font-size:1.05rem; line-height:1.7;">合作金庫（006）<br>戶名：蔡哲宇<br>帳號：<strong style="letter-spacing:1px;">0270988010526</strong></p>
-                        <p style="font-size:0.85rem; color:var(--text-mid); margin-top:8px;">轉帳後請到官方 LINE 回報帳號末五碼，客服核對後確認配送。</p>
+                        <p style="font-size:0.85rem; color:var(--text-mid); margin-top:8px;">請先在官方 LINE 確認花況與金額再轉帳，轉帳後回報帳號末五碼。</p>
                     </div>` : '';
 
                 document.getElementById('orderSummary').innerHTML = `
