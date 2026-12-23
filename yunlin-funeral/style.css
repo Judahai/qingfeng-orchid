@@ -557,11 +557,6 @@ footer a {
 .guide-dl li { display: grid; padding: 14px 0; border-top: 1px solid var(--line); }
 .guide-dl span { color: var(--muted); }
 .guide-dl b { color: #7a1f2b; }
-.guide-date { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.guide-date[hidden] { display: none; }
-.guide-date label { display: block; margin-bottom: 10px; font-weight: 700; }
-.guide-date input { width: 100%; max-width: 260px; min-height: 50px; padding: 0 12px; border: 1px solid #b9ab8b; border-radius: 4px; background: #fff; font: inherit; }
-.guide .guide-date p { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
 .guide .guide-src { color: var(--muted); font-size: 1rem; }
 .guide-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 20px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
 .guide-nav a:not(.button) { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }

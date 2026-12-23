@@ -15,25 +15,6 @@
 
   const zh = t => t.getFullYear() + ' 年 ' + (t.getMonth() + 1) + ' 月 ' + t.getDate() + ' 日';
 
-  // 告別式流程：由過世日期推算期限，只在這支手機上計算
-  const died = document.getElementById('died');
-  if (died) {
-    document.querySelector('.guide-date').hidden = false;
-    died.addEventListener('input', e => {
-      const [y, m, d] = e.target.value.split('-').map(Number);
-      document.querySelectorAll('.guide-dl b').forEach(b => {
-        if (!y || y < 1900) { b.textContent = ''; return; }
-        let t;
-        if (b.dataset.days) t = new Date(y, m - 1, d + Number(b.dataset.days) - 1);
-        else {
-          const end = m - 1 + Number(b.dataset.months);
-          t = new Date(y, end, Math.min(d, new Date(y, end + 1, 0).getDate()) - 1);
-        }
-        b.textContent = '最晚 ' + zh(t);
-      });
-    });
-  }
-
   // 喜事流程：廟會的下一次國曆日期（事先核對好的對照表，不靠手機的農曆換算）
   const table = document.getElementById('lunar-dates');
   if (table) {

@@ -717,6 +717,10 @@
         }
         .product-card { padding: 14px 16px; }
         .product-price { letter-spacing: 0.5px; }
+        .product-price small { font-size: .62em; font-weight: 500; }
+        .phrase-delegate { grid-column: 1 / -1; }
+        .phrase-delegate p { margin: 4px 0 0; font-size: .92rem; color: var(--text-mid); }
+        .delegate-note { margin: 20px 0; padding: 16px 18px; border: 1px solid var(--brass-light); border-radius: 8px; background: #fff; }
         .product-card.selected {
             box-shadow: 0 4px 14px rgba(58, 42, 36, 0.15);
         }
@@ -904,7 +908,7 @@
             <div class="step-header">
                 <div class="step-number">2</div>
                 <h2 class="step-title">選擇花禮規格</h2>
-                <p class="step-desc">蘭花從自己的農場組盆，直接送出</p>
+                <p class="step-desc">價錢是一盆的價錢，照片是不同花色放在一起</p>
             </div>
             <div class="product-grid" id="productGrid"></div>
             <div class="btn-row">
@@ -1007,10 +1011,11 @@
                 <div class="phrase-grid" id="phraseGrid"></div>
                 <div class="form-group" style="margin-top:20px;">
                     <label class="form-label">或自訂用詞</label>
-                    <input type="text" class="form-input" id="customPhrase" placeholder="輸入您想要的用詞（可空白）">
+                    <input type="text" class="form-input" id="customPhrase" placeholder="輸入您想要的用詞">
+                    <p class="form-hint" id="phraseNote" role="status"></p>
                 </div>
                 <div class="btn-row">
-                    <button class="btn btn-primary" onclick="goStep('3b')">填寫落款</button>
+                    <button class="btn btn-primary" onclick="confirmPhrase()">填寫落款</button>
                 </div>
             </div>
         </div>
@@ -1071,6 +1076,7 @@
                 <p class="form-hint" id="footerHint"></p>
             </div>
 
+            <p class="delegate-note" id="delegateNote" hidden>卡片用詞交給我們。選好以後，會在 LINE 傳給您確認。</p>
             <!-- Card Preview -->
             <div class="card-preview" id="cardPreview" style="display:none;">
                 <div class="card-preview-label">卡片預覽（直式）</div>
@@ -1307,12 +1313,12 @@
         const CELEB_SUB = {
             opening: [
                 { key: 'general', label: '一般開幕' },
+                { key: 'moving', label: '喬遷入厝' },
                 { key: 'restaurant', label: '餐飲' },
                 { key: 'medical', label: '醫療' },
                 { key: 'legal', label: '法律事務所' }
             ],
             celebration: [
-                { key: 'moving', label: '喬遷' },
                 { key: 'promotion', label: '榮升' },
                 { key: 'election', label: '當選' },
                 { key: 'wedding', label: '婚慶' },
@@ -1320,6 +1326,16 @@
                 { key: 'graduation', label: '畢業升學' }
             ]
         };
+
+        // 不知道怎麼寫，請店家選
+        const DELEGATE = '請慶豐幫忙選詞';
+        const phraseNow = () => document.getElementById('customPhrase').value.trim() || order.selectedPhrase;
+        // 畫面上顯示的場合，含細分
+        function sceneName() {
+            const sub = (CELEB_SUB[order.scene] || []).find(s => s.key === order.celebType);
+            if (!sub || sub.key === 'general') return SCENE_LABELS[order.scene];
+            return sub.key === 'moving' ? sub.label : `${SCENE_LABELS[order.scene]}（${sub.label}）`;
+        }
 
         // ===== Order State =====
         const order = {
@@ -1367,7 +1383,7 @@
             const product = presetProduct;
             presetProduct = null;
             Object.assign(order, {
-                scene: card.scene, fromTool: true, selectedPhrase: card.phrase || '', footerSuffix: card.footer || '',
+                scene: card.scene, fromTool: true, celebType: card.sub || '', selectedPhrase: card.phrase || '', footerSuffix: card.footer || '',
                 cardPrefix: card.prefix || '', gender: card.gender || '', age: card.age || null, religion: card.religion || 'general',
                 useSenior: card.age >= 80, useHusbandSurname: card.useHusbandSurname !== false
             });
@@ -1376,7 +1392,6 @@
             set('recipientName', card.recipient); set('senderName', card.sender);
             document.getElementById('useHusbandSurnameToggle').checked = order.useHusbandSurname;
             document.getElementById('seniorToggle').checked = order.useSenior;
-            document.getElementById('step3bDesc').textContent = `已帶入您做好的卡片，搭配 NT$ ${product.price.toLocaleString()} ${product.name}，請核對`;
             renderProducts();
             setupStep3();
             goStep('3b');
@@ -1384,7 +1399,12 @@
         if (new URLSearchParams(location.search).get('card') === '1') window.addEventListener('DOMContentLoaded', applyToolCard);
 
         // 卡片必填沒填完，不進下一步
+        function confirmPhrase() {
+            if (!phraseNow()) return alert('請選一句用詞。不知道怎麼寫，可以按「交給慶豐決定」');
+            goStep('3b');
+        }
         function confirmCard() {
+            if (!phraseNow()) { alert('請先選一句用詞，或按「交給慶豐決定」'); goStep(3); return; }
             const need = order.scene === 'funeral'
                 ? [['lastName', '往生者姓'], ['firstName', '往生者名'], ['senderName', '送禮人姓名']]
                 : [['recipientName', '收禮人或公司名稱'], ['senderName', '送禮人姓名']];
@@ -1394,7 +1414,17 @@
         }
 
         // ===== Step 1: Scene =====
+        function dropCustom() {
+            const box = document.getElementById('customPhrase');
+            const old = box.value.trim();
+            box.value = '';
+            document.getElementById('phraseNote').textContent = old ? `換了場合，原本寫的「${old}」先拿掉了。還合適的話，請再填一次` : '';
+        }
         function selectScene(scene) {
+            if (order.scene && order.scene !== scene) {
+                Object.assign(order, { selectedPhrase: '', celebType: '', cardPrefix: '', footerSuffix: '', fromTool: false });
+                dropCustom();
+            }
             order.scene = scene;
             document.querySelectorAll('#step1 .scene-card').forEach(c => c.classList.remove('selected'));
             event.currentTarget.classList.add('selected');
@@ -1422,7 +1452,7 @@
                 <img src="${escapeOrderText(productImage)}" alt="${escapeOrderText(p.name)}" style="width:80px;height:80px;border-radius:10px;object-fit:cover;flex-shrink:0;" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="product-photo-placeholder" style="display:none;">照片<br>準備中</div>
                 <div class="product-info">
                     <div class="product-name">${escapeOrderText(p.name)}</div>
-                    <div class="product-price">NT$ ${p.price.toLocaleString()}</div>
+                    <div class="product-price">NT$ ${p.price.toLocaleString()}<small>／盆</small></div>
                     <div class="product-note">${escapeOrderText(p.note || '產地直送')}</div>
                 </div>
             </div>`;
@@ -1481,11 +1511,13 @@
             const subs = CELEB_SUB[order.scene] || CELEB_SUB.opening;
             const container = document.getElementById('celebSubCategory');
             container.innerHTML = subs.map(s =>
-                `<button class="tag-btn" onclick="selectCelebSub('${s.key}',this)">${s.label}</button>`
+                `<button class="tag-btn${s.key === order.celebType ? ' selected' : ''}" onclick="selectCelebSub('${s.key}',this)">${s.label}</button>`
             ).join('');
+            if (subs.some(s => s.key === order.celebType)) loadCelebPhrases(true);
         }
 
         function selectCelebSub(key, el) {
+            if (order.celebType && order.celebType !== key) dropCustom();
             order.celebType = key;
             el.parentElement.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
@@ -1497,6 +1529,14 @@
             el.parentElement.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
             order[type] = value;
+            refreshPhrases();
+        }
+
+        // 用詞已經列出來了，又改了信仰、年齡或神明：重新列，不合的拿掉
+        function refreshPhrases() {
+            if (document.getElementById('phraseSelection').style.display === 'none') return;
+            if (order.scene === 'funeral') loadFuneralPhrases(true);
+            if (order.scene === 'temple') loadTemplePhrases(true);
         }
 
         function setAge(value, el) {
@@ -1508,10 +1548,11 @@
                 cb.checked = value >= 80;
                 order.useSenior = value >= 80;
             }
+            refreshPhrases();
         }
 
         // ===== Phrase Loading =====
-        function loadFuneralPhrases() {
+        function loadFuneralPhrases(quiet) {
             if (!order.gender || !order.age || !order.relation) {
                 document.getElementById('funeralValidationMsg').style.display = 'block';
                 return;
@@ -1521,49 +1562,66 @@
             const phrases = (typeof getFuneralPhrases === 'function')
                 ? getFuneralPhrases({ gender: order.gender, age: order.age, religion: order.religion, relation: order.relation })
                 : [];
-            renderPhrases(phrases);
+            renderPhrases(phrases, quiet);
         }
 
-        function loadCelebPhrases() {
-            const category = (order.scene === 'opening') ? 'opening' : order.celebType || 'opening';
+        function loadCelebPhrases(quiet) {
+            const category = (order.scene === 'opening' && order.celebType !== 'moving') ? 'opening' : order.celebType || 'opening';
             const phrases = (typeof getCelebrationPhrases === 'function')
                 ? getCelebrationPhrases({ category: category, subCategory: order.celebType })
                 : [];
-            renderPhrases(phrases);
+            // 剛從賀詞產生器帶來的那一句，一定要留在清單裡
+            if (quiet && order.fromTool && order.selectedPhrase) phrases.unshift(order.selectedPhrase);
+            renderPhrases(phrases, quiet);
         }
 
-        function loadTemplePhrases() {
+        function loadTemplePhrases(quiet) {
             const phrases = (typeof getCelebrationPhrases === 'function')
                 ? getCelebrationPhrases({ category: 'temple', subCategory: order.templeGod })
                 : [];
-            renderPhrases(phrases);
+            renderPhrases(phrases, quiet);
         }
 
-        function renderPhrases(list) {
+        function renderPhrases(list, quiet) {
             const container = document.getElementById('phraseGrid');
             const display = [...new Set(list)].slice(0, 15);
+            // 舊的用詞不在新清單裡，就不再算選過
+            if (order.selectedPhrase !== DELEGATE && !display.includes(order.selectedPhrase)) order.selectedPhrase = '';
+            const mark = p => order.selectedPhrase === p ? ['selected', '✓'] : ['', ''];
             container.innerHTML = display.map(p => `
-            <div class="phrase-card" onclick="selectPhrase('${p}',this)">
-                <div class="phrase-card-check">${order.selectedPhrase === p ? '✓' : ''}</div>
+            <div class="phrase-card ${mark(p)[0]}" onclick="selectPhrase('${p}',this)">
+                <div class="phrase-card-check">${mark(p)[1]}</div>
                 <div class="phrase-card-main">${p}</div>
             </div>
-        `).join('');
+        `).join('') + `
+            <div class="phrase-card phrase-delegate ${mark(DELEGATE)[0]}" onclick="selectPhrase(DELEGATE,this)">
+                <div class="phrase-card-check">${mark(DELEGATE)[1]}</div>
+                <div class="phrase-card-main">交給慶豐決定</div>
+                <p>不知道怎麼寫沒關係，我們選好，在 LINE 跟您確認</p>
+            </div>`;
             document.getElementById('phraseSelection').style.display = 'block';
-            document.getElementById('phraseSelection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!quiet) document.getElementById('phraseSelection').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function selectPhrase(phrase, el) {
             order.selectedPhrase = phrase;
+            document.getElementById('customPhrase').value = '';
+            document.getElementById('phraseNote').textContent = '';
+            markPhrase(el);
+        }
+        function markPhrase(el) {
             document.querySelectorAll('.phrase-card').forEach(c => {
-                c.classList.remove('selected');
-                c.querySelector('.phrase-card-check').textContent = '';
+                c.classList.toggle('selected', c === el);
+                c.querySelector('.phrase-card-check').textContent = c === el ? '✓' : '';
             });
-            el.classList.add('selected');
-            el.querySelector('.phrase-card-check').textContent = '✓';
         }
 
         // ===== Step 3b: Card Details =====
         function setupStep3b() {
+            // 每次進來都照現在的訂單重寫，改過款式也不會留下舊價錢
+            const item = `NT$ ${order.productPrice.toLocaleString()} ${order.productName}`;
+            document.getElementById('step3bDesc').textContent = order.fromTool
+                ? `已帶入您做好的卡片，搭配 ${item}，請核對` : `搭配 ${item}，請填卡片上的資訊`;
             document.getElementById('funeralNameFields').style.display = order.scene === 'funeral' ? 'block' : 'none';
             document.getElementById('celebNameField').style.display = order.scene !== 'funeral' ? 'block' : 'none';
 
@@ -1606,7 +1664,7 @@
         }
 
         function updatePreview() {
-            const phrase = document.getElementById('customPhrase')?.value || order.selectedPhrase || '（用詞）';
+            const phrase = phraseNow() || '（用詞）';
             const sender = document.getElementById('senderName')?.value || '（送禮人）';
             let topLine = '';
 
@@ -1642,7 +1700,9 @@
                 theme: order.scene === 'funeral' ? 'funeral' : 'joy',
                 top: topLine, middle: phrase, bottom: `${sender} ${order.footerSuffix}`
             });
-            document.getElementById('cardPreview').style.display = 'block';
+            const delegated = phrase === DELEGATE;
+            document.getElementById('cardPreview').style.display = delegated ? 'none' : 'block';
+            document.getElementById('delegateNote').hidden = !delegated;
         }
 
         // ===== Step 4: Summary & LINE Submit =====
@@ -1660,7 +1720,7 @@
         }
 
         function setupStep4() {
-            order.customPhrase = document.getElementById('customPhrase')?.value || '';
+            order.customPhrase = document.getElementById('customPhrase').value.trim();
             order.senderName = document.getElementById('senderName')?.value || '';
             if (order.scene === 'funeral') {
                 order.lastName = document.getElementById('lastName')?.value || '';
@@ -1680,9 +1740,9 @@
             const phrase = order.customPhrase || order.selectedPhrase || '';
             const summary = document.getElementById('orderSummary');
             summary.innerHTML = `
-            <div style="margin-bottom:12px;"><strong>場合：</strong>${SCENE_LABELS[order.scene]}</div>
-            <div style="margin-bottom:12px;"><strong>品項：</strong>${escapeOrderText(order.productName)} × ${order.quantity} — 共 NT$ ${(order.productPrice * order.quantity).toLocaleString()}</div>
-            <div style="margin-bottom:12px;"><strong>卡片用詞：</strong>${escapeOrderText(phrase)}</div>
+            <div style="margin-bottom:12px;"><strong>場合：</strong>${sceneName()}</div>
+            <div style="margin-bottom:12px;"><strong>品項：</strong>${escapeOrderText(order.productName)}，NT$ ${order.productPrice.toLocaleString()}／盆 × ${order.quantity} 盆，共 NT$ ${(order.productPrice * order.quantity).toLocaleString()}</div>
+            <div style="margin-bottom:12px;"><strong>卡片用詞：</strong>${phrase === DELEGATE ? '請慶豐幫忙選，在 LINE 跟您確認' : escapeOrderText(phrase)}</div>
             <div style="margin-bottom:12px;"><strong>送禮人：</strong>${escapeOrderText(order.senderName)} ${escapeOrderText(order.footerSuffix)}</div>
             <div style="margin-bottom:12px;"><strong>付款方式：</strong>轉帳 / 貨到付款</div>
             <div style="font-size:0.9rem; color:#721c24; background-color:#f8d7da; border:1px solid #f5c6cb; border-radius:8px; padding:12px; margin-top:16px;">
@@ -1727,12 +1787,12 @@
             const payload = {
                 customerName: buyerName,
                 customerPhone: phone,
-                scene: SCENE_LABELS[order.scene],
+                scene: SCENE_LABELS[order.celebType === 'moving' ? 'celebration' : order.scene],
                 productName: order.productName,
                 quantity: order.quantity,
                 total: order.productPrice * order.quantity,
                 cardTop: document.getElementById('previewTo')?.textContent || '',
-                cardMiddle: order.customPhrase || order.selectedPhrase || '',
+                cardMiddle: phraseNow() === DELEGATE ? '【請慶豐幫忙選詞，做卡片前先跟客人確認】' : phraseNow(),
                 cardBottom: document.getElementById('previewFrom')?.textContent || '',
                 // 時間同時放在日期和地址：試算表的日期欄可能只顯示日期，地址欄一定看得到
                 deliveryDate: time ? `${date} ${time}` : date,
@@ -1756,7 +1816,7 @@
                 try { sessionStorage.removeItem('qfCard'); } catch { }
                 window.qfTrack?.('order_success', { scene: order.scene });
 
-                const message = `您好，我要確認訂單 ${out.orderId}\n品項：${order.productName} × ${order.quantity}\n送達：${date}${timeNote ? `（${timeNote}）` : ''}\n${preferenceMessage}\n付款方式：${order.payment}\n請協助確認花況、配送日期與應付金額。`;
+                const message = `您好，我要確認訂單 ${out.orderId}\n場合：${sceneName()}\n品項：${order.productName} × ${order.quantity}\n卡片用詞：${phraseNow() === DELEGATE ? '請幫我選' : phraseNow()}\n送達：${date}${timeNote ? `（${timeNote}）` : ''}\n${preferenceMessage}\n付款方式：${order.payment}\n請協助確認花況、配送日期與應付金額。`;
                 const bankInfo = order.payment === '轉帳' ? `
                     <div style="background:#FFF8E7; border:1px solid #E8D9A0; border-radius:10px; padding:14px; margin:16px 0; text-align:left;">
                         <p style="font-weight:700; margin-bottom:6px;">💰 轉帳資訊</p>
@@ -1794,6 +1854,12 @@
 
         // Listen for input changes on name fields to update preview
         document.addEventListener('input', function (e) {
+            if (e.target.id === 'customPhrase' && e.target.value.trim()) {
+                // 自己寫了，就不算選清單裡的
+                order.selectedPhrase = '';
+                markPhrase(null);
+                document.getElementById('phraseNote').textContent = '';
+            }
             if (['lastName', 'firstName', 'recipientName', 'senderName', 'customPhrase'].includes(e.target.id)) {
                 updatePreview();
             }

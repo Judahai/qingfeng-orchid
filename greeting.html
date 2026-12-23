@@ -182,9 +182,9 @@
             <h3>這張卡片，要配哪一款蘭花？</h3>
             <p>點款式就能接著訂，卡片文字會自動帶過去，不用再寫一次</p>
             <div class="card-products">
-                <a href="index-v2.html?product=level7&amp;card=1" data-product="level7"><img src="images/products/level7-800.jpg" alt="經典款蘭花" loading="lazy" width="800" height="640"><strong>經典款</strong><span>NT$ 3,500</span></a>
-                <a href="index-v2.html?product=level10&amp;card=1" data-product="level10"><img src="images/products/level10-800.jpg" alt="進階款蘭花" loading="lazy" width="800" height="640"><strong>進階款</strong><span>NT$ 5,000</span></a>
-                <a href="index-v2.html?product=level12&amp;card=1" data-product="level12"><img src="images/products/orchid-premium-800.jpg" alt="尊榮款蘭花" loading="lazy" width="800" height="640"><strong>尊榮款</strong><span>NT$ 6,000</span></a>
+                <a href="index-v2.html?product=level7&amp;card=1" data-product="level7"><img src="images/products/level7-800.jpg" alt="經典款蘭花" loading="lazy" width="800" height="640"><strong>經典款</strong><span>NT$ 3,500／盆</span></a>
+                <a href="index-v2.html?product=level10&amp;card=1" data-product="level10"><img src="images/products/level10-800.jpg" alt="進階款蘭花" loading="lazy" width="800" height="640"><strong>進階款</strong><span>NT$ 5,000／盆</span></a>
+                <a href="index-v2.html?product=level12&amp;card=1" data-product="level12"><img src="images/products/orchid-premium-800.jpg" alt="尊榮款蘭花" loading="lazy" width="800" height="640"><strong>尊榮款</strong><span>NT$ 6,000／盆</span></a>
             </div>
             <p class="cta-note">雲林、嘉義免運，通常隔日送達</p>
             <a href="#" id="line-order-btn" class="btn-line" target="_blank">想先問問，用 LINE 聯絡</a>
@@ -327,7 +327,8 @@
                 // 帶去訂花頁的卡片；沒改過的範例姓名不帶
                 const own = el => el.value === el.defaultValue ? '' : el.value.trim();
                 window.qfCard = {
-                    scene: ['opening', 'temple'].includes(elCategory.value) ? elCategory.value : 'celebration',
+                    scene: elCategory.value === 'moving' ? 'opening' : ['opening', 'temple'].includes(elCategory.value) ? elCategory.value : 'celebration',
+                    sub: elCategory.value === 'temple' ? '' : elCategory.value === 'opening' ? 'general' : elCategory.value,
                     phrase: elPhraseHidden.value, prefix, footer: suffix.trim(),
                     recipient: own(elReceiver), sender: own(elSender)
                 };
