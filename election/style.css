@@ -3267,7 +3267,8 @@ body.person-card-open {
 .region-index div { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .region-index a { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #fff; border: 1px solid var(--border-light); border-radius: 4px; font-weight: 600; }
 .region-index a:hover { border-color: var(--berry); color: var(--berry); }
-#regions { scroll-margin-top: 80px; padding-bottom: 32px; }
+#regions { scroll-margin-top: 80px; }
+#regions .region-index { margin-bottom: 0; }
 
 .footer .footer-return-link { color: rgba(255, 255, 255, 0.8); border-color: rgba(255, 255, 255, 0.35); }
 
