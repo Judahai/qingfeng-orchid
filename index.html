@@ -196,6 +196,13 @@
         .paper-white { background: #FFFDF8; color: #22271F; transform: rotate(-2deg); }
         .paper-red { background: #A9202B; color: #F6DC94; transform: translateY(26px) rotate(2deg); }
 
+        /* 小遊戲 */
+        .game { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-deep); border-radius: 4px; overflow: hidden; margin-bottom: 88px; }
+        .game img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .game > div { padding: 40px 44px; align-self: center; }
+        .game h2 { color: var(--cocoa); font-size: 1.8rem; }
+        .game p { color: var(--ink-soft); margin: 8px 0 22px; }
+
         .home-footer { background: var(--cocoa-deep); color: rgba(255, 255, 255, .76); padding: 56px 0; }
         .home-footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 28px 48px; }
         .home-footer strong { font-family: var(--serif); font-size: 1.5rem; color: #fff; display: block; }
@@ -225,6 +232,8 @@
             .paper-cards { gap: 6%; }
             .paper-card { width: min(148px, 44%); height: 336px; padding: 30px 16px; }
             .home-footer .wrap { grid-template-columns: 1fr; }
+            .game { grid-template-columns: 1fr; margin-bottom: 60px; }
+            .game > div { padding: 24px; }
         }
     </style>
 </head>
@@ -348,6 +357,15 @@
         </div>
     </section>
 
+    <section class="wrap game">
+        <img src="images/site/game.jpg" alt="合成蘭花遊戲畫面，可愛的蘭花盆栽" width="900" height="473" loading="lazy">
+        <div>
+            <h2>合成蘭花小遊戲</h2>
+            <p>兩盆一樣的會長成下一階，看你能在溫室種到第幾階。</p>
+            <a class="btn btn-cocoa" href="play/orchid-merge/">開始玩</a>
+        </div>
+    </section>
+
     <footer class="home-footer">
         <div class="wrap">
             <div><strong>慶豐蘭園</strong>雲林縣北港鎮，在地深耕 26 年<br>雲林、嘉義免運；台北到高雄可送，運費依距離報價</div>
@@ -359,6 +377,7 @@
                 <a href="condolence.html">輓聯產生器</a>
                 <a href="greeting.html">賀詞產生器</a>
                 <a href="faq.html">訂購須知</a>
+                <a href="play/orchid-merge/">合成蘭花小遊戲</a>
             </nav>
             <small>&copy; 2026 慶豐蘭園</small>
         </div>

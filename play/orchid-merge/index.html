@@ -29,8 +29,8 @@ gtag('config','G-5CE68EEX3R');
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --glass:#E6F0EA; --leaf:#1F4D3A; --leaf-soft:#5E7F6E; --moss:#C9DCCF;
-  --orchid:#C2407A; --petal:#FFFFFF; --gold:#E9B949; --bench:#D5E4DA;
+  --glass:#F6EEDF; --leaf:#3A2A24; --leaf-soft:#75655A; --moss:#E3D6BE;
+  --orchid:#A82B56; --petal:#FFFFFF; --gold:#E9B949; --bench:#EFE5D0;
   --round:'Chiron GoRound TC','Noto Sans TC',system-ui,sans-serif;
   --sans:'Noto Sans TC',system-ui,-apple-system,sans-serif;
 }
@@ -59,7 +59,7 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 
 .skins{display:flex;justify-content:center;gap:10px;margin:10px 0 0}
 .skin{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72rem;color:var(--leaf-soft)}
-.skin i{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(31,77,58,.15)}
+.skin i{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(58,42,36,.15)}
 .skin[aria-pressed=true] i{border-color:var(--leaf)}
 .skin[aria-pressed=true]{color:var(--leaf)}
 .skin:disabled{opacity:.45;cursor:default}
@@ -67,7 +67,7 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 .stage{position:relative;margin:0}
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;width:100%;border-radius:20px;background:var(--moss);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
 .cell{border-radius:14px;background:var(--bench);position:relative;min-width:0;overflow:hidden}
-.cell.full{background:#F7FBF8}
+.cell.full{background:#FFFBF3}
 .cell svg{position:absolute;inset:4% 6% 18%;width:88%;height:78%}
 .cell .charwrap{position:absolute;inset:0;display:block}
 .cell .character-img{position:absolute;inset:0 1% 15%;width:98%;height:85%;object-fit:contain}
@@ -79,7 +79,7 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 @keyframes spawn{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes merge{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(1)}}
 
-.end{position:absolute;inset:0;border-radius:22px;background:rgba(230,240,234,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.end{position:absolute;inset:0;border-radius:22px;background:rgba(246,238,223,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .end[hidden]{display:none}
 .end h2{font-family:var(--round);margin:0 0 6px;font-size:1.5rem}
 .end p{margin:0 0 14px;color:var(--leaf-soft)}
@@ -125,8 +125,8 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 .achievement.on{background:#FFF6DC;border-color:#EAD48F;color:var(--leaf);font-weight:700;opacity:1}
 .achievement.on i{filter:none}
 
-.detail{border:0;border-radius:24px;padding:0;width:min(390px,calc(100% - 28px));color:var(--leaf);background:#F7FBF8;box-shadow:0 20px 60px rgba(31,77,58,.28)}
-.detail::backdrop{background:rgba(20,45,34,.55)}
+.detail{border:0;border-radius:24px;padding:0;width:min(390px,calc(100% - 28px));color:var(--leaf);background:#FFFBF3;box-shadow:0 20px 60px rgba(58,42,36,.28)}
+.detail::backdrop{background:rgba(31,22,19,.55)}
 .detailbox{padding:20px;text-align:center;position:relative}
 .detailclose{position:absolute;right:12px;top:12px;border:0;background:var(--leaf);color:#fff;border-radius:50%;width:36px;height:36px;font-size:1.2rem}
 .detailart{width:220px;max-width:70%;margin:0 auto}
@@ -138,8 +138,8 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 .detail .personality{font-family:var(--round);font-size:1.05rem;margin:0 0 8px}
 .detail .fact{font-size:.84rem;line-height:1.65;color:var(--leaf-soft);margin:0 0 16px}
 
-.howto-dialog{border:0;border-radius:24px;padding:0;width:min(430px,calc(100% - 28px));max-height:min(720px,calc(100dvh - 28px));overflow:auto;color:var(--leaf);background:#F7FBF8;box-shadow:0 20px 60px rgba(31,77,58,.28)}
-.howto-dialog::backdrop{background:rgba(20,45,34,.58)}
+.howto-dialog{border:0;border-radius:24px;padding:0;width:min(430px,calc(100% - 28px));max-height:min(720px,calc(100dvh - 28px));overflow:auto;color:var(--leaf);background:#FFFBF3;box-shadow:0 20px 60px rgba(58,42,36,.28)}
+.howto-dialog::backdrop{background:rgba(31,22,19,.58)}
 .howto-box{padding:22px 18px 18px;position:relative}
 .howto-close{position:absolute;right:12px;top:12px;border:0;background:var(--leaf);color:#fff;border-radius:50%;width:36px;height:36px;font-size:1.2rem}
 .howto-dialog h2{font-family:var(--round);font-size:1.65rem;margin:0 44px 6px 0}
@@ -161,7 +161,7 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 .ghost{border:1px solid var(--leaf);background:none;border-radius:999px;padding:9px 16px}
 .codebox{margin-top:12px;background:#fff;border-radius:12px;padding:12px;font-family:var(--round);font-size:1.05rem;word-break:break-all}
 .codebox[hidden],#line[hidden]{display:none}
-#line{display:inline-block;margin-top:10px;background:#06C755;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:.9rem}
+#line{display:inline-block;margin-top:10px;background:#8C1F35;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:.9rem}
 .msg{font-size:.85rem;margin:10px 0 0;min-height:1.2em}
 
 
@@ -173,7 +173,7 @@ h1{margin:2px 0 0;font-family:var(--round);font-weight:700;font-size:clamp(2rem,
 .cardout img{width:100%;border-radius:18px;display:block}
 .cardout p{font-size:.8rem;color:var(--leaf-soft);margin:8px 0}
 .unlock{margin-top:22px;padding-top:16px;border-top:1px solid var(--moss)}
-.unlock a{display:inline-block;background:#06C755;color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:.88rem}
+.unlock a{display:inline-block;background:#8C1F35;color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:.88rem}
 footer{margin-top:28px;font-size:.78rem;color:var(--leaf-soft);text-align:center;line-height:1.7}
 footer a{color:var(--leaf)}
 @media (max-height:700px){
@@ -333,7 +333,7 @@ const ROUTES=[
 const C=CHARACTERS.map(x=>x.name);
 const S=['白雪','紅運','黃金','斑點','慶豐'];
 const PETAL=['#FFFFFF','#F0708A','#FFD466','#F6DCEB','#FFFFFF'];
-const LIP=['#C2407A','#9E2240','#C27A12','#A8387A','#1F4D3A'];
+const LIP=['#A82B56','#9E2240','#C27A12','#A8387A','#3A2A24'];
 const POT=['#F4EFE6','#F7D9D2','#F6E7B8','#EADDF0','#9CC9AA'];
 const TRAIT=CHARACTERS.map(x=>x.color);
 const G=5;
@@ -378,7 +378,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
 function emptyBoard(){return Array.from({length:G},()=>Array(G).fill(0))}
 
 /* 角色圖：每一階都是同一個有臉的花盆，上面的植物隨階段長大 */
-function flower(x,y,r,p,l){return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${-r*.55}" rx="${r*.4}" ry="${r*.55}" fill="${p}" stroke="rgba(31,77,58,.18)" stroke-width=".6"/><ellipse cx="${-r*.45}" cy="${r*.45}" rx="${r*.3}" ry="${r*.5}" transform="rotate(35 ${-r*.45} ${r*.45})" fill="${p}" stroke="rgba(31,77,58,.18)" stroke-width=".6"/><ellipse cx="${r*.45}" cy="${r*.45}" rx="${r*.3}" ry="${r*.5}" transform="rotate(-35 ${r*.45} ${r*.45})" fill="${p}" stroke="rgba(31,77,58,.18)" stroke-width=".6"/><ellipse cx="${-r*.58}" cy="0" rx="${r*.58}" ry="${r*.5}" fill="${p}" stroke="rgba(31,77,58,.18)" stroke-width=".6"/><ellipse cx="${r*.58}" cy="0" rx="${r*.58}" ry="${r*.5}" fill="${p}" stroke="rgba(31,77,58,.18)" stroke-width=".6"/><circle r="${r*.24}" fill="${l}"/></g>`}
+function flower(x,y,r,p,l){return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${-r*.55}" rx="${r*.4}" ry="${r*.55}" fill="${p}" stroke="rgba(58,42,36,.18)" stroke-width=".6"/><ellipse cx="${-r*.45}" cy="${r*.45}" rx="${r*.3}" ry="${r*.5}" transform="rotate(35 ${-r*.45} ${r*.45})" fill="${p}" stroke="rgba(58,42,36,.18)" stroke-width=".6"/><ellipse cx="${r*.45}" cy="${r*.45}" rx="${r*.3}" ry="${r*.5}" transform="rotate(-35 ${r*.45} ${r*.45})" fill="${p}" stroke="rgba(58,42,36,.18)" stroke-width=".6"/><ellipse cx="${-r*.58}" cy="0" rx="${r*.58}" ry="${r*.5}" fill="${p}" stroke="rgba(58,42,36,.18)" stroke-width=".6"/><ellipse cx="${r*.58}" cy="0" rx="${r*.58}" ry="${r*.5}" fill="${p}" stroke="rgba(58,42,36,.18)" stroke-width=".6"/><circle r="${r*.24}" fill="${l}"/></g>`}
 function characterFace(trait){
   const mood=trait==null?'happy':CHARACTERS[trait].expression;
   const eye=mood==='sleepy'?'<path d="M25.5 51 q2 -1.5 4 0 M34.5 51 q2 -1.5 4 0" fill="none" stroke="#2A3B30" stroke-width="1.2" stroke-linecap="round"/>':mood==='excited'?'<path d="M25 51 l2 -2 2 2 M35 51 l2 -2 2 2" fill="none" stroke="#2A3B30" stroke-width="1.2" stroke-linecap="round"/>':'<circle cx="27.5" cy="51" r="1.9" fill="#2A3B30"/><circle cx="36.5" cy="51" r="1.9" fill="#2A3B30"/>';
@@ -386,7 +386,7 @@ function characterFace(trait){
   const brow=mood==='proud'?'<path d="M25 47.5 l4 -1 M35 46.5 l4 1" stroke="#2A3B30" stroke-width="1" stroke-linecap="round"/>':'';
   return eye+mouth+brow+'<circle cx="24" cy="54" r="2.2" fill="#F3A5B8" opacity=".6"/><circle cx="40" cy="54" r="2.2" fill="#F3A5B8" opacity=".6"/>';
 }
-function accessory(trait){if(trait==null)return '';const c=CHARACTERS[trait],text=c.symbol.length<=2?c.symbol:c.symbol.slice(0,2);return `<g><circle cx="48" cy="17" r="8" fill="#FFF9E9" stroke="#E9B949" stroke-width="1"/><text x="48" y="20.2" text-anchor="middle" font-size="${text.length>1?5.7:9}" font-family="sans-serif" font-weight="700" fill="#1F4D3A">${text}</text></g>`}
+function accessory(trait){if(trait==null)return '';const c=CHARACTERS[trait],text=c.symbol.length<=2?c.symbol:c.symbol.slice(0,2);return `<g><circle cx="48" cy="17" r="8" fill="#FFF9E9" stroke="#E9B949" stroke-width="1"/><text x="48" y="20.2" text-anchor="middle" font-size="${text.length>1?5.7:9}" font-family="sans-serif" font-weight="700" fill="#3A2A24">${text}</text></g>`}
 function characterMarkup(trait,gold=false){const c=CHARACTERS[trait];return `<span class="charwrap${gold?' gold':''}"><img class="character-img" src="${c.image}" alt="" width="512" height="512"></span>`}
 function art(level,trait,sk){
   const gold=level===11, p=level>=10&&trait!=null?TRAIT[trait]:PETAL[sk], l=LIP[sk];
@@ -407,7 +407,7 @@ function art(level,trait,sk){
   if(lv===11)g+=`<path d="M24 6 L27 1 L32 5 L37 1 L40 6 L38 9 H26 Z" fill="#E9B949" stroke="#B88A1E" stroke-width=".6"/>`;
   const face=characterFace(level>=10?trait:null);
   const dots=sk===3&&lv<10?`<circle cx="22" cy="47" r="1.3" fill="#C99AD6"/><circle cx="43" cy="58" r="1.1" fill="#C99AD6"/><circle cx="41" cy="46" r="1" fill="#C99AD6"/>`:'';
-  return `<svg viewBox="0 0 64 64" aria-hidden="true">${g}<rect x="15" y="41" width="34" height="6" rx="3" fill="${pot}" stroke="rgba(31,77,58,.25)" stroke-width=".8"/><path d="M17 46 H47 L43.5 61 H20.5 Z" fill="${pot}" stroke="rgba(31,77,58,.25)" stroke-width=".8"/>${dots}${face}${level>=7?accessory(trait):''}</svg>`;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${g}<rect x="15" y="41" width="34" height="6" rx="3" fill="${pot}" stroke="rgba(58,42,36,.25)" stroke-width=".8"/><path d="M17 46 H47 L43.5 61 H20.5 Z" fill="${pot}" stroke="rgba(58,42,36,.25)" stroke-width=".8"/>${dots}${face}${level>=7?accessory(trait):''}</svg>`;
 }
 
 function drawGrowthStrip(){
@@ -594,16 +594,16 @@ $('milestoneShare').onclick=async()=>{
   const W=720,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{if(document.fonts)await document.fonts.ready}catch{}
   const F='"Chiron GoRound TC","Noto Sans TC",sans-serif';
-  x.fillStyle='#E6F0EA';x.fillRect(0,0,W,H);
-  x.fillStyle='#C9DCCF';x.beginPath();x.roundRect?x.roundRect(60,180,600,440,40):x.rect(60,180,600,440);x.fill();
-  x.textAlign='center';x.fillStyle='#5E7F6E';x.font='500 28px '+F;x.fillText('北港慶豐蘭園的溫室',W/2,78);
-  x.fillStyle='#1F4D3A';x.font='700 58px '+F;x.fillText('第一朵蘭花開了！',W/2,150);
+  x.fillStyle='#F6EEDF';x.fillRect(0,0,W,H);
+  x.fillStyle='#E3D6BE';x.beginPath();x.roundRect?x.roundRect(60,180,600,440,40):x.rect(60,180,600,440);x.fill();
+  x.textAlign='center';x.fillStyle='#75655A';x.font='500 28px '+F;x.fillText('北港慶豐蘭園的溫室',W/2,78);
+  x.fillStyle='#3A2A24';x.font='700 58px '+F;x.fillText('第一朵蘭花開了！',W/2,150);
   const svg=art(6,null,skin).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '),img=new Image();
   await new Promise(ok=>{img.onload=ok;img.onerror=ok;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
   try{x.drawImage(img,160,190,400,400)}catch{}
-  x.fillStyle='#1F4D3A';x.font='700 46px '+F;x.fillText('我合出了「初開」',W/2,690);
-  x.fillStyle='#C2407A';x.font='700 64px '+F;x.fillText(score.toLocaleString()+' 分',W/2,775);
-  x.fillStyle='#5E7F6E';x.font='500 27px '+F;x.fillText('下一階會遇見地方夥伴',W/2,825);x.fillText(location.host+location.pathname,W/2,864);
+  x.fillStyle='#3A2A24';x.font='700 46px '+F;x.fillText('我合出了「初開」',W/2,690);
+  x.fillStyle='#A82B56';x.font='700 64px '+F;x.fillText(score.toLocaleString()+' 分',W/2,775);
+  x.fillStyle='#75655A';x.font='500 27px '+F;x.fillText('下一階會遇見地方夥伴',W/2,825);x.fillText(location.host+location.pathname,W/2,864);
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)return;
   cardBlob=blob;track('share_card',{kind:'bloom',level:6,score});
   const file=new File([blob],'orchid-first-bloom.png',{type:'image/png'}),text='我在慶豐溫室合出第一朵蘭花了！';
@@ -626,18 +626,18 @@ $('makeCard').onclick=async()=>{
   const W=720,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{if(document.fonts)await document.fonts.ready}catch{}
   const F='"Chiron GoRound TC","Noto Sans TC",sans-serif';
-  x.fillStyle='#E6F0EA';x.fillRect(0,0,W,H);
-  x.fillStyle='#C9DCCF';x.beginPath();x.roundRect?x.roundRect(60,180,600,440,40):x.rect(60,180,600,440);x.fill();
-  x.textAlign='center';x.fillStyle='#5E7F6E';x.font='500 28px '+F;x.fillText('北港慶豐蘭園的溫室',W/2,78);
-  x.fillStyle='#1F4D3A';x.font='700 64px '+F;x.fillText('合成蘭花',W/2,150);
+  x.fillStyle='#F6EEDF';x.fillRect(0,0,W,H);
+  x.fillStyle='#E3D6BE';x.beginPath();x.roundRect?x.roundRect(60,180,600,440,40):x.rect(60,180,600,440);x.fill();
+  x.textAlign='center';x.fillStyle='#75655A';x.font='500 28px '+F;x.fillText('北港慶豐蘭園的溫室',W/2,78);
+  x.fillStyle='#3A2A24';x.font='700 64px '+F;x.fillText('合成蘭花',W/2,150);
   const trait=peakTrait(),img=new Image();let imgSrc;
   if(peak>=10&&trait!=null)imgSrc=new URL(CHARACTERS[trait].image,location.href).href;
   else{const svg=art(peak,trait,skin).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" ');imgSrc='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
   await new Promise(ok=>{img.onload=ok;img.onerror=ok;img.src=imgSrc});
   try{x.drawImage(img,160,190,400,400)}catch{}
-  x.fillStyle='#1F4D3A';x.font='700 44px '+F;x.fillText((nick()?nick()+' ':'')+'長到「'+N[peak-1]+'」',W/2,690);
-  x.fillStyle='#C2407A';x.font='700 76px '+F;x.fillText(score.toLocaleString()+' 分',W/2,782);
-  x.fillStyle='#5E7F6E';x.font='500 28px '+F;x.fillText('你能贏我嗎？ '+location.host+location.pathname,W/2,850);
+  x.fillStyle='#3A2A24';x.font='700 44px '+F;x.fillText((nick()?nick()+' ':'')+'長到「'+N[peak-1]+'」',W/2,690);
+  x.fillStyle='#A82B56';x.font='700 76px '+F;x.fillText(score.toLocaleString()+' 分',W/2,782);
+  x.fillStyle='#75655A';x.font='500 28px '+F;x.fillText('你能贏我嗎？ '+location.host+location.pathname,W/2,850);
   cv.toBlob(b=>{if(!b)return;cardBlob=b;$('cardImg').src=URL.createObjectURL(b);$('cardOut').hidden=false;$('cardOut').scrollIntoView({behavior:'smooth',block:'center'})},'image/png');
   track('make_card',{level:peak,score});
 };
