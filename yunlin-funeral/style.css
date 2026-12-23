@@ -577,3 +577,9 @@ footer a {
 .guide-card { margin: 0 0 18px; padding: 18px 20px; display: grid; grid-template-columns: 3.4em 1fr; gap: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .guide-card dt { color: var(--muted); }
 .guide-card dd { margin: 0; font-family: "Noto Serif TC", serif; font-size: 1.15rem; font-weight: 700; }
+
+/* 廟的故事 */
+.guide-god { color: #8a1c34; font-weight: 700; }
+.guide-step h3 { margin: 28px 0 8px; font-size: 1.1rem; }
+.guide-more { text-align: center; }
+.guide-more a { display: inline-flex; align-items: center; min-height: 44px; }
