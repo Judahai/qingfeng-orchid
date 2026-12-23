@@ -718,7 +718,7 @@
         .product-card { padding: 14px 16px; }
         .product-price { letter-spacing: 0.5px; }
         .product-price small { font-size: .62em; font-weight: 500; }
-        .phrase-delegate { grid-column: 1 / -1; }
+        .phrase-delegate { margin-top: 12px; }
         .phrase-delegate p { margin: 4px 0 0; font-size: .92rem; color: var(--text-mid); }
         .delegate-note { margin: 20px 0; padding: 16px 18px; border: 1px solid var(--brass-light); border-radius: 8px; background: #fff; }
         .product-card.selected {
@@ -910,6 +910,7 @@
                 <h2 class="step-title">選擇花禮規格</h2>
                 <p class="step-desc">價錢是一盆的價錢，照片是不同花色放在一起</p>
             </div>
+            <p class="delegate-note" id="placeNote" hidden></p>
             <div class="product-grid" id="productGrid"></div>
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="goStep(1)">上一步</button>
@@ -1009,6 +1010,7 @@
             <div id="phraseSelection" style="display:none; margin-top:32px;">
                 <div class="tag-title" style="margin-bottom:12px;">選擇用詞</div>
                 <div class="phrase-grid" id="phraseGrid"></div>
+                <div id="phraseDelegate"></div>
                 <div class="form-group" style="margin-top:20px;">
                     <label class="form-label">或自訂用詞</label>
                     <input type="text" class="form-input" id="customPhrase" placeholder="輸入您想要的用詞">
@@ -1159,6 +1161,7 @@
             <div class="form-group">
                 <label class="form-label">會場/收件地址 <span class="required">*</span></label>
                 <input type="text" class="form-input" id="deliveryAddress" placeholder="例：北港鎮○○路100號 / ○○葬儀會館第2廳">
+                <p class="form-hint">送到告別式會場，請補上訃聞寫的廳名</p>
             </div>
             <div class="form-group">
                 <label class="form-label">付款方式 <span class="required">*</span></label>
@@ -1375,6 +1378,52 @@
             note.style.display = 'block';
         }
 
+        // ===== 從會場頁、廟宇頁帶入送達地點（index-v2.html?to=huwei） =====
+        // 場合、名稱、配送區域、地址；會場地址要和 funeral-venues/ 一致
+        const PLACES = {
+            huwei: ['funeral', '虎尾惠來靜楓生命園區', '雲林縣（免運）', '雲林縣虎尾鎮惠來里惠來 201 號'],
+            douliu: ['funeral', '斗六八德生命園區', '雲林縣（免運）', '雲林縣斗六市文化路 633 巷 36 號'],
+            chiayi: ['funeral', '嘉義市立殯儀館', '嘉義縣（免運）', '嘉義縣水上鄉牛稠埔 100 之 13 號'],
+            xingang: ['funeral', '新港鄉立殯葬管理所禮廳', '嘉義縣（免運）', '嘉義縣新港鄉，地址請照訃聞'],
+            puzi: ['funeral', '朴子市立殯儀館', '嘉義縣（免運）', '嘉義縣朴子市竹圍里光復新路 2 號'],
+            lucao: ['funeral', '鹿草鄉立殯儀館', '嘉義縣（免運）', '嘉義縣鹿草鄉豊稠村 52 號'],
+            liujiao: ['funeral', '六腳鄉公立殯儀館', '嘉義縣（免運）', '嘉義縣六腳鄉第六公墓內'],
+            chaotian: ['temple', '北港朝天宮', '雲林縣（免運）', '雲林縣北港鎮'],
+            yimin: ['temple', '北港義民廟', '雲林縣（免運）', '雲林縣北港鎮'],
+            wude: ['temple', '北港武德宮', '雲林縣（免運）', '雲林縣北港鎮'],
+            fengtian: ['temple', '新港奉天宮', '嘉義縣（免運）', '嘉義縣新港鄉'],
+            peitian: ['temple', '朴子配天宮', '嘉義縣（免運）', '嘉義縣朴子市'],
+            chenghuang: ['temple', '嘉義城隍廟', '嘉義市（免運）', '嘉義市'],
+            zhenan: ['temple', '馬鳴山鎮安宮', '雲林縣（免運）', '雲林縣褒忠鄉'],
+        };
+        const placeKey = new URLSearchParams(location.search).get('to');
+        let place = Object.keys(PLACES).includes(placeKey) ? PLACES[placeKey] : null;
+        const placeAddress = () => place[0] === 'funeral' ? `${place[1]}（${place[3]}）廳名：` : `${place[1]}（${place[3]}）`;
+        function applyPlace() {
+            const [scene, name, area] = place;
+            order.scene = scene;
+            document.querySelectorAll('#step1 .scene-card').forEach(c => c.classList.toggle('selected', c.getAttribute('onclick').includes(scene)));
+            document.getElementById('deliveryArea').value = area;
+            document.getElementById('deliveryAddress').value = placeAddress();
+            if (scene === 'temple') document.getElementById('recipientName').value = name;
+            const note = document.getElementById('placeNote');
+            note.textContent = `送到${name}，地點已經帶入。請選花禮`;
+            note.hidden = false;
+            renderProducts();
+            goStep(2);
+        }
+        // 改送別的場合，就不是送到這裡了；客人自己改過的地址不動
+        function dropPlace() {
+            if (!place) return;
+            const box = document.getElementById('deliveryAddress');
+            if (box.value === placeAddress()) { box.value = ''; document.getElementById('deliveryArea').value = ''; }
+            const to = document.getElementById('recipientName');
+            if (to.value === place[1]) to.value = '';
+            document.getElementById('placeNote').hidden = true;
+            place = null;
+        }
+        if (place) window.addEventListener('DOMContentLoaded', applyPlace);
+
         // ===== 從輓聯／賀詞產生器帶入做好的卡片（?product=…&card=1） =====
         function applyToolCard() {
             let card = null;
@@ -1424,6 +1473,7 @@
             if (order.scene && order.scene !== scene) {
                 Object.assign(order, { selectedPhrase: '', celebType: '', cardPrefix: '', footerSuffix: '', fromTool: false });
                 dropCustom();
+                dropPlace();
             }
             order.scene = scene;
             document.querySelectorAll('#step1 .scene-card').forEach(c => c.classList.remove('selected'));
@@ -1593,11 +1643,12 @@
                 <div class="phrase-card-check">${mark(p)[1]}</div>
                 <div class="phrase-card-main">${p}</div>
             </div>
-        `).join('') + `
+        `).join('');
+            document.getElementById('phraseDelegate').innerHTML = `
             <div class="phrase-card phrase-delegate ${mark(DELEGATE)[0]}" onclick="selectPhrase(DELEGATE,this)">
                 <div class="phrase-card-check">${mark(DELEGATE)[1]}</div>
-                <div class="phrase-card-main">交給慶豐決定</div>
-                <p>不知道怎麼寫沒關係，我們選好，在 LINE 跟您確認</p>
+                <div><div class="phrase-card-main">交給慶豐決定</div>
+                <p>不知道怎麼寫沒關係，我們選好，在 LINE 跟您確認</p></div>
             </div>`;
             document.getElementById('phraseSelection').style.display = 'block';
             if (!quiet) document.getElementById('phraseSelection').scrollIntoView({ behavior: 'smooth', block: 'start' });

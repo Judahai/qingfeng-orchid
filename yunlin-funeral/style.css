@@ -522,6 +522,7 @@ footer a {
 .venue dd { margin: 0; overflow-wrap: anywhere; }
 .venue dd a { font-weight: 700; }
 .venue .note { margin: 16px 0 0; padding: 12px 14px; background: #f6f1e7; border-radius: 4px; }
+.venue .send { margin: 16px 0 0; }
 .venue .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; }
 .venue .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .venue-source { color: var(--muted); font-size: .95rem; }
@@ -582,7 +583,7 @@ footer a {
 /* 廟的故事 */
 .guide-god { color: #8a1c34; font-weight: 700; }
 .guide-step h3 { margin: 28px 0 8px; font-size: 1.1rem; }
-.guide-more { text-align: center; }
+.guide-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 24px; }
 .guide-more a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 流程頁封面與圖片 */
