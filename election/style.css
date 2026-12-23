@@ -3251,3 +3251,12 @@ body.person-card-open {
 
 .person-detail-header { background: var(--berry-deep); }
 .person-card-dialog { border-radius: 6px; }
+
+/* 名單頁：名字旁的送花連結 */
+.list-hint { margin-bottom: 20px; color: var(--text-dim); }
+.info-card .winner-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; }
+.info-card .winner-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.info-card .winner-list small { font-size: 0.92rem; color: var(--text-dim); white-space: nowrap; }
+.send-link { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-light); border-radius: 999px; color: var(--berry); font-weight: 700; font-size: 0.92rem; }
+.send-link:hover { background: var(--berry); border-color: var(--berry); color: #fff; }
+@media (max-width: 560px) { .info-card .winner-list { grid-template-columns: 1fr; } }
