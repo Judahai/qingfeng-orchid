@@ -1533,7 +1533,7 @@
 
         function renderPhrases(list) {
             const container = document.getElementById('phraseGrid');
-            const display = list.slice(0, 15);
+            const display = [...new Set(list)].slice(0, 15);
             container.innerHTML = display.map(p => `
             <div class="phrase-card" onclick="selectPhrase('${p}',this)">
                 <div class="phrase-card-check">${order.selectedPhrase === p ? '✓' : ''}</div>

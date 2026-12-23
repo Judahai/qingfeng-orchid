@@ -378,7 +378,7 @@
             function renderPhraseButtons() {
                 elPhraseContainer.innerHTML = '';
                 const maxDisplay = 15;
-                const toShow = currentPhrases.slice(0, maxDisplay);
+                const toShow = [...new Set(currentPhrases)].slice(0, maxDisplay);
                 
                 toShow.forEach(phrase => {
                     const btn = document.createElement('button');
