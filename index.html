@@ -79,530 +79,251 @@
         href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
         rel="stylesheet">
 
+    <link rel="stylesheet" href="theme.css?v=1">
     <style>
-        /* ===== Design System ===== */
-        :root {
-            --bg-white: #FAF8F3;
-            /* Cream color */
-            --bg-light: #F4F1E9;
-            /* Slightly darker cream for alternating */
-            --text-dark: #1A1A1A;
-            --text-mid: #555555;
-            --text-light: #999999;
-            --accent-gold: #B8860B;
-            /* Accent Gold */
-            --accent-gold-hover: #997009;
-            --primary-green: #1B4332;
-            /* Primary Dark Green */
-            --primary-green-hover: #143527;
-            --funeral-dark: #2c2c2c;
-            --funeral-bg: #1B4332;
-            --line-green: #06C755;
-            --border: #E8E6DF;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 10px 25px rgba(27, 67, 50, 0.08);
-            --radius: 12px;
-            --radius-lg: 16px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans TC', sans-serif; line-height: 1.75; }
+        h1, h2, h3 { font-family: var(--serif); }
+        a { color: inherit; }
+        .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-line { background: #06C755; color: #06210F; }
+        .btn-light { border: 1px solid rgba(255, 255, 255, .5); color: #fff; }
+        .btn-light:hover { background: rgba(255, 255, 255, .1); }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* 第一屏：照片就是主角 */
+        .home-hero { position: relative; background: #14110F; color: #fff; overflow: hidden; }
+        .home-hero picture { position: absolute; inset: 0 0 0 auto; width: 68%; }
+        .home-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+        .hero-copy { position: relative; min-height: min(76vh, 680px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 64px 0; }
+        .hero-copy h1 { font-size: 1.05rem; font-weight: 500; letter-spacing: .06em; color: var(--brass-light); max-width: none; }
+        .hero-copy .headline { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.24; margin: 14px 0 20px; }
+        .hero-copy .lead { max-width: 25em; color: rgba(255, 255, 255, .84); font-size: 1.06rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; max-width: none; }
+        .mobile-brand { display: none; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        /* 三個承諾 */
+        .promise { background: var(--pine); color: #fff; }
+        .promise ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+        .promise li { padding: 26px 28px; }
+        .promise li:first-child { padding-left: 0; }
+        .promise li + li { border-left: 1px solid rgba(255, 255, 255, .16); }
+        .promise strong { display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--brass-light); }
+        .promise span { color: rgba(255, 255, 255, .8); font-size: .95rem; }
 
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background: var(--bg-white);
-            color: var(--text-dark);
-            line-height: 1.7;
-        }
+        .section { padding: 88px 0; }
+        .section-head { max-width: 34em; margin-bottom: 36px; }
+        .section-head h2 { color: var(--pine); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.35; }
+        .section-head p { color: var(--ink-soft); margin-top: 8px; }
 
-        h1,
-        h2,
-        h3,
-        .step-title {
-            font-family: 'Noto Serif TC', serif;
-        }
+        /* 場合 */
+        .occasions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .occasion { text-decoration: none; display: block; }
+        .occasion figure { overflow: hidden; aspect-ratio: 3 / 4; background: #1b1b1b; border-radius: 4px; }
+        .occasion img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+        .occasion:hover img { transform: scale(1.04); }
+        .occasion h3 { font-size: 1.3rem; margin-top: 14px; color: var(--ink); }
+        .occasion p { color: var(--ink-soft); font-size: .95rem; }
 
-        /* ===== Hero ===== */
-        .hero {
-            min-height: 60vh;
-            background: var(--primary-green);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 80px 24px 60px;
-            position: relative;
-            overflow: hidden;
-        }
+        /* 款式 */
+        .catalog { background: var(--paper-deep); }
+        .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .product { background: #fff; text-decoration: none; display: flex; flex-direction: column; border-radius: 4px; overflow: hidden; transition: box-shadow .3s, transform .3s; }
+        .product:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .product img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; display: block; }
+        .product-body { padding: 22px 24px 24px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; flex: 1; }
+        .product-tag { grid-column: 1 / -1; color: var(--berry); font-size: .88rem; font-weight: 700; }
+        .product h3 { font-size: 1.4rem; color: var(--ink); }
+        .product .price { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; color: var(--pine); font-variant-numeric: tabular-nums; }
+        .product p { grid-column: 1 / -1; color: var(--ink-soft); }
+        .product small { grid-column: 1 / -1; color: var(--text-light); font-size: .82rem; }
 
-        .hero-photo-placeholder {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, var(--primary-green) 0%, #0d2818 100%);
-            opacity: 1;
-        }
+        /* 落款 */
+        .cards-section { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .cards-section .section-head { margin-bottom: 24px; }
+        .cards-section .detail { color: var(--ink-soft); }
+        .tool-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .btn-pine { background: var(--pine); color: #fff; }
+        .btn-berry { background: var(--berry); color: #fff; }
+        .paper-cards { display: flex; justify-content: center; gap: 28px; }
+        .paper-card { width: 168px; height: 380px; padding: 30px 20px; display: flex; flex-direction: row-reverse; justify-content: space-between; font-family: 'LXGW WenKai TC', var(--serif); position: relative; box-shadow: 0 18px 40px rgba(60, 45, 20, .18); text-decoration: none; }
+        .paper-card::before { content: ''; position: absolute; inset: 9px; border: 1px solid currentColor; opacity: .4; }
+        .paper-card span { writing-mode: vertical-rl; letter-spacing: .12em; font-size: .92rem; }
+        .paper-card span:nth-child(2) { font-size: 1.85rem; font-weight: 700; align-self: center; }
+        .paper-card span:nth-child(3) { align-self: flex-end; }
+        .paper-white { background: #FFFDF8; color: #22271F; transform: rotate(-2deg); }
+        .paper-red { background: #A9202B; color: #F6DC94; transform: translateY(26px) rotate(2deg); }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 700px;
-        }
+        .home-footer { background: var(--pine-deep); color: rgba(255, 255, 255, .76); padding: 56px 0; }
+        .home-footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 28px 48px; }
+        .home-footer strong { font-family: var(--serif); font-size: 1.5rem; color: #fff; display: block; }
+        .home-footer .tel { font-family: var(--serif); font-size: 1.5rem; color: var(--brass-light); text-decoration: none; font-variant-numeric: tabular-nums; }
+        .home-footer nav { display: flex; flex-wrap: wrap; gap: 6px 24px; grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 22px; }
+        .home-footer nav a { text-decoration: none; padding: 6px 0; }
+        .home-footer nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(184, 134, 11, 0.2);
-            color: var(--accent-gold);
-            padding: 6px 20px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 20px;
-            border: 1px solid rgba(184, 134, 11, 0.3);
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 12px;
-            letter-spacing: 4px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 36px;
-            font-weight: 400;
-        }
-
-        .hero-cta {
-            display: inline-block;
-            background: var(--accent-gold);
-            color: #fff;
-            padding: 16px 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s;
-            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.3);
-        }
-
-        .hero-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4);
-        }
-
-        /* ===== Main Content ===== */
-        .main-content {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        /* ===== Cleaned up old form CSS ===== */
-
-        /* ===== Footer ===== */
-        .site-footer {
-            background: var(--primary-green);
-            color: rgba(255, 255, 255, 0.6);
-            text-align: center;
-            padding: 48px 24px;
-            font-size: 0.85rem;
-            line-height: 2;
-        }
-
-        .site-footer a {
-            color: var(--accent-gold);
-            text-decoration: none;
-        }
-
-        .site-footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .scene-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .card-preview {
-                max-width: 100%;
-            }
-        }
-
-        /* === 首頁目錄與工具區專用樣式 === */
-        /* 頂部品牌列 */
-        .top-brand-bar {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #fff;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.95rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .brand-info strong {
-            font-family: 'Noto Serif TC', serif;
-            letter-spacing: 1px;
-            color: #d4af37;
-        }
-
-        .brand-info span {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.85rem;
-            margin-left: 6px;
-        }
-
-        .election-btn {
-            background: #d4af37;
-            color: #1a1a2e;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .election-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
-            color: #1a1a2e;
-        }
-
-        /* 目錄區塊 */
-        .catalog-section {
-            padding: 40px 20px;
-            background: #fafafa;
-        }
-
-        .catalog-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .catalog-header h2 {
-            font-family: 'Noto Serif TC', serif;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-size: 1.6rem;
-        }
-
-        .catalog-filters {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 8px 16px;
-            border: 1px solid #ddd;
-            background: #fff;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #666;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn.active {
-            background: #2c3e50;
-            color: #fff;
-            border-color: #2c3e50;
-        }
-
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .product-card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .product-img-placeholder {
-            width: 100%;
-            height: 200px;
-            background: #eee;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #f0f0f0;
-            object-fit: cover;
-        }
-
-        .product-info {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .scene-tag {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .tag-funeral {
-            background: #607D8B;
-        }
-
-        .tag-celebration {
-            background: #e74c3c;
-        }
-
-        .product-title {
-            font-size: 1.15rem;
-            color: #2c3e50;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .product-desc {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 15px;
-            line-height: 1.4;
-            flex-grow: 1;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .product-price {
-            font-size: 1.25rem;
-            color: #e74c3c;
-            font-weight: bold;
-            font-family: 'Inter', sans-serif;
-            text-align: right;
-            border-top: 1px dashed #eee;
-            padding-top: 15px;
-        }
-
-        /* 工具區塊 */
-        .tools-section {
-            padding: 40px 20px;
-            background: #fff;
-        }
-
-        .tools-card {
-            max-width: 800px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-
-        .tools-card h3 {
-            font-family: 'Noto Serif TC', serif;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-
-        .tools-card p {
-            color: #666;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-
-        .tools-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
+        @media (max-width: 768px) {
+            .mobile-brand { display: flex; justify-content: space-between; align-items: center; position: absolute; inset: 0 0 auto; z-index: 2; padding: 16px 20px; }
+            .mobile-brand a { text-decoration: none; }
+            .mobile-brand strong { font-family: var(--serif); font-size: 1.2rem; letter-spacing: .06em; }
+            .mobile-brand .tel { font-size: .95rem; font-weight: 700; padding: 8px 0; }
+            .home-hero picture { position: static; display: block; width: 100%; }
+            .home-hero img { height: auto; aspect-ratio: 1 / 1; object-position: 22% 50%; -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent); mask-image: linear-gradient(180deg, #000 66%, transparent); }
+            .hero-copy { min-height: 0; padding: 0 0 44px; margin-top: -34px; }
+            .hero-copy .headline { font-size: 2.5rem; margin: 8px 0 14px; }
+            .promise li, .promise li:first-child { padding: 18px 10px; text-align: center; }
+            .promise .wrap { width: 100%; }
+            .promise strong { font-size: 1.08rem; }
+            .promise span { font-size: .8rem; }
+            .section { padding: 60px 0; }
+            .occasions { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+            .products { grid-template-columns: 1fr; }
+            .cards-section { grid-template-columns: 1fr; gap: 40px; }
+            .paper-cards { padding-bottom: 26px; }
+            .paper-cards { gap: 6%; }
+            .paper-card { width: min(148px, 44%); height: 336px; padding: 30px 16px; }
+            .home-footer .wrap { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-
-
-    <!-- 窄幅品牌橫幅 -->
-    <header class="top-brand-bar">
-        <div class="brand-info">
-            <strong>慶豐蘭園</strong> <span>| 從農場到您家</span>
+    <header class="home-hero">
+        <div class="mobile-brand">
+            <a href="./"><strong>慶豐蘭園</strong></a>
+            <a class="tel" href="tel:0988811607">0988-811-607</a>
         </div>
-        <div style="display:flex; gap:8px;">
-            <a href="index-v2.html" class="election-btn" style="background:#27ae60; text-decoration:none;">一般訂花專區</a>
-            <a href="election/" class="election-btn"
-                style="text-decoration:none;" target="_blank">當選祝賀專區</a>
+        <picture>
+            <img src="images/site/hero.jpg" srcset="images/site/hero-800.jpg 800w, images/site/hero.jpg 1448w" sizes="(max-width: 768px) 134vw, 70vw" alt="慶豐蘭園的白色與紫紅色多梗蝴蝶蘭盆花" width="1448" height="1086" fetchpriority="high">
+        </picture>
+        <div class="wrap hero-copy">
+            <h1>雲林・嘉義蘭花禮專送</h1>
+            <p class="headline">人到不了，<br>讓花代替您到</p>
+            <p class="lead">無論是莊重的喪禮致哀，還是體面的開幕祝賀，每一次送花，都是一份不能出錯的心意。</p>
+            <div class="hero-actions">
+                <a href="https://line.me/R/ti/p/%40775yvfxq" class="btn btn-line" target="_blank" rel="noopener">LINE 詢問訂花</a>
+                <a href="#catalog-section" class="btn btn-light">看款式與價格</a>
+            </div>
         </div>
     </header>
 
-    <!-- 信任承諾區塊 (戴假外地不熟客的第一屏) -->
-    <section class="intro-section">
-        <div class="intro-content">
-            <h1>雲林・嘉義蘭花禮專送</h1>
-            <h2>人到不了，讓花代替您到</h2>
-            <p class="intro-text" id="introText">
-                無論是莊重的喪禮致哀，還是體面的開幕祝賀，每一次送花，都是一份不能出錯的心意。慶豐在地深耕 26 年，熟悉中南部各項禮俗與會場眉角。
-                <span class="intro-more">您只需提供基本資訊，我們將為您嚴格把關落款與用詞——像是往生者輩分較高、或平常信仰不同，落款用詞就有差別，這些細節我們會幫您留意。確保您的名字，穩穩地、體面地站在會場。</span>
-            </p>
-            <button type="button" class="intro-toggle" onclick="toggleIntro()" id="introToggleBtn">展開閱讀 ▾</button>
-            <div class="intro-actions">
-                <a href="https://line.me/R/ti/p/%40775yvfxq" class="intro-btn intro-btn-line" target="_blank" rel="noopener">LINE 詢問訂花</a>
-                <a href="yunlin-funeral/" class="intro-btn intro-btn-funeral">告別式送花怎麼選</a>
+    <section class="promise" aria-label="慶豐的服務">
+        <ul class="wrap">
+            <li><strong>北港蘭園</strong><span>產地當週新株</span></li>
+            <li><strong>雲嘉免運</strong><span>專人配送到場</span></li>
+            <li><strong>在地 26 年</strong><span>落款用詞把關</span></li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>要送去什麼場合？</h2>
+            </div>
+            <div class="occasions">
+                <a class="occasion" href="yunlin-funeral/">
+                    <figure><img src="images/site/occasion-farewell.jpg" alt="繫米金色緞帶的白色蝴蝶蘭盆花" width="460" height="613" loading="lazy"></figure>
+                    <h3>告別式</h3>
+                    <p>告別式送花怎麼選</p>
+                </a>
+                <a class="occasion" href="index-v2.html">
+                    <figure><img src="images/site/occasion-opening.jpg" alt="紅色花器搭配桃紅蝴蝶蘭的開幕盆花" width="460" height="613" loading="lazy"></figure>
+                    <h3>開幕喬遷</h3>
+                    <p>開幕、喬遷、落成</p>
+                </a>
+                <a class="occasion" href="election/">
+                    <figure><img src="images/site/occasion-elected.jpg" alt="紅色喜事花器搭配紫紅蝴蝶蘭的祝賀花禮" width="640" height="853" loading="lazy"></figure>
+                    <h3>當選祝賀</h3>
+                    <p>查當選人、訂祝賀蘭花</p>
+                </a>
+                <a class="occasion" href="index-v2.html">
+                    <figure><img src="images/site/occasion-temple.jpg" alt="繫桃紅緞帶的粉色蝴蝶蘭盆花" width="542" height="722" loading="lazy"></figure>
+                    <h3>廟宇聖誕</h3>
+                    <p>神明聖誕、進香</p>
+                </a>
             </div>
         </div>
     </section>
 
-    <style>
-    .intro-section { padding: 40px 20px 24px; background: linear-gradient(180deg, #fff 0%, #fafafa 100%); text-align: center; }
-    .intro-content { max-width: 700px; margin: 0 auto; }
-    .intro-content h1 { font-size:1rem; color:var(--accent-gold); letter-spacing:0.12em; margin-bottom:8px; }
-    .intro-content h2 { font-family:'Noto Serif TC', serif; color:#2c3e50; font-size:1.5rem; margin-bottom:14px; letter-spacing:0.05em; }
-    .intro-text { color:#666; font-size:1rem; line-height:1.9; max-width:580px; margin:0 auto; }
-    .intro-more { display:none; }
-    .intro-text.expanded .intro-more { display:inline; }
-    .intro-toggle { margin-top:10px; background:none; border:none; color:var(--accent-gold); font-size:0.9rem; font-weight:500; cursor:pointer; padding:6px 12px; }
-    .intro-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:14px; }
-    .intro-btn { padding:12px 22px; border-radius:50px; font-size:1rem; font-weight:700; text-decoration:none; border:1px solid transparent; }
-    .intro-btn-line { background:var(--line-green); color:#fff; }
-    .intro-btn-funeral { background:#fff; color:var(--primary-green); border-color:var(--primary-green); }
-    .intro-toggle:hover { text-decoration:underline; }
-    </style>
-
-    <script>
-    function toggleIntro() {
-        const text = document.getElementById('introText');
-        const btn = document.getElementById('introToggleBtn');
-        text.classList.toggle('expanded');
-        btn.textContent = text.classList.contains('expanded') ? '收合 ▴' : '展開閱讀 ▾';
-    }
-    </script>
-
-
-    <!-- 商品目錄照片牆 (依價位等級展示) -->
-    <section class="catalog-section" id="catalog-section">
-        <div class="catalog-header">
-            <h2>產地當週新株 ‧ 專人配送到場</h2>
-            <p style="color: #666; margin-top: 10px;">選好預算，下一步再選告別式、開幕、喬遷或廟宇場合</p>
-        </div>
-        <div class="catalog-grid" id="catalog-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-            
-            <!-- $3,500 經典款 -->
-            <a class="product-card" href="index-v2.html?product=level7">
-                <img src="images/orchid-trio-800.jpg" alt="綁緞帶的粉色、白色與桃紅蝴蝶蘭盆花，經典款示意" class="product-img-placeholder" decoding="async" width="800" height="640">
-                <div class="product-info">
-                    <span class="scene-tag" style="background:#B8860B;">熱銷入門</span>
-                    <h3 class="product-title">經典款</h3>
-                    <p class="product-desc">放在桌上就顯眼，心意不失禮
-                        <br><span style="font-size:0.78rem;color:#aaa;">情境示意圖・實品當週產地新株組盆</span></p>
-                    <div class="product-price">$3,500</div>
-                </div>
-            </a>
-
-            <!-- $5,000 走道尊榮款 -->
-            <a class="product-card" href="index-v2.html?product=level10">
-                <img src="images/orchid-trio-800.jpg" alt="粉色、白色與桃紅蝴蝶蘭大盆花，走道尊榮款" class="product-img-placeholder" decoding="async" loading="lazy" width="800" height="640">
-                <div class="product-info">
-                    <span class="scene-tag" style="background:#B8860B;">最受歡迎</span>
-                    <h3 class="product-title">走道尊榮款</h3>
-                    <p class="product-desc">走道旁一眼認出，您的名字不被擋
-                        <br><span style="font-size:0.78rem;color:#aaa;">園內實拍・當週產地新株</span></p>
-                    <div class="product-price">$5,000</div>
-                </div>
-            </a>
-
-            <!-- $6,000 門面首席款 -->
-            <a class="product-card" href="index-v2.html?product=level12">
-                <img src="images/orchid-premium-800.jpg" alt="白色與桃紅多梗蝴蝶蘭大型盆花，門面首席款示意" class="product-img-placeholder" decoding="async" loading="lazy" width="800" height="600">
-                <div class="product-info">
-                    <span class="scene-tag" style="background:#B8860B;">頂級尊榮</span>
-                    <h3 class="product-title">門面首席款</h3>
-                    <p class="product-desc">進場第一眼，看到的就是您的名字
-                        <br><span style="font-size:0.78rem;color:#aaa;">情境示意圖・實品氣勢依現場組盆更大</span></p>
-                    <div class="product-price">$6,000</div>
-                </div>
-            </a>
-
+    <section class="section catalog" id="catalog-section">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>產地當週新株，專人配送到場</h2>
+                <p>選好預算，下一步再選告別式、開幕、喬遷或廟宇場合</p>
+            </div>
+            <div class="products" id="catalog-grid">
+                <a class="product" href="index-v2.html?product=level7">
+                    <img src="images/products/level7-800.jpg" alt="綁緞帶的白色、桃紅與淡紫蝴蝶蘭盆花，經典款示意" width="800" height="630" loading="lazy">
+                    <div class="product-body">
+                        <span class="product-tag">熱銷入門</span>
+                        <h3>經典款</h3>
+                        <span class="price">$3,500</span>
+                        <p>放在桌上就顯眼，心意不失禮</p>
+                        <small>情境示意圖・實品當週產地新株組盆</small>
+                    </div>
+                </a>
+                <a class="product" href="index-v2.html?product=level10">
+                    <img src="images/products/level10-800.jpg" alt="粉色、白色與桃紅蝴蝶蘭大盆花，走道尊榮款" width="800" height="640" loading="lazy">
+                    <div class="product-body">
+                        <span class="product-tag">最受歡迎</span>
+                        <h3>走道尊榮款</h3>
+                        <span class="price">$5,000</span>
+                        <p>走道旁一眼認出，您的名字不被擋</p>
+                        <small>園內實拍・當週產地新株</small>
+                    </div>
+                </a>
+                <a class="product" href="index-v2.html?product=level12">
+                    <img src="images/products/orchid-premium-800.jpg" alt="白色與桃紅多梗蝴蝶蘭大型盆花，門面首席款示意" width="800" height="600" loading="lazy">
+                    <div class="product-body">
+                        <span class="product-tag">頂級尊榮</span>
+                        <h3>門面首席款</h3>
+                        <span class="price">$6,000</span>
+                        <p>進場第一眼，看到的就是您的名字</p>
+                        <small>情境示意圖・實品氣勢依現場組盆更大</small>
+                    </div>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- 工具＋頁尾整合區：商品可持續擴充，這塊固定在最下方 -->
-    <section class="bottom-section">
-        <div class="tools-card">
-            <h3>不知道落款怎麼寫？</h3>
-            <p>免費線上工具，30 秒產生正確格式的卡片，還能直接傳給家人確認</p>
-            <div class="tools-links">
-                <a href="condolence.html" class="hero-cta" style="padding:12px 28px; font-size:1rem;">奠儀輓聯產生器</a>
-                <a href="greeting.html" class="hero-cta" style="padding:12px 28px; font-size:1rem; background:var(--primary-green);">開幕賀詞產生器</a>
+    <section class="section">
+        <div class="wrap cards-section">
+            <div>
+                <div class="section-head">
+                    <h2>不知道落款怎麼寫？</h2>
+                    <p>免費線上工具，30 秒產生正確格式的卡片，還能直接傳給家人確認</p>
+                </div>
+                <p class="detail">您只需提供基本資訊，我們將為您嚴格把關落款與用詞——像是往生者輩分較高、或平常信仰不同，落款用詞就有差別，這些細節我們會幫您留意。確保您的名字，穩穩地、體面地站在會場。</p>
+                <div class="tool-links">
+                    <a href="condolence.html" class="btn btn-pine">奠儀輓聯產生器</a>
+                    <a href="greeting.html" class="btn btn-berry">開幕賀詞產生器</a>
+                </div>
+            </div>
+            <div class="paper-cards" aria-hidden="true">
+                <div class="paper-card paper-white"><span>陳府老先生 千古</span><span>福壽全歸</span><span>王小明 敬輓</span></div>
+                <div class="paper-card paper-red"><span>祝 開幕誌慶</span><span>駿業宏開</span><span>李小明 敬賀</span></div>
             </div>
         </div>
+    </section>
 
-        <footer class="site-footer" style="margin-top:32px;">
-            <p><strong>慶豐蘭園</strong> ‧ 雲林縣北港鎮 ‧ 在地深耕 26 年</p>
-            <p>訂購洽詢：<a href="tel:0988811607">0988-811-607</a></p>
-            <p>
-                <a href="index-v2.html">一般訂花專區</a> ‧
-                <a href="yunlin-funeral/">告別式送花指南</a> ‧
-                <a href="condolence.html">輓聯產生器</a> ‧
-                <a href="greeting.html">賀詞產生器</a> ‧
+    <footer class="home-footer">
+        <div class="wrap">
+            <div><strong>慶豐蘭園</strong>雲林縣北港鎮，在地深耕 26 年</div>
+            <div>訂購洽詢<br><a class="tel" href="tel:0988811607">0988-811-607</a></div>
+            <nav aria-label="頁尾">
+                <a href="index-v2.html">一般訂花專區</a>
+                <a href="election/">當選祝賀專區</a>
+                <a href="yunlin-funeral/">告別式送花指南</a>
+                <a href="condolence.html">輓聯產生器</a>
+                <a href="greeting.html">賀詞產生器</a>
                 <a href="faq.html">訂購須知</a>
-            </p>
-            <p style="margin-top:16px; opacity:0.6;">&copy; 2026 慶豐蘭園. All rights reserved.</p>
-        </footer>
-    </section>
+            </nav>
+            <small>&copy; 2026 慶豐蘭園</small>
+        </div>
+    </footer>
 
-    <style>
-    .bottom-section { padding: 40px 20px; background: #fff; }
-    </style>
-
-    <script src="nav.js?v=3"></script>
+    <script src="nav.js?v=4"></script>
 </body>
 </html>

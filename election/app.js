@@ -309,13 +309,13 @@ function renderPersonCard(person) {
         </div>
       </div>
       <div class="card-body">
-        <div class="card-info-row"><span class="info-icon">📍</span><span>${escapeHtml(formatLocation(person))}</span></div>
-        ${areas ? `<div class="card-info-row"><span class="info-icon">🗺️</span><span>${escapeHtml(areas)}</span></div>` : ''}
+        <div class="card-info-row"><span class="info-label-sm">地區</span><span>${escapeHtml(formatLocation(person))}</span></div>
+        ${areas ? `<div class="card-info-row"><span class="info-label-sm">涵蓋</span><span>${escapeHtml(areas)}</span></div>` : ''}
       </div>
       <div class="card-footer">
         ${elected
           ? `<a href="${escapeAttribute(buildOrderLink(person))}" target="_blank" rel="noopener" class="btn-line">LINE 訂祝賀蘭花</a>
-             <button type="button" class="btn-secondary btn-person-card" data-person-card-id="${escapeAttribute(person.Person_ID)}">同區當選人</button>`
+             ${person.Level === '縣長' ? '' : `<button type="button" class="btn-secondary btn-person-card" data-person-card-id="${escapeAttribute(person.Person_ID)}">${person.Level === '議員' ? '同區當選人' : '同縣市當選人'}</button>`}`
           : `<a href="${escapeAttribute(buildOrderLink(person))}" target="_blank" rel="noopener" class="btn-secondary">LINE 詢問送花</a>`}
       </div>
     </article>`;
@@ -334,7 +334,7 @@ function renderPersonCardDetail(person) {
 
   return `
     <div class="person-detail-header">
-      <span class="person-detail-region">🌸 ${escapeHtml(formatLocation(person))}</span>
+      <span class="person-detail-region">${escapeHtml(formatLocation(person))}</span>
       <h2 id="personCardName">${escapeHtml(person.Name)}</h2>
       <p>${escapeHtml(person.DisplayLevel)}當選人</p>
     </div>

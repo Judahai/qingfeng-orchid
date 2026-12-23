@@ -103,15 +103,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #faf8f3;
-      --cream-deep: #f2eee4;
-      --green: #1b4332;
-      --green-dark: #123326;
+      --cream: #faf6ee;
+      --cream-deep: #f1eadc;
+      --green: #17392c;
+      --green-dark: #0f271e;
       --green-soft: #e8efe9;
-      --gold: #b8860b;
+      --gold: #8f6a1e;
       --ink: #202420;
       --muted: #626862;
-      --line: #dedbd2;
+      --line: #e0d7c5;
       --white: #ffffff;
       --shadow: 0 16px 44px rgba(25, 51, 39, 0.08);
       --radius: 18px;
@@ -599,6 +599,21 @@
       .button {
         width: 100%;
       }
+    }
+
+    /* 首屏白花照片 */
+    .hero { background: var(--green-dark); }
+    .hero::after {
+      inset: 0 0 0 auto; width: min(52%, 640px); height: auto; border: 0; border-radius: 0; box-shadow: none;
+      background: url('../images/site/occasion-farewell.jpg') center 18% / cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%);
+    }
+    .hero .button-primary { background: #d9b871; color: var(--green-dark); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); }
+    @media (max-width: 760px) {
+      .hero::after { inset: 0 0 auto; width: 100%; height: 330px; background-position: center 12%;
+        -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent); }
+      .hero .hero-inner { padding-top: 290px; }
     }
   </style>
 </head>

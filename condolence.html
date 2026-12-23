@@ -157,27 +157,20 @@
     </style>
     <!-- 引入 html2canvas 用於產圖 -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="theme.css?v=1">
 </head>
-<body>
+<body class="page-funeral tool-page">
 
 
     <!-- 導覽列容器 -->
     <div id="nav-placeholder"></div>
 
-    <div class="container">
-        <div class="seo-content">
-            <h1>輓聯怎麼寫？</h1>
-            <p>準備花籃、輓聯或奠儀卡片時，常常不知道該怎麼寫才得體？其實台灣的喪禮卡片結構主要分為「上款（寫逝者）、中款（寫輓詞）、下款（落款）」三個部分。</p>
-            <h2>1. 稱謂與性別選擇</h2>
-            <p>上款會依據逝者的性別、年齡與婚姻狀況來決定稱呼。一般來說，男性尊稱「先生/老先生」，女性尊稱「女士/老夫人」。若女性有冠夫姓，傳統上也會加入夫姓。</p>
-            <h2>2. 宗教用詞禁忌</h2>
-            <p>佛教與道教常使用「往生淨土、高登蓮品」等詞；而基督教與天主教則絕對不可使用「千古」或佛道教詞彙，應改用「安息主懷、蒙主恩召、榮歸天家」等專用語。</p>
-            <h2>3. 年齡限制</h2>
-            <p>若是年輕或中年逝者（通常70歲以下），忌諱使用「福壽全歸」、「五福全歸」等高壽功德詞彙，應改用「英年玉折」、「天不假年」等表達惋惜之意。</p>
-            <h2>4. 下款怎麼落</h2>
-            <p>下款的敬語取決於送花的人，不是往生者。喪家自己人用「泣輓」，晚輩、學生、部屬用「拜輓」，平輩朋友與一般關係用「敬輓」。</p>
-        </div>
+    <header class="page-header"><div class="page-header-inner">
+        <h1>輓聯怎麼寫？</h1>
+        <p>準備花籃、輓聯或奠儀卡片時，常常不知道該怎麼寫才得體？其實台灣的喪禮卡片結構主要分為「上款（寫逝者）、中款（寫輓詞）、下款（落款）」三個部分。</p>
+    </div></header>
 
+    <div class="container">
         <div class="generator-grid">
             <div class="form-area">
                 <form id="generator-form">
@@ -263,17 +256,24 @@
                 </div>
                 <div class="action-buttons" style="margin-top: 20px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
                     <div>
-                        <button type="button" class="btn" style="background: #333333; color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onclick="downloadCondolenceCard()">📸 生成高清輓聯圖片</button>
+                        <button type="button" class="btn" style="background: #333333; color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onclick="downloadCondolenceCard()">生成高清輓聯圖片</button>
                         <p style="font-size: 0.8rem; color: #888; margin-top: 8px; margin-bottom: 0;">長按圖片即可儲存至手機</p>
                     </div>
-                    <button type="button" class="btn" style="background: white; color: #333; border: 1px solid #ccc; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px;" onclick="copyCardText()">📋 複製純文字</button>
+                    <button type="button" class="btn" style="background: white; color: #333; border: 1px solid #ccc; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px;" onclick="copyCardText()">複製純文字</button>
                     <div>
-                        <button type="button" class="btn" style="background: #2c5f8a; color: white; width: 100%; border-radius: 50px; font-size: 1.05rem; padding: 12px;" onclick="downloadWordFile()">📄 下載 Word 檔（標楷體可列印）</button>
+                        <button type="button" class="btn" style="background: #2c5f8a; color: white; width: 100%; border-radius: 50px; font-size: 1.05rem; padding: 12px;" onclick="downloadWordFile()">下載 Word 檔（標楷體可列印）</button>
                         <p style="font-size: 0.75rem; color: #999; margin: 4px 0 0;">Word 檔適合電腦開啟列印；手機請直接使用上方圖片功能</p>
                     </div>
-                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;" onclick="shareCardToFamily()">👨‍👩‍👧 傳給家人確認落款</button>
+                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;" onclick="shareCardToFamily()">傳給家人確認落款</button>
                 </div>
             </div>
+        </div>
+
+        <div class="seo-content">
+            <div><h2>稱謂與性別選擇</h2><p>上款會依據逝者的性別、年齡與婚姻狀況來決定稱呼。一般來說，男性尊稱「先生/老先生」，女性尊稱「女士/老夫人」。若女性有冠夫姓，傳統上也會加入夫姓。</p></div>
+            <div><h2>宗教用詞禁忌</h2><p>佛教與道教常使用「往生淨土、高登蓮品」等詞；而基督教與天主教則絕對不可使用「千古」或佛道教詞彙，應改用「安息主懷、蒙主恩召、榮歸天家」等專用語。</p></div>
+            <div><h2>年齡限制</h2><p>若是年輕或中年逝者（通常70歲以下），忌諱使用「福壽全歸」、「五福全歸」等高壽功德詞彙，應改用「英年玉折」、「天不假年」等表達惋惜之意。</p></div>
+            <div><h2>下款怎麼落</h2><p>下款的敬語取決於送花的人，不是往生者。喪家自己人用「泣輓」，晚輩、學生、部屬用「拜輓」，平輩朋友與一般關係用「敬輓」。</p></div>
         </div>
 
         <div class="cta-area">
@@ -288,7 +288,7 @@
     </div>
 
     <!-- 引用現有腳本 -->
-    <script src="nav.js?v=3"></script>
+    <script src="nav.js?v=4"></script>
     <script>
         // 渲染導覽列
         if(typeof renderNav === 'function') {

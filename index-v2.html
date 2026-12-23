@@ -927,9 +927,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css?v=1">
 </head>
 
-<body>
+<body class="order-page">
     <!-- Hero Section -->
     <section class="hero" id="heroSection">
         <div class="hero-photo-placeholder"></div>
@@ -1324,7 +1325,7 @@
     <!-- Phrase Database (production, read-only) -->
     <script src="phrase-database.js"></script>
     <!-- Shared Navigation -->
-    <script src="nav.js?v=3"></script>
+    <script src="nav.js?v=4"></script>
 
     <script>
         // ===== Constants =====
@@ -1385,10 +1386,10 @@
 
         // 固定款：本地圖片，秒開，不讀 Google
         const FIXED_PRODUCTS = [
-            { id: 'level7',     name: '經典款',     price: 3500, note: '產地直送' },
-            { id: 'level10',    name: '進階款',     price: 5000, note: '產地直送' },
-            { id: 'level12',    name: '尊榮款',     price: 6000, note: '產地直送', imageUrl: 'images/products/orchid-premium-400.jpg' },
-            { id: 'levelhight', name: '頂級款',     price: 10000, note: '產地直送' }
+            { id: 'level7',     name: '經典款',     price: 3500, note: '產地直送', imageUrl: 'images/products/level7-800.jpg' },
+            { id: 'level10',    name: '進階款',     price: 5000, note: '產地直送', imageUrl: 'images/products/level10-800.jpg' },
+            { id: 'level12',    name: '尊榮款',     price: 6000, note: '產地直送', imageUrl: 'images/products/orchid-premium-800.jpg' },
+            { id: 'levelhight', name: '頂級款',     price: 10000, note: '產地直送', imageUrl: 'images/products/levelhight-800.jpg' }
         ];
 
         // Google 動態商品：按了「查看更多」才載入

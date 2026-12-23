@@ -125,7 +125,7 @@
             font-size: 1.25rem;
             letter-spacing: 0;
             line-height: 1.5;             /* 直書時這是「字距」 */
-            color: #1a1a1a;
+            color: #F6DC94;               /* 紅底金字，與訂花頁的賀卡一致 */
             word-break: break-all;
             white-space: normal;
             display: flex;
@@ -158,25 +158,20 @@
     </style>
     <!-- 引入 html2canvas 用於產圖 -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="theme.css?v=1">
 </head>
-<body>
+<body class="page-joy tool-page">
 
 
     <!-- 導覽列容器 -->
     <div id="nav-placeholder"></div>
 
-    <div class="container">
-        <div class="seo-content">
-            <h1>開幕、喬遷與祝賀詞怎麼寫？</h1>
-            <p>在致贈開幕盆栽、喬遷蘭花或升官花禮時，賀卡代表著您滿滿的心意。一張體面的喜慶賀卡，結構同樣分為「上款（祝賀對象）、中款（賀詞）、下款（您的落款）」。</p>
-            <h2>1. 卡片基本結構</h2>
-            <p>上款通常寫上收禮人的公司名稱或姓名，並加上「祝」或「祝賀」。中款是卡片的靈魂，通常為四字成語。下款則是送禮人（您或公司）的名稱，加上「敬賀」。</p>
-            <h2>2. 行業別的精準用詞</h2>
-            <p>開幕送禮有許多學問。一般商業可使用「駿業宏開」、「大展鴻圖」；餐飲業適合「高朋滿座」、「賓客盈門」；醫療診所則要用「懸壺濟世」、「仁心仁術」；法律事務所則是「伸張正義」。用對成語更能展現專業與誠意。</p>
-            <h2>3. 喬遷、榮升與當選</h2>
-            <p>針對不同的喜事，賀詞也有講究。喬遷新居可用「華廈生輝」；祝賀長官榮升可選用「步步高升」；若是慶祝選舉當選，則以「眾望所歸」、「為民喉舌」最為合適。</p>
-        </div>
+    <header class="page-header"><div class="page-header-inner">
+        <h1>開幕、喬遷與祝賀詞怎麼寫？</h1>
+        <p>在致贈開幕盆栽、喬遷蘭花或升官花禮時，賀卡代表著您滿滿的心意。</p>
+    </div></header>
 
+    <div class="container">
         <div class="generator-grid">
             <div class="form-area">
                 <form id="generator-form">
@@ -229,11 +224,18 @@
                     <div class="card-line card-top" id="preview-top"></div>
                 </div>
                 <div class="action-buttons" style="margin-top: 20px; text-align: center;">
-                    <button type="button" class="btn" style="background: var(--primary-red); color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(211,47,47,0.3);" onclick="downloadGreetingCard()">📸 生成高清賀卡圖片</button>
+                    <button type="button" class="btn" style="background: var(--primary-red); color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(211,47,47,0.3);" onclick="downloadGreetingCard()">生成高清賀卡圖片</button>
                     <p style="font-size: 0.8rem; color: #888; margin-top: 8px;">長按圖片即可儲存至手機</p>
-                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;margin-top:10px;" onclick="shareCardToFamily()">👨‍👩‍👧 傳給家人確認用詞</button>
+                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;margin-top:10px;" onclick="shareCardToFamily()">傳給家人確認用詞</button>
                 </div>
             </div>
+        </div>
+
+        <div class="seo-content">
+            <div><h2>格式怎麼看</h2><p>一張體面的喜慶賀卡，結構同樣分為「上款（祝賀對象）、中款（賀詞）、下款（您的落款）」。</p></div>
+            <div><h2>卡片基本結構</h2><p>上款通常寫上收禮人的公司名稱或姓名，並加上「祝」或「祝賀」。中款是卡片的靈魂，通常為四字成語。下款則是送禮人（您或公司）的名稱，加上「敬賀」。</p></div>
+            <div><h2>行業別的精準用詞</h2><p>開幕送禮有許多學問。一般商業可使用「駿業宏開」、「大展鴻圖」；餐飲業適合「高朋滿座」、「賓客盈門」；醫療診所則要用「懸壺濟世」、「仁心仁術」；法律事務所則是「伸張正義」。用對成語更能展現專業與誠意。</p></div>
+            <div><h2>喬遷、榮升與當選</h2><p>針對不同的喜事，賀詞也有講究。喬遷新居可用「華廈生輝」；祝賀長官榮升可選用「步步高升」；若是慶祝選舉當選，則以「眾望所歸」、「為民喉舌」最為合適。</p></div>
         </div>
 
         <div class="cta-area">
@@ -248,7 +250,7 @@
     </div>
 
     <!-- 引用現有腳本 -->
-    <script src="nav.js?v=3"></script>
+    <script src="nav.js?v=4"></script>
     <script>
         if(typeof renderNav === 'function') {
             document.getElementById('nav-placeholder').innerHTML = renderNav();

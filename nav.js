@@ -61,34 +61,34 @@
 
         /* ===== 頂部導覽列（桌面） ===== */
         .qf-nav-top {
-            position: fixed; top: 32px; left: 0; right: 0; z-index: 9000;
-            background: rgba(255,255,255,0.95);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+            background: rgba(250,246,238,0.96);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid #e9ecef;
+            border-bottom: 1px solid #e0d7c5;
             display: flex; align-items: center; justify-content: space-between;
-            padding: 0 24px; height: 56px;
+            padding: 0 max(24px, calc((100vw - 1160px) / 2)); height: 64px;
             font-family: 'Noto Sans TC', sans-serif;
         }
         .qf-nav-brand {
             font-family: 'Noto Serif TC', serif;
-            font-size: 1.1rem; font-weight: 700; color: #1a1a1a;
+            font-size: 1.3rem; font-weight: 700; color: #17392c;
             text-decoration: none; letter-spacing: 1px;
         }
         .qf-nav-links { display: flex; gap: 8px; align-items: center; }
         .qf-nav-link {
             display: flex; align-items: center; gap: 6px;
             padding: 8px 16px; border-radius: 8px;
-            color: #555; text-decoration: none;
-            font-size: 0.9rem; font-weight: 500;
+            color: #4d534b; text-decoration: none;
+            font-size: 0.95rem; font-weight: 500;
             transition: all 0.2s;
         }
-        .qf-nav-link:hover { background: #f5f5f5; color: #1a1a1a; }
-        .qf-nav-link.active { background: #1a1a1a; color: #fff; }
-        .qf-nav-link.active svg { stroke: #fff; }
+        .qf-nav-link svg { display: none; }
+        .qf-nav-link:hover { color: #17392c; background: #f1eadc; }
+        .qf-nav-link.active { color: #17392c; font-weight: 700; box-shadow: inset 0 -2px 0 #8f6a1e; border-radius: 0; }
         .qf-nav-line {
             display: flex; align-items: center; gap: 6px;
-            padding: 8px 16px; border-radius: 8px;
-            background: #06C755; color: #fff;
+            padding: 9px 20px; border-radius: 999px; margin-left: 8px;
+            background: #06C755; color: #06210f;
             text-decoration: none; font-size: 0.9rem; font-weight: 600;
             transition: transform 0.2s;
         }
@@ -98,9 +98,9 @@
         .qf-nav-bottom {
             display: none;
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
-            background: rgba(255,255,255,0.97);
+            background: rgba(250,246,238,0.98);
             backdrop-filter: blur(12px);
-            border-top: 1px solid #e9ecef;
+            border-top: 1px solid #e0d7c5;
             height: 60px;
             font-family: 'Noto Sans TC', sans-serif;
         }
@@ -110,11 +110,11 @@
         }
         .qf-nav-tab {
             display: flex; flex-direction: column; align-items: center; gap: 2px;
-            color: #999; text-decoration: none; font-size: 0.7rem; font-weight: 500;
+            color: #6b675d; text-decoration: none; font-size: 0.72rem; font-weight: 500;
             padding: 4px 0; transition: color 0.2s;
         }
-        .qf-nav-tab.active { color: #1a1a1a; }
-        .qf-nav-tab.active svg { stroke: #1a1a1a; }
+        .qf-nav-tab.active { color: #17392c; font-weight: 700; }
+        .qf-nav-tab.active svg { stroke: #8f6a1e; }
 
         /* ===== 響應式 ===== */
         @media (max-width: 768px) {
