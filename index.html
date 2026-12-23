@@ -198,7 +198,16 @@
 
         /* 訃聞／邀請函 */
         .invite { margin-top: 40px; padding: 28px 32px; background: #fff; border-radius: 4px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
-        .invite-next { margin-top: 18px; }
+        .paths-title { margin: 64px 0 24px; color: var(--cocoa); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.35; }
+        .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .path { position: relative; isolation: isolate; overflow: hidden; min-height: 330px; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 4px; color: #fff; }
+        .path-joy { background: #5a0f1f; }
+        .path-farewell { background: #1f1613; }
+        .path img { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; object-position: center 22%; mix-blend-mode: lighten; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+        .path h3 { font-size: 1.9rem; }
+        .path p { max-width: 10.5em; margin: 6px 0 22px; color: rgba(255, 255, 255, .9); }
+        .path-links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .path-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 48px; color: #fff; text-shadow: 0 1px 6px rgba(20, 8, 8, .8); font-weight: 700; text-underline-offset: 5px; }
         .invite h3 { font-size: 1.4rem; color: var(--cocoa); }
         .invite p { color: var(--ink-soft); }
         .invite-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
@@ -238,6 +247,9 @@
             .promise span { font-size: .8rem; }
             .section { padding: 60px 0; }
             .occasions { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+            .paths { grid-template-columns: 1fr; }
+            .paths-title { margin-top: 48px; }
+            .path { min-height: 300px; padding: 26px 22px; }
             .products { grid-template-columns: 1fr; }
             .cards-section { grid-template-columns: 1fr; gap: 40px; }
             .paper-cards { padding-bottom: 26px; }
@@ -314,24 +326,19 @@
                     <div class="urgent">時間很趕，直接來電<br><a href="tel:0988811607">0988-811-607</a> <a href="tel:0920260206">0920-260-206</a></div>
                 </div>
             </div>
-            <div class="invite invite-next">
-                <div>
-                    <h3>有喜事要送花？</h3>
-                    <p>開幕、入厝、婚禮、廟宇聖誕，習俗和賀詞一步一步看，也有在地廟會的日子。</p>
+            <h2 class="paths-title">不知道怎麼送？一步一步看</h2>
+            <div class="paths">
+                <div class="path path-joy">
+                    <img src="images/site/occasion-opening.jpg" alt="" width="460" height="613" loading="lazy">
+                    <h3>有喜事</h3>
+                    <p>開幕、入厝、婚禮、廟會，習俗和賀詞都在這裡</p>
+                    <div class="path-links"><a class="btn btn-line" href="gift-guide/">喜事送花流程</a><a href="temples/">附近的廟怎麼來的</a></div>
                 </div>
-                <div class="invite-actions">
-                    <a class="btn btn-berry" href="gift-guide/">喜事送花流程</a>
-                    <a class="btn btn-ink" href="temples/">附近的廟怎麼來的</a>
-                </div>
-            </div>
-            <div class="invite invite-next">
-                <div>
-                    <h3>告別式會場在哪裡？</h3>
-                    <p>虎尾、斗六、北港、嘉義市、新港、朴子、鹿草、六腳，地址都整理好了。</p>
-                </div>
-                <div class="invite-actions">
-                    <a class="btn btn-cocoa" href="funeral-venues/">看會場地址</a>
-                    <a class="btn btn-ink" href="funeral-guide/">告別式流程，一步一步看</a>
+                <div class="path path-farewell">
+                    <img src="images/site/occasion-farewell.jpg" alt="" width="460" height="613" loading="lazy">
+                    <h3>告別式</h3>
+                    <p>先做什麼、花送到哪裡、卡片怎麼寫</p>
+                    <div class="path-links"><a class="btn btn-line" href="funeral-guide/">告別式流程</a><a href="funeral-venues/">雲林嘉義會場地址</a></div>
                 </div>
             </div>
         </div>

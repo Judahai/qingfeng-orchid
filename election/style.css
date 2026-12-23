@@ -9,9 +9,9 @@
 :root {
   /* Warm neutral hierarchy */
   --paper:      #fffdf8;
-  --space:      #c9c8c2;
-  --space-light:#e8e6e0;
-  --space-dark: #a8a69e;
+  --space:      #e2d5ba;
+  --space-light:#f1e8d6;
+  --space-dark: #a08d63;
 
   /* Core palette */
   --bg:        #faf6ee;
