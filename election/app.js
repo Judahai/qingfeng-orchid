@@ -67,13 +67,15 @@ function isPublicVillageValue(person) {
   return person.Level === '里長';
 }
 
-// 雲林、嘉義是配送範圍，排在最前面；同縣市依縣市長、鄉鎮市長、議員排列
+// 雲林、嘉義免運，排在最前面，其次是台北到高雄可送的縣市；同縣市依縣市長、鄉鎮市長、議員排列
 const CITY_FIRST = ['雲林縣', '嘉義縣', '嘉義市'];
+const CITY_WEST = ['臺北市', '新北市', '桃園市', '新竹縣', '新竹市', '苗栗縣', '臺中市', '彰化縣', '臺南市', '高雄市'];
+const CITY_ORDER = [...CITY_FIRST, ...CITY_WEST];
 const LEVEL_ORDER = ['縣長', '鄉鎮市長', '議員'];
 
 function cityRank(city) {
-  const index = CITY_FIRST.indexOf(city);
-  return index === -1 ? CITY_FIRST.length : index;
+  const index = CITY_ORDER.indexOf(city);
+  return index === -1 ? CITY_ORDER.length : index;
 }
 
 function compareCity(a, b) {
