@@ -53,7 +53,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
         rel="stylesheet">
 
     <style>
@@ -566,93 +566,6 @@
             margin-bottom: 10px;
         }
 
-        .card-preview-inner {
-            font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif !important;
-            writing-mode: vertical-rl;
-            -webkit-writing-mode: vertical-rl;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: stretch;
-            width: 180px;
-            height: 432px;
-            /* 1:2.4 ratio, slightly larger for readability */
-            padding: 8% 16px;
-            box-sizing: border-box;
-            border-radius: 4px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .card-preview-inner {
-                width: clamp(140px, 45vw, 200px);
-                height: clamp(336px, 108vw, 480px);
-                /* 1:2.4 ratio with clamp to prevent landscape blowout */
-            }
-        }
-
-        /* Themes — 印刷模擬配色 */
-        .card-theme-funeral {
-            background-color: #FAF8F3 !important;
-            /* 米白紙色，模擬實際厚卡紙 */
-            color: #1A1A1A !important;
-            /* 墨黑 */
-            border: 1px solid #E8E6DF;
-        }
-
-        .card-theme-funeral .card-preview-phrase {
-            color: #1A1A1A !important;
-        }
-
-        .card-theme-celebration {
-            background-color: #C41E24 !important;
-            /* 典雅中式紅，模擬實際印刷紅卡紙 */
-            color: #1A1A1A !important;
-            /* 墨黑 */
-            border: 1px solid #A01A1F;
-        }
-
-        .card-theme-celebration .card-preview-phrase {
-            color: #1A1A1A !important;
-        }
-
-        /* Columns */
-        .card-preview-to {
-            font-size: 0.9rem;
-            font-weight: 400;
-            text-align: right;
-            align-self: flex-start;
-            height: 100%;
-            line-height: 1.4;
-        }
-
-        .card-preview-phrase {
-            font-size: 1.62rem;
-            /* 1.8x of upper inscription (0.9 * 1.8 = 1.62) */
-            font-weight: 700;
-            text-align: center;
-            align-self: center;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1.4;
-            letter-spacing: 0.15em;
-        }
-
-        .card-preview-from {
-            font-size: 0.8rem;
-            font-weight: 400;
-            text-align: left;
-            align-self: flex-end;
-            height: 100%;
-            display: flex;
-            align-items: flex-end;
-            line-height: 1.4;
-        }
-
         /* ===== Buttons ===== */
         .btn-row {
             display: flex;
@@ -778,43 +691,6 @@
         /* ===== 美化補丁 v1（可整段移除還原）===== */
         /* ============================== */
 
-        /* --- 卡片預覽：從「色塊」變「實體卡紙」 --- */
-        .card-preview-inner {
-            border-radius: 6px;
-            box-shadow:
-                0 1px 2px rgba(0,0,0,0.12),
-                0 8px 24px rgba(0,0,0,0.18),
-                inset 0 0 60px rgba(0,0,0,0.04);   /* 紙張內陰影，立體感 */
-            position: relative;
-        }
-        .card-preview-inner::before {              /* 內框金線，像真卡的燙邊 */
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border: 1px solid rgba(184, 134, 11, 0.45);
-            border-radius: 3px;
-            pointer-events: none;
-        }
-        .card-theme-funeral {
-            background: linear-gradient(160deg, #FCFAF5 0%, #F3EFE6 100%) !important; /* 米白紙紋 */
-        }
-        .card-theme-funeral::before {
-            border-color: rgba(120, 120, 120, 0.35); /* 喪禮卡用銀灰線，不用金 */
-        }
-        .card-theme-celebration {
-            background: linear-gradient(160deg, #CE2229 0%, #B01B21 100%) !important; /* 紅卡漸層 */
-        }
-        .card-theme-celebration,
-        .card-theme-celebration .card-preview-phrase,
-        .card-theme-celebration .card-preview-to,
-        .card-theme-celebration .card-preview-from {
-            color: #F5D67A !important;              /* 紅卡配砂金字，模擬燙金 */
-            text-shadow: 0 1px 1px rgba(0,0,0,0.25);
-        }
-        .card-preview-label {
-            letter-spacing: 2px;
-        }
-
         /* --- 選項按鈕：加大、有觸感 --- */
         .tag-btn {
             padding: 10px 22px;
@@ -927,7 +803,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="theme.css?v=5">
+    <link rel="stylesheet" href="theme.css?v=6">
 </head>
 
 <body class="order-page">
@@ -1198,16 +1074,12 @@
             <!-- Card Preview -->
             <div class="card-preview" id="cardPreview" style="display:none;">
                 <div class="card-preview-label">卡片預覽（直式）</div>
-                <div class="card-preview-inner card-theme-celebration">
-                    <div class="card-preview-to" id="previewTo"></div>
-                    <div class="card-preview-phrase" id="previewPhrase"></div>
-                    <div class="card-preview-from" id="previewFrom"></div>
-                </div>
+                <canvas class="qf-card" id="card" width="1080" height="1620"><span id="previewTo"></span> <span id="previewPhrase"></span> <span id="previewFrom"></span></canvas>
             </div>
 
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="goStep(3)">上一步</button>
-                <button class="btn btn-primary" onclick="confirmCard()">卡片沒問題，下一步</button>
+                <button class="btn btn-primary" onclick="confirmCard()">下一步</button>
             </div>
         </div>
 
@@ -1324,6 +1196,7 @@
     </footer>
 
     <!-- Phrase Database (production, read-only) -->
+    <script src="card.js"></script>
     <script src="phrase-database.js"></script>
     <!-- Shared Navigation -->
     <script src="nav.js?v=6"></script>
@@ -1724,8 +1597,7 @@
             updatePreview();
         }
 
-        async function updatePreview() {
-            await document.fonts.ready;
+        function updatePreview() {
             const phrase = document.getElementById('customPhrase')?.value || order.selectedPhrase || '（用詞）';
             const sender = document.getElementById('senderName')?.value || '（送禮人）';
             let topLine = '';
@@ -1755,33 +1627,12 @@
                 topLine = `${order.scene === 'temple' && order.cardPrefix || '祝 '}${rn}`;
             }
 
-            const previewInner = document.querySelector('.card-preview-inner');
-            if (previewInner) {
-                if (order.scene === 'funeral') {
-                    previewInner.className = 'card-preview-inner card-theme-funeral';
-                } else {
-                    previewInner.className = 'card-preview-inner card-theme-celebration';
-                }
-            }
-
             document.getElementById('previewTo').textContent = topLine;
             document.getElementById('previewPhrase').textContent = phrase;
             document.getElementById('previewFrom').textContent = `${sender} ${order.footerSuffix}`;
-            // 上下款過長時自動縮字，避免被卡片高度截斷
-            requestAnimationFrame(() => {
-                const inner = document.querySelector('.card-preview-inner');
-                if (!inner) return;
-                const maxH = inner.clientHeight - 20;
-                [['previewTo', 0.9], ['previewFrom', 0.8]].forEach(([id, base]) => {
-                    const el = document.getElementById(id);
-                    if (!el) return;
-                    let size = base;
-                    el.style.fontSize = size + 'rem';
-                    while (el.scrollWidth > maxH && size > 0.5) {  // 直書模式下 scrollWidth 是文字長度方向
-                        size -= 0.05;
-                        el.style.fontSize = size + 'rem';
-                    }
-                });
+            QFCard.render(document.getElementById('card'), {
+                theme: order.scene === 'funeral' ? 'funeral' : 'joy',
+                top: topLine, middle: phrase, bottom: `${sender} ${order.footerSuffix}`
             });
             document.getElementById('cardPreview').style.display = 'block';
         }

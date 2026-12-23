@@ -83,7 +83,6 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .tool-page .phrase-btn { padding: 10px 16px; }
 .tool-page .phrase-btn:not(.active):not(:hover) { background: #fff; }
 .tool-page .action-buttons .btn { border-width: 0; box-shadow: none !important; font-family: inherit; font-weight: 700; min-height: 50px; cursor: pointer; }
-.tool-page .card-preview { max-width: 100%; }
 .tool-page .seo-content {
     margin: 72px 0 0;
     padding: 40px 0 0;
@@ -168,3 +167,13 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .card-products span { font-variant-numeric: tabular-nums; }
 .cta-note { margin-bottom: 20px; }
 @media (max-width: 480px) { .card-products { gap: 8px; } .tool-page .cta-area { padding-inline: 14px; } }
+
+/* 產生器：卡片下方的動作 */
+.card-actions { max-width: 340px; margin: 24px auto 0; display: grid; gap: 10px; text-align: center; }
+.card-actions button { font: inherit; cursor: pointer; }
+.card-actions .btn-main, .card-actions .btn-plain { padding: 13px; border-radius: 50px; font-weight: 700; font-size: 1.05rem; border: 1px solid var(--cocoa); }
+.card-actions .btn-main { background: var(--cocoa); color: #fff; }
+.page-joy .card-actions .btn-main { background: var(--berry); border-color: var(--berry); }
+.card-actions .btn-plain { background: transparent; color: var(--cocoa); }
+.card-actions .link-btn { border: 0; background: none; color: var(--cocoa); text-decoration: underline; text-underline-offset: 5px; padding: 8px; }
+.card-actions button:disabled { opacity: .6; }
