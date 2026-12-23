@@ -1,6 +1,7 @@
 // ============================================================
-// 慶豐蘭園 · 人物查詢 — 候選人與現任公職統一介面
-// 候選人名單由網站靜態檔案提供，不依賴 Google 試算表即時回應。
+// 慶豐蘭園 · 2026 當選人名單
+// 預設顯示當選人；其他參選人仍保留，可用姓名或「全部參選人」查到。
+// 資料：中選會 115/12/4 當選公告、鄉鎮市長開票結果。
 // ============================================================
 
 const CONFIG = {
@@ -17,25 +18,21 @@ function trackElectionEvent(eventName, parameters = {}) {
   window.gtag('event', eventName, parameters);
 }
 
-function normalizeCandidate(candidate) {
+function normalizePerson(person) {
   return {
-    ...candidate,
-    Person_ID: candidate.ID,
-    DataType: 'candidate',
-    Level: candidate.Level || '',
-    DisplayLevel: candidate.Level === '縣長' ? '縣市長' : (candidate.Level || ''),
+    ...person,
+    Person_ID: person.ID,
+    DataType: person.Elected ? 'elected' : 'runner',
+    Level: person.Level || '',
+    DisplayLevel: displayLevel(person),
   };
 }
 
-function normalizeOfficial(official) {
-  return {
-    ...official,
-    Person_ID: official.Official_ID,
-    DataType: 'official',
-    Level: official.Current_Level || '村里長',
-    DisplayLevel: official.Current_Level || '村里長',
-    Status: official.Current_Status || '現任',
-  };
+function displayLevel(person) {
+  if (person.Level === '縣長') return person.City?.endsWith('市') ? '市長' : '縣長';
+  if (person.Level === '議員') return `${person.City || ''}議員`;
+  const unit = String(person.District || '').slice(-1);
+  return /[鄉鎮市區]/.test(unit) ? `${unit}長` : person.Level;
 }
 
 function personCoverageAreas(person) {
@@ -47,13 +44,11 @@ function personCoverageAreas(person) {
     areas.push(district);
   }
 
-  if (person.DataType === 'candidate') {
-    village
-      .split(/[、,，/／]/)
-      .map(area => area.trim())
-      .filter(area => /[市區鎮鄉]$/.test(area))
-      .forEach(area => areas.push(area));
-  }
+  village
+    .split(/[、,，/／]/)
+    .map(area => area.trim())
+    .filter(area => /[市區鎮鄉]$/.test(area))
+    .forEach(area => areas.push(area));
 
   return [...new Set(areas)];
 }
@@ -61,7 +56,6 @@ function personCoverageAreas(person) {
 function personMatchesDistrict(person, district) {
   if (!district) return true;
   if (
-    person.DataType === 'candidate' &&
     ['全縣', '全市', '平地原住民', '山地原住民'].includes(person.District)
   ) return true;
   return personCoverageAreas(person).includes(district);
@@ -70,20 +64,33 @@ function personMatchesDistrict(person, district) {
 function isPublicVillageValue(person) {
   const village = String(person.Village || '').trim();
   if (!village || /^C\d+$/i.test(village) || /[、,，/／]/.test(village)) return false;
-  return person.DataType === 'official' || person.Level === '里長';
+  return person.Level === '里長';
+}
+
+// 雲林、嘉義是配送範圍，排在最前面；同縣市依縣市長、鄉鎮市長、議員排列
+const CITY_FIRST = ['雲林縣', '嘉義縣', '嘉義市'];
+const LEVEL_ORDER = ['縣長', '鄉鎮市長', '議員'];
+
+function cityRank(city) {
+  const index = CITY_FIRST.indexOf(city);
+  return index === -1 ? CITY_FIRST.length : index;
+}
+
+function compareCity(a, b) {
+  return cityRank(a) - cityRank(b) || String(a).localeCompare(String(b), 'zh-TW');
 }
 
 function sortPeople(people) {
   return [...people].sort((a, b) => {
-    const city = (a.City || '').localeCompare(b.City || '', 'zh-TW');
+    if (a.DataType !== b.DataType) return a.DataType === 'elected' ? -1 : 1;
+    const city = compareCity(a.City || '', b.City || '');
     if (city !== 0) return city;
-    const district = (a.District || '').localeCompare(b.District || '', 'zh-TW');
+    const level = LEVEL_ORDER.indexOf(a.Level) - LEVEL_ORDER.indexOf(b.Level);
+    if (level !== 0) return level;
+    const district = (a.District || '').localeCompare(b.District || '', 'zh-TW', { numeric: true });
     if (district !== 0) return district;
     const village = (a.Village || '').localeCompare(b.Village || '', 'zh-TW');
     if (village !== 0) return village;
-    const aNumber = parseInt(a.Number, 10) || 9999;
-    const bNumber = parseInt(b.Number, 10) || 9999;
-    if (aNumber !== bNumber) return aNumber - bNumber;
     return (a.Name || '').localeCompare(b.Name || '', 'zh-TW');
   });
 }
@@ -92,12 +99,12 @@ async function fetchPeople(force = false) {
   const grid = document.getElementById('candidateGrid');
   if (force && grid) grid.innerHTML = '<div class="loading-state">人物資料重新載入中…</div>';
 
-  let candidateData;
+  let data;
   try {
-    candidateData = await window.SITE_DATA.fetchJson('assets/candidates-backup-20260915.json', {
-      cacheKey: 'candidates-static-20260915',
+    data = await window.SITE_DATA.fetchJson('assets/people-2026.json', {
+      cacheKey: 'people-2026-1204',
       force,
-      timeoutMs: 5000,
+      timeoutMs: 8000,
     });
   } catch (error) {
     console.error('網站名單載入失敗:', error);
@@ -105,62 +112,18 @@ async function fetchPeople(force = false) {
     return;
   }
 
-  const candidates = Array.isArray(candidateData)
-    ? candidateData.filter(item => item && item.ID && item.Name).map(normalizeCandidate)
+  const people = Array.isArray(data)
+    ? data.filter(item => item && item.ID && item.Name).map(normalizePerson)
     : [];
-
-  const officials = [];
-
-  if (!candidates.length && !officials.length) {
+  if (!people.length) {
     showLoadError();
     return;
   }
 
-  allPeople = sortPeople([...candidates, ...officials]);
-  updateHeroStats(candidates.length, officials.length);
-  updateCoverageSummary(candidates);
+  allPeople = sortPeople(people);
+  updateHeroStats(people);
   rebuildAllDropdowns();
   applyFilters();
-}
-
-function updateCoverageSummary(candidates) {
-  const summary = document.getElementById('coverageSummary');
-  if (!summary) return;
-  const counts = new Map();
-  candidates.forEach(candidate => {
-    const city = String(candidate.City || '').trim();
-    if (city) counts.set(city, (counts.get(city) || 0) + 1);
-  });
-  const labels = [...counts.entries()]
-    .sort(([a], [b]) => a.localeCompare(b, 'zh-TW'))
-    .map(([city, count]) => `${city} ${count} 位`);
-  summary.textContent = labels.length ? `目前候選人名單：${labels.join('、')}` : '目前尚無已查核的候選人名單';
-}
-
-function parsePublicDate(value) {
-  const match = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(String(value || '').trim());
-  if (!match) return null;
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  if (date.getFullYear() !== Number(match[1]) || date.getMonth() !== Number(match[2]) - 1 || date.getDate() !== Number(match[3])) return null;
-  date.setHours(0, 0, 0, 0);
-  return date;
-}
-
-function matchesHqDate(person, filter, today = new Date()) {
-  if (!filter) return true;
-  if (person.DataType !== 'candidate') return false;
-  const date = parsePublicDate(person.HQ_Date);
-  if (filter === 'known') return Boolean(date);
-  if (!date) return false;
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  if (filter === 'upcoming') return date >= start;
-  if (filter === 'past') return date < start;
-  if (filter === 'next30') {
-    const end = new Date(start);
-    end.setDate(end.getDate() + 30);
-    return date >= start && date <= end;
-  }
-  return true;
 }
 
 function showLoadError() {
@@ -176,13 +139,15 @@ function showLoadError() {
   document.getElementById('retryPeople')?.addEventListener('click', () => fetchPeople(true));
 }
 
-function updateHeroStats(candidateCount, officialCount) {
-  const total = document.getElementById('totalCount');
-  const candidates = document.getElementById('candidateCount');
-  const officials = document.getElementById('officialCount');
-  if (total) total.textContent = candidateCount + officialCount;
-  if (candidates) candidates.textContent = candidateCount;
-  if (officials) officials.textContent = officialCount;
+function updateHeroStats(people) {
+  const elected = people.filter(person => person.DataType === 'elected');
+  const local = elected.filter(person => CITY_FIRST.includes(person.City));
+  const set = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value.toLocaleString('zh-TW');
+  };
+  set('electedCount', elected.length);
+  set('localCount', local.length);
 }
 
 function getTypeScopedPeople() {
@@ -219,7 +184,7 @@ function rebuildAllDropdowns() {
 
 function updateCityDropdown() {
   const cities = [...new Set(getTypeScopedPeople().map(person => person.City).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, 'zh-TW'));
+    .sort(compareCity);
   setSelectOptions(document.getElementById('cityFilter'), '全部縣市', cities);
 }
 
@@ -266,7 +231,7 @@ function updateLevelDropdown() {
     document.getElementById('levelFilter'),
     '全部層級',
     levels,
-    value => value === '縣長' ? '縣市長' : value
+    value => ({ 縣長: '縣市長', 鄉鎮市長: '鄉鎮市區長' })[value] || value
   );
 }
 
@@ -276,24 +241,25 @@ function applyFilters() {
   const district = document.getElementById('districtFilter')?.value || '';
   const village = document.getElementById('villageFilter')?.value || '';
   const level = document.getElementById('levelFilter')?.value || '';
-  const hqDate = document.getElementById('hqDateFilter')?.value || '';
   const name = document.getElementById('nameSearch')?.value.trim() || '';
 
   filteredPeople = allPeople.filter(person =>
-    (!type || person.DataType === type) &&
+    // 輸入姓名時一律全部查，沒當選的人也找得到
+    (name || !type || person.DataType === type) &&
     (!city || person.City === city) &&
     personMatchesDistrict(person, district) &&
     (!village || person.Village === village) &&
     (!level || person.Level === level) &&
-    matchesHqDate(person, hqDate) &&
     (!name || (person.Name || '').includes(name))
   );
 
-  const candidateCount = filteredPeople.filter(person => person.DataType === 'candidate').length;
-  const officialCount = filteredPeople.length - candidateCount;
+  const electedCount = filteredPeople.filter(person => person.DataType === 'elected').length;
+  const runnerCount = filteredPeople.length - electedCount;
   const count = document.getElementById('resultCount');
   if (count) {
-    count.textContent = `共 ${filteredPeople.length} 位（候選人 ${candidateCount}／現任公職 ${officialCount}）`;
+    count.textContent = runnerCount
+      ? `共 ${filteredPeople.length} 位（當選人 ${electedCount}／其他參選人 ${runnerCount}）`
+      : `當選人 ${electedCount} 位`;
   }
 
   visiblePeopleCount = PEOPLE_PAGE_SIZE;
@@ -316,11 +282,7 @@ function renderPeople() {
   if (empty) empty.classList.add('hidden');
 
   const visiblePeople = filteredPeople.slice(0, visiblePeopleCount);
-  grid.innerHTML = visiblePeople.map(person =>
-    person.DataType === 'official'
-      ? renderOfficialCard(person)
-      : renderCandidateCard(person)
-  ).join('');
+  grid.innerHTML = visiblePeople.map(renderPersonCard).join('');
 
   if (visibleCount) visibleCount.textContent = `目前顯示 ${visiblePeople.length}／${filteredPeople.length} 位`;
   if (loadMore) loadMore.hidden = visiblePeople.length >= filteredPeople.length;
@@ -331,113 +293,66 @@ function showMorePeople() {
   renderPeople();
 }
 
-function renderCandidateCard(candidate) {
-  const statusMap = {
-    '準備中': 'status-preparing',
-    '已成立': 'status-active',
-    '已當選': 'status-elected',
-  };
-  const statusClass = statusMap[candidate.Status] || 'status-preparing';
-  const rawNumber = String(candidate.Number || '').trim();
-  const number = /^\d+$/.test(rawNumber) ? `第 ${escapeHtml(rawNumber)} 號` : '尚未抽號';
-  const hqAddress = candidate.HQ_Address || '私訊代查';
-  // 雲端資料若再次發生錯欄污染，不把姓名或行政區誤顯示成號次／日期。
-  const rawHqDate = String(candidate.HQ_Date || '').trim();
-  const hqDate = /^\d{4}\/\d{2}\/\d{2}$/.test(rawHqDate) ? rawHqDate : '';
-  const phone = candidate.ServiceOffice_Phone || '';
-  const facebook = safeHttpUrl(candidate.Official_Facebook);
-  const orderLink = buildOrderLink(candidate, '候選人');
-
+function renderPersonCard(person) {
+  const elected = person.DataType === 'elected';
+  const areas = String(person.Village || '').trim();
   return `
-    <article class="candidate-card person-card candidate-person" data-id="${escapeAttribute(candidate.Person_ID || '')}">
-      <div class="person-type-strip candidate-type">候選人</div>
+    <article class="candidate-card person-card ${elected ? 'elected-person' : 'runner-person'}" data-id="${escapeAttribute(person.Person_ID)}">
       <div class="card-header">
         <div class="card-name-row">
-          <h2 class="card-name">${escapeHtml(candidate.Name || '')}</h2>
-          <span class="card-badge ${statusClass}">${escapeHtml(candidate.Status || '準備中')}</span>
+          <h2 class="card-name">${escapeHtml(person.Name)}</h2>
+          <span class="card-badge ${elected ? 'status-elected' : 'status-preparing'}">${elected ? '當選' : '2026 參選人'}</span>
         </div>
         <div class="card-meta-row">
-          <span class="card-level">${escapeHtml(candidate.DisplayLevel)}</span>
-          <span class="card-number">${number}</span>
+          <span class="card-level">${escapeHtml(person.DisplayLevel)}</span>
+          ${person.Note ? `<span class="card-number">${escapeHtml(person.Note)}</span>` : ''}
         </div>
       </div>
       <div class="card-body">
-        <div class="card-info-row"><span class="info-icon">📍</span><span>${escapeHtml(formatLocation(candidate))}</span></div>
-        <div class="card-info-row"><span class="info-icon">🏠</span><span class="${hqAddress === '私訊代查' ? 'addr-query' : ''}">${escapeHtml(hqAddress)}</span></div>
-        ${hqDate ? `<div class="card-info-row"><span class="info-icon">📅</span><span>競總成立：${escapeHtml(hqDate)}</span></div>` : ''}
-        ${phone ? `<div class="card-info-row"><span class="info-icon">☎️</span><a href="tel:${escapeAttribute(phone.replace(/[^\d+]/g, ''))}">${escapeHtml(phone)}</a></div>` : ''}
-        ${facebook ? `<div class="card-info-row"><span class="info-icon">f</span><a href="${escapeAttribute(facebook)}" target="_blank" rel="noopener">官方 Facebook</a></div>` : ''}
+        <div class="card-info-row"><span class="info-icon">📍</span><span>${escapeHtml(formatLocation(person))}</span></div>
+        ${areas ? `<div class="card-info-row"><span class="info-icon">🗺️</span><span>${escapeHtml(areas)}</span></div>` : ''}
       </div>
       <div class="card-footer">
-        <a href="${escapeAttribute(orderLink)}" target="_blank" rel="noopener" class="btn-line">LINE 快速訂花</a>
-        <button type="button" class="btn-secondary btn-person-card" data-person-card-id="${escapeAttribute(candidate.Person_ID || '')}">查看人物卡</button>
-        <a href="products.html" class="btn-secondary">查看品項</a>
+        ${elected
+          ? `<a href="${escapeAttribute(buildOrderLink(person))}" target="_blank" rel="noopener" class="btn-line">LINE 訂祝賀蘭花</a>
+             <button type="button" class="btn-secondary btn-person-card" data-person-card-id="${escapeAttribute(person.Person_ID)}">同區當選人</button>`
+          : `<a href="${escapeAttribute(buildOrderLink(person))}" target="_blank" rel="noopener" class="btn-secondary">LINE 詢問送花</a>`}
       </div>
     </article>`;
 }
 
-function formatPersonCardDate(value) {
-  const match = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(String(value || '').trim());
-  return match ? `${match[1]} 年 ${Number(match[2])} 月 ${Number(match[3])} 日` : '';
-}
-
-function renderPersonCardDetail(candidate) {
-  const rawNumber = String(candidate.Number || '').trim();
-  const numberRow = /^\d+$/.test(rawNumber)
-    ? `<div class="person-detail-row"><span>號次</span><strong>第 ${escapeHtml(rawNumber)} 號</strong></div>`
-    : '';
-  const phone = String(candidate.ServiceOffice_Phone || '').trim();
-  const address = String(candidate.HQ_Address || '').trim();
-  const hqDate = parsePublicDate(candidate.HQ_Date);
-  const displayDate = hqDate ? formatPersonCardDate(candidate.HQ_Date) : '';
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const isUpcoming = hqDate && hqDate >= today;
-  const orderLink = buildOrderLink(candidate, '候選人');
+function renderPersonCardDetail(person) {
   const sameArea = allPeople
-    .filter(person =>
-      person.DataType === 'candidate' &&
-      person.Person_ID !== candidate.Person_ID &&
-      person.City === candidate.City &&
-      person.District === candidate.District
+    .filter(other =>
+      other.DataType === 'elected' &&
+      other.Person_ID !== person.Person_ID &&
+      other.City === person.City &&
+      other.Level === person.Level &&
+      (person.Level !== '議員' || other.District === person.District)
     )
-    .slice(0, 6);
+    .slice(0, 20);
 
   return `
     <div class="person-detail-header">
-      <span class="person-detail-region">🌸 ${escapeHtml(formatLocation(candidate))}</span>
-      <h2 id="personCardName">${escapeHtml(candidate.Name || '')}</h2>
-      <p>${escapeHtml(candidate.DisplayLevel || '候選人')}</p>
+      <span class="person-detail-region">🌸 ${escapeHtml(formatLocation(person))}</span>
+      <h2 id="personCardName">${escapeHtml(person.Name)}</h2>
+      <p>${escapeHtml(person.DisplayLevel)}當選人</p>
     </div>
-    <div class="person-detail-body">
-      <div class="person-detail-row"><span>狀態</span><strong>${escapeHtml(candidate.Status || '準備中')}</strong></div>
-      ${numberRow}
-      ${address ? `<div class="person-detail-row"><span>競總／服務處</span><strong>${escapeHtml(address)}</strong></div>` : ''}
-      ${phone ? `<div class="person-detail-row"><span>電話</span><strong>${escapeHtml(phone)}</strong></div>` : ''}
-    </div>
-    ${displayDate ? `
-      <div class="person-detail-event ${isUpcoming ? 'is-upcoming' : ''}">
-        <span>${isUpcoming ? '即將到來' : '已公開日期'}</span>
-        <strong>競選總部成立</strong>
-        <time>${escapeHtml(displayDate)}</time>
-      </div>` : ''}
     <div class="person-detail-action">
-      <a href="${escapeAttribute(orderLink)}" target="_blank" rel="noopener" class="btn-line">
-        ${isUpcoming ? '為這場活動送上一盆' : '詢問這個地區的選舉花禮'}
-      </a>
-      <small>點擊開啟官方 LINE，候選人資訊會自動帶入</small>
+      <a href="${escapeAttribute(buildOrderLink(person))}" target="_blank" rel="noopener" class="btn-line">用 LINE 訂祝賀蘭花</a>
+      <small>點擊開啟官方 LINE，當選人資訊會自動帶入</small>
     </div>
     ${sameArea.length ? `
       <div class="person-detail-more">
-        <span>同選區其他人物</span>
-        <div>${sameArea.map(person => `
-          <button type="button" data-person-card-id="${escapeAttribute(person.Person_ID || '')}">${escapeHtml(person.Name || '')}</button>
+        <span>${person.Level === '議員' ? '同選舉區當選人' : '同縣市當選人'}</span>
+        <div>${sameArea.map(other => `
+          <button type="button" data-person-card-id="${escapeAttribute(other.Person_ID)}">${escapeHtml(other.Name)}</button>
         `).join('')}</div>
       </div>` : ''}`;
 }
 
 function openPersonCard(personId) {
-  const candidate = allPeople.find(person => person.Person_ID === personId && person.DataType === 'candidate');
+  const candidate = allPeople.find(person => person.Person_ID === personId && person.DataType === 'elected');
   const modal = document.getElementById('personCardModal');
   const content = document.getElementById('personCardContent');
   if (!candidate || !modal || !content) return;
@@ -463,72 +378,22 @@ function closePersonCard() {
   document.body.classList.remove('person-card-open');
 }
 
-function renderOfficialCard(official) {
-  const phone = official.Office_Phone || '';
-  const address = official.Office_Address || '';
-  const facebook = safeHttpUrl(official.Official_Facebook);
-  const source = safeHttpUrl(official.Source_URL);
-  const orderLink = buildOrderLink(official, '現任公職');
-  const hasContact = phone || address || facebook;
-
-  return `
-    <article class="candidate-card person-card official-person" data-id="${escapeAttribute(official.Person_ID || '')}">
-      <div class="person-type-strip official-type">現任公職</div>
-      <div class="card-header">
-        <div class="card-name-row">
-          <h2 class="card-name">${escapeHtml(official.Name || '')}</h2>
-          <span class="card-badge status-incumbent">現任</span>
-        </div>
-        <div class="card-meta-row">
-          <span class="card-level">${escapeHtml(official.DisplayLevel)}</span>
-          <span class="card-number">${escapeHtml(official.Village || '村里未標示')}</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-info-row"><span class="info-icon">📍</span><span>${escapeHtml(formatLocation(official))}</span></div>
-        ${phone ? `<div class="card-info-row"><span class="info-icon">☎️</span><a href="tel:${escapeAttribute(phone.replace(/[^\d+]/g, ''))}">${escapeHtml(phone)}（辦公室）</a></div>` : ''}
-        ${address ? `<div class="card-info-row"><span class="info-icon">🏢</span><span>${escapeHtml(address)}（${escapeHtml(official.Address_Type || '未標示')}）</span></div>` : ''}
-        ${facebook ? `<div class="card-info-row"><span class="info-icon">f</span><a href="${escapeAttribute(facebook)}" target="_blank" rel="noopener">官方 Facebook</a></div>` : ''}
-        ${!hasContact ? '<div class="card-info-row contact-unavailable"><span class="info-icon">ℹ️</span><span>官方名冊未提供可公開的辦公聯絡方式</span></div>' : ''}
-        <div class="official-source-row">
-          ${source ? `<a href="${escapeAttribute(source)}" target="_blank" rel="noopener">政府資料來源 ↗</a>` : '<span>政府來源未標示</span>'}
-          ${official.Verified_At ? `<span>查核 ${escapeHtml(official.Verified_At)}</span>` : ''}
-        </div>
-      </div>
-      <div class="card-footer">
-        ${phone ? `<a href="tel:${escapeAttribute(phone.replace(/[^\d+]/g, ''))}" class="btn-call">撥打辦公室</a>` : `<a href="${escapeAttribute(orderLink)}" target="_blank" rel="noopener" class="btn-line">LINE 詢問送花</a>`}
-        <a href="products.html" class="btn-secondary">查看品項</a>
-      </div>
-    </article>`;
-}
-
 function formatLocation(person) {
   return [person.City, person.District, isPublicVillageValue(person) ? person.Village : '']
     .filter(Boolean)
     .join(' ');
 }
 
-function buildOrderLink(person, identityLabel) {
+function buildOrderLink(person) {
+  const elected = person.DataType === 'elected';
   const message = [
-    '您好，我想詢問選舉／活動花禮：',
-    `對象：${person.Name || ''}`,
-    `身分：${identityLabel}・${person.DisplayLevel || person.Level || ''}`,
+    elected ? '您好，我想訂當選祝賀蘭花：' : '您好，我想詢問送花：',
+    `對象：${person.Name}${elected ? `（${person.DisplayLevel}當選人）` : ''}`,
     `地區：${formatLocation(person)}`,
-    '品項：（請告知預算或品項編號）',
-    '',
-    '感謝慶豐蘭園',
+    '預算：',
+    '送達日期與地點：',
   ].join('\n');
   return CONFIG.LINE_OA_URL + encodeURIComponent(message);
-}
-
-function safeHttpUrl(value) {
-  if (!value) return '';
-  try {
-    const url = new URL(String(value), window.location.href);
-    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
-  } catch {
-    return '';
-  }
 }
 
 function escapeHtml(value) {
@@ -542,7 +407,9 @@ function escapeAttribute(value) {
 }
 
 function resetFilters() {
-  ['typeFilter', 'cityFilter', 'districtFilter', 'villageFilter', 'levelFilter', 'hqDateFilter']
+  const type = document.getElementById('typeFilter');
+  if (type) type.value = 'elected';
+  ['cityFilter', 'districtFilter', 'villageFilter', 'levelFilter']
     .forEach(id => {
       const element = document.getElementById(id);
       if (element) element.value = '';
@@ -559,7 +426,6 @@ function initEventListeners() {
   const district = document.getElementById('districtFilter');
   const village = document.getElementById('villageFilter');
   const level = document.getElementById('levelFilter');
-  const hqDate = document.getElementById('hqDateFilter');
   const name = document.getElementById('nameSearch');
   const clear = document.getElementById('clearBtn');
   const loadMore = document.getElementById('loadMorePeople');
@@ -584,7 +450,6 @@ function initEventListeners() {
   });
   village?.addEventListener('change', applyFilters);
   level?.addEventListener('change', applyFilters);
-  hqDate?.addEventListener('change', applyFilters);
   clear?.addEventListener('click', resetFilters);
   loadMore?.addEventListener('click', showMorePeople);
   candidateGrid?.addEventListener('click', event => {

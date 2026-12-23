@@ -12,7 +12,7 @@
     const LINE_URL = 'https://line.me/R/ti/p/%40775yvfxq';
     const NAV_ITEMS = [
         { label: '訂花', href: './', icon: svgFlower() },
-        { label: '選舉花禮', href: 'election/', icon: svgVote() },
+        { label: '當選祝賀', href: 'election/', icon: svgVote() },
         { label: '輓聯產生器', href: 'condolence.html', icon: svgScroll() },
         { label: '賀詞產生器', href: 'greeting.html', icon: svgScroll() },
         { label: '訂購須知', href: 'faq.html', icon: svgInfo() },

@@ -11,13 +11,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>全台候選人與花禮查詢 | 慶豐蘭園</title>
-  <meta name="description" content="查詢全台 2026 地方選舉登記申請人與現任公職公開資料，並透過慶豐蘭園 LINE 詢問競總、服務處與活動花禮。">
+  <title>2026 當選人名單查詢｜當選、就職祝賀蘭花｜慶豐蘭園</title>
+  <meta name="description" content="查詢 2026 地方選舉當選人：縣市長、縣市議員、鄉鎮市區長共 1,145 位。雲林、嘉義當選與就職祝賀蘭花免運專人送達。">
   <link rel="canonical" href="https://chingfeng.tw/election/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260915-2">
+  <link rel="stylesheet" href="style.css?v=20261223-1">
 </head>
 <body>
 
@@ -25,11 +25,10 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <span class="logo-text">慶豐蘭園<span class="logo-sub">選舉花禮</span></span>
+        <span class="logo-text">慶豐蘭園<span class="logo-sub">當選祝賀花禮</span></span>
       </a>
       <div class="nav-links">
-        <a href="index.html" class="nav-link active">人物查詢</a>
-        <a href="events.html" class="nav-link">近期活動</a>
+        <a href="index.html" class="nav-link active">當選人名單</a>
         <a href="poster.html" class="nav-link">免費做海報</a>
         <a href="products.html" class="nav-link">花禮品項</a>
         <a href="info.html" class="nav-link">訂購須知</a>
@@ -39,8 +38,7 @@
       </button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html" class="mobile-link active">人物查詢</a>
-      <a href="events.html" class="mobile-link">近期活動</a>
+      <a href="index.html" class="mobile-link active">當選人名單</a>
       <a href="poster.html" class="mobile-link">免費做海報</a>
       <a href="products.html" class="mobile-link">花禮品項</a>
       <a href="info.html" class="mobile-link">訂購須知</a>
@@ -51,15 +49,18 @@
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
-      <div class="hero-badge">🗳️ 2026 選舉季服務</div>
-      <h1 class="hero-title">全台選舉<br><span class="hero-accent">人物與花禮</span>查詢</h1>
-      <p class="hero-desc">候選人與現任公職分流查詢 · 公開聯絡資料 · LINE 快速詢問<br>慶豐蘭園 26 年在地服務，協助送達競總、服務處與活動現場</p>
+      <div class="hero-badge">2026 當選祝賀</div>
+      <h1 class="hero-title">恭喜當選<br><span class="hero-accent">送一盆祝賀蘭花</span></h1>
+      <p class="hero-desc">查縣市長、議員、鄉鎮市區長當選人，直接用 LINE 訂花<br>雲林、嘉義免運，專人送到服務處</p>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num" id="totalCount">—</span><span class="stat-label">人物資料</span></div>
+        <div class="stat"><span class="stat-num" id="localCount">—</span><span class="stat-label">雲嘉當選人</span></div>
         <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num" id="candidateCount">—</span><span class="stat-label">候選人</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num" id="officialCount">—</span><span class="stat-label">現任公職</span></div>
+        <div class="stat"><span class="stat-num" id="electedCount">—</span><span class="stat-label">全台當選人</span></div>
+      </div>
+      <div class="region-links">
+        <a href="yunlin/">雲林縣名單</a>
+        <a href="chiayi-county/">嘉義縣名單</a>
+        <a href="chiayi-city/">嘉義市名單</a>
       </div>
     </div>
     <div class="hero-scroll-hint">↓</div>
@@ -69,14 +70,13 @@
   <section class="search-section">
     <div class="container">
       <div class="search-panel">
-        <h2 class="search-title">查詢候選人與現任公職</h2>
+        <h2 class="search-title">查詢當選人</h2>
         <div class="filter-grid">
           <div class="filter-group">
-            <label for="typeFilter" class="filter-label">資料類型</label>
+            <label for="typeFilter" class="filter-label">顯示名單</label>
             <select id="typeFilter" class="filter-select">
-              <option value="">全部人物</option>
-              <option value="candidate">候選人</option>
-              <option value="official">現任公職</option>
+              <option value="elected" selected>當選人</option>
+              <option value="">全部參選人</option>
             </select>
           </div>
           <div class="filter-group">
@@ -103,16 +103,6 @@
               <option value="">全部層級</option>
             </select>
           </div>
-          <div class="filter-group">
-            <label for="hqDateFilter" class="filter-label">競總成立時間</label>
-            <select id="hqDateFilter" class="filter-select">
-              <option value="">全部時間</option>
-              <option value="upcoming">尚未到期</option>
-              <option value="next30">未來 30 天</option>
-              <option value="known">已有日期</option>
-              <option value="past">日期已過</option>
-            </select>
-          </div>
         </div>
         <div class="search-row">
           <div class="search-input-wrap">
@@ -123,11 +113,9 @@
         </div>
         <div class="result-bar">
           <span id="resultCount" class="result-count">載入中…</span>
-          <div class="sort-info">排序：縣市 → 鄉鎮 → 村里／號次 → 姓名</div>
+          <div class="sort-info">雲林、嘉義排在最前面</div>
         </div>
-        <p id="coverageSummary" class="coverage-summary" aria-live="polite"></p>
-        <p class="review-notice">目前顯示的是登記申請人名單，資格仍由中選會審定；通過後才是正式候選人。</p>
-        <p class="coverage-note">名單更新日期：2026/09/15。試算表的新修改需同步到網站才會顯示；名單涵蓋地區不等於配送範圍，配送請透過 LINE 確認。</p>
+        <p class="coverage-note">縣市長與議員依<a href="https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf" target="_blank" rel="noopener">中選會 115 年 12 月 4 日當選公告</a>；鄉鎮市區長依公開開票結果整理。其他參選人的資料仍保留，輸入姓名就查得到。</p>
       </div>
     </div>
   </section>
@@ -163,25 +151,6 @@
     </section>
   </div>
 
-  <!-- ===== RECENT EVENTS ===== -->
-  <section class="home-events-section" aria-labelledby="homeEventsTitle">
-    <div class="container">
-      <div class="home-events-heading">
-        <div>
-          <p class="home-events-eyebrow">近期活動</p>
-          <h2 id="homeEventsTitle">看看最近有哪些活動</h2>
-        </div>
-        <span class="home-events-hint">點選下方連結查看活動</span>
-      </div>
-      <div class="home-event-track">
-        <a class="home-event-card home-event-more" href="events.html">
-          <strong>查看近期活動</strong>
-          <span>前往活動列表</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -190,17 +159,16 @@
         <p class="footer-tagline">26 年蘭業專業，雲嘉在地服務</p>
       </div>
       <div class="footer-links">
-        <a href="index.html" class="active" aria-current="page">人物查詢</a>
-        <a href="events.html">近期活動</a>
+        <a href="index.html" class="active" aria-current="page">當選人名單</a>
         <a href="products.html">花禮品項</a>
         <a href="info.html">訂購須知</a>
       </div>
       <a class="footer-line-link" href="https://line.me/R/ti/p/%40775yvfxq" target="_blank" rel="noopener">透過 LINE 聯絡慶豐蘭園</a>
-      <p class="footer-note">本站採用純服務性語言，不代表任何政治立場；候選人與現任公職身分會清楚分開標示。</p>
+      <p class="footer-note">名單僅供送花查詢，不代表任何政治立場，慶豐蘭園與名單上的人物沒有合作或代言關係。</p>
     </div>
   </footer>
 
   <script src="site-config.js?v=20260809-3"></script>
-  <script src="app.js?v=20260915-4"></script>
+  <script src="app.js?v=20261223-1"></script>
 </body>
 </html>

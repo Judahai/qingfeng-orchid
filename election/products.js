@@ -50,8 +50,9 @@ function productCard(product) {
   const info = document.createElement('div');
   info.className = 'product-info';
   const scene = normalizeScene(product.Scene);
+  const sceneLabel = scene === '當選祝賀' ? '當選、就職祝賀' : '服務處開幕';
   const fields = [
-    ['div', 'product-scene', `適用：${scene}`],
+    ['div', 'product-scene', `適用：${sceneLabel}`],
     ['h3', 'product-name', text(product.ProductName, '未命名品項')],
     ['div', 'product-size', text(product.Size, '規格請洽詢')],
     ['p', 'product-desc', text(product.Description, '實際花材與樣式請洽詢確認。')],
