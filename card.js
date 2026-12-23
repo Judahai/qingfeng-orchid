@@ -121,9 +121,9 @@
         column(c, d.bottom, 172, 140, H - 140, 74, 40, 700, 'bottom');
         c.shadowColor = 'transparent';
     }
-    const load = d => Promise.all([
-        document.fonts.load(`900 80px "Noto Serif TC"`, d.middle), document.fonts.load(`700 80px "Noto Serif TC"`, d.top + d.bottom + '上中下款')
-    ]).catch(() => { });
+    const fonts = list => Promise.all(list.map(([f, text]) => document.fonts.load(f, text))).catch(() => { });
+    const atMost = (ms, p) => Promise.race([p, new Promise(r => setTimeout(r, ms))]); // 網路慢時不讓客人一直等
+    const load = d => fonts([['900 80px "Noto Serif TC"', d.middle], ['700 80px "Noto Serif TC"', d.top + d.bottom]]);
 
     let turn = 0;
     // 先畫一次，字型到了再畫一次；打字很快時只畫最後一次
@@ -136,7 +136,8 @@
     // ---------- 圖片 ----------
     const round = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
     async function image(d, forFamily) {
-        await load(d); await document.fonts.load(`700 40px "Noto Sans TC"`, '請幫我看名字和稱謂對不對' + d.top + d.middle + d.bottom).catch(() => { });
+        const words = d.top + d.middle + d.bottom;
+        await atMost(2500, Promise.all([load(d), fonts([['700 40px "Noto Serif TC"', '請幫我看名字和稱謂對不對'], ['700 40px "Noto Sans TC"', words], ['500 40px "Noto Sans TC"', '上中下款慶豐蘭園chingfeng.tw']])]));
         const t = THEMES[d.theme === 'funeral' ? 'funeral' : 'joy'], card = document.createElement('canvas'); paint(card, d);
         const cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = 1080;
         const w = forFamily ? 720 : 940, h = w * 1.5, y = forFamily ? 190 : 70;
