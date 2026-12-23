@@ -3260,3 +3260,10 @@ body.person-card-open {
 .send-link { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-light); border-radius: 999px; color: var(--berry); font-weight: 700; font-size: 0.92rem; }
 .send-link:hover { background: var(--berry); border-color: var(--berry); color: #fff; }
 @media (max-width: 560px) { .info-card .winner-list { grid-template-columns: 1fr; } }
+
+.region-index { margin: 40px 0; }
+.region-index h2 { font-family: 'Noto Serif TC', serif; font-size: 1.4rem; color: #17392c; margin-bottom: 16px; }
+.region-index div { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.region-index a { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #fff; border: 1px solid var(--border-light); border-radius: 4px; font-weight: 600; }
+.region-index a:hover { border-color: var(--berry); color: var(--berry); }
+#regions { scroll-margin-top: 80px; padding-bottom: 32px; }
