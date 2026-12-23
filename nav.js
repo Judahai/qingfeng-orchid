@@ -18,6 +18,18 @@
         { label: '訂購須知', href: 'faq.html', icon: svgInfo() },
     ];
 
+    // ----- 按鈕次數統計（只記按了什麼，不記網址內容或客人資料） -----
+    window.qfTrack = function (name, params) {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    };
+    document.addEventListener('click', function (e) {
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (href.startsWith('tel:')) window.qfTrack('click_phone');
+        else if (href.startsWith('https://line.me/')) window.qfTrack('click_line');
+    });
+
     // ----- SVG Icons (Lucide-style, 24x24) -----
     function svgScroll() {
         return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="M2 15h10"/><path d="M2 18h10"/></svg>';

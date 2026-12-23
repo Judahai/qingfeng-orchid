@@ -938,6 +938,7 @@
                 <div class="step-number">1</div>
                 <h2 class="step-title">您需要什麼場合的花禮？</h2>
                 <p class="step-desc">選擇場合，我們為您推薦最適合的花禮與用詞</p>
+                <p id="presetNote" style="display:none; text-align:center; background:var(--bg-light); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:16px; font-weight:500;"></p>
             </div>
             <div class="scene-grid">
                 <div class="scene-card" onclick="selectScene('opening')">
@@ -1240,15 +1241,20 @@
                     <input type="date" class="form-input" id="deliveryDate">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">配送區域 <span class="required">*</span></label>
-                    <select class="form-input" id="deliveryArea">
-                        <option value="">請選擇</option>
-                        <option>雲林縣（免運）</option>
-                        <option>嘉義縣（免運）</option>
-                        <option>嘉義市（免運）</option>
-                        <option>其他地區（LINE確認運費）</option>
-                    </select>
+                    <label class="form-label" for="deliveryTime" id="deliveryTimeLabel">希望幾點前送到</label>
+                    <input type="time" class="form-input" id="deliveryTime">
+                    <p class="form-hint" id="deliveryTimeHint"></p>
                 </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">配送區域 <span class="required">*</span></label>
+                <select class="form-input" id="deliveryArea">
+                    <option value="">請選擇</option>
+                    <option>雲林縣（免運）</option>
+                    <option>嘉義縣（免運）</option>
+                    <option>嘉義市（免運）</option>
+                    <option>其他地區（LINE確認運費）</option>
+                </select>
             </div>
             <div class="form-group">
                 <label class="form-label">會場/收件地址 <span class="required">*</span></label>
@@ -1306,7 +1312,7 @@
     <!-- Phrase Database (production, read-only) -->
     <script src="phrase-database.js"></script>
     <!-- Shared Navigation -->
-    <script src="nav.js?v=2"></script>
+    <script src="nav.js?v=3"></script>
 
     <script>
         // ===== Constants =====
@@ -1442,8 +1448,20 @@
                 el.classList.add('active');
                 if (step === '3b') setupStep3b();
                 if (step === 4) setupStep4();
+                window.qfTrack?.('order_step', { step: String(step) });
             }
             window.scrollTo({ top: document.getElementById('orderFlow').offsetTop - 80, behavior: 'smooth' });
+        }
+
+        // ===== 從首頁帶入已選款式（index-v2.html?product=level10） =====
+        let presetProduct = FIXED_PRODUCTS.find(p => p.id === new URLSearchParams(location.search).get('product')) || null;
+        if (presetProduct) {
+            order.productId = presetProduct.id;
+            order.productName = presetProduct.name;
+            order.productPrice = presetProduct.price;
+            const note = document.getElementById('presetNote');
+            note.textContent = `已帶入您選的 NT$ ${presetProduct.price.toLocaleString()} 款式（${presetProduct.name}），請選場合`;
+            note.style.display = 'block';
         }
 
         // ===== Step 1: Scene =====
@@ -1453,7 +1471,14 @@
             event.currentTarget.classList.add('selected');
             setTimeout(() => {
                 renderProducts();
-                goStep(2);
+                if (presetProduct) {
+                    // 首頁已選好款式，直接填卡片；按「上一步」仍可改款式
+                    presetProduct = null;
+                    setupStep3();
+                    goStep(3);
+                } else {
+                    goStep(2);
+                }
             }, 250);
         }
 
@@ -1717,6 +1742,12 @@
             setupStep4(); // 重算摘要總價
         }
 
+        function todayInTaipei() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).format(new Date());
+        }
+
         function setupStep4() {
             order.customPhrase = document.getElementById('customPhrase')?.value || '';
             order.senderName = document.getElementById('senderName')?.value || '';
@@ -1727,6 +1758,13 @@
             } else {
                 order.recipientName = document.getElementById('recipientName')?.value || '';
             }
+
+            const isFuneral = order.scene === 'funeral';
+            document.getElementById('deliveryTimeLabel').innerHTML = isFuneral
+                ? '告別式開始時間 <span class="required">*</span>' : '希望幾點前送到（選填）';
+            document.getElementById('deliveryTimeHint').textContent = isFuneral
+                ? '請看訃聞上的家祭或公祭時間，方便我們安排送達' : '沒有指定可留白，由客服與您確認';
+            document.getElementById('deliveryDate').min = todayInTaipei();
 
             const phrase = order.customPhrase || order.selectedPhrase || '';
             const summary = document.getElementById('orderSummary');
@@ -1755,18 +1793,23 @@
             const buyerName = document.getElementById('buyerName')?.value?.trim();
             const phone = document.getElementById('buyerPhone')?.value?.trim();
             const date = document.getElementById('deliveryDate')?.value;
+            const time = document.getElementById('deliveryTime').value;
             const area = document.getElementById('deliveryArea')?.value;
             const address = document.getElementById('deliveryAddress')?.value?.trim();
 
             if (!buyerName) return alert('請填寫訂購人姓名');
             if (!/^09\d{8}$/.test(phone)) return alert('請填寫正確的手機號碼（09開頭共10碼）');
             if (!date) return alert('請選擇希望送達日期');
+            if (date < todayInTaipei()) return alert('送達日期已經過了，請重新選擇');
+            if (order.scene === 'funeral' && !time) return alert('請填寫告別式開始時間');
             if (!area) return alert('請選擇配送區域');
             if (!address) return alert('請填寫會場或收件地址');
             if (!order.payment) return alert('請選擇付款方式');
             const flowerPreference = document.getElementById('flowerPreference').value.trim() || '由店家建議';
             const flowerSubstitution = document.getElementById('flowerSubstitution').value;
             const preferenceMessage = `偏好花色：${flowerPreference}\n花色無法提供時：${flowerSubstitution}`;
+
+            const timeNote = !time ? '' : (order.scene === 'funeral' ? `告別式 ${time} 開始` : `${time} 前送到`);
 
             const prod = [...FIXED_PRODUCTS, ...EXTRA_PRODUCTS].find(p => p.id === order.productId) || {};
 
@@ -1780,9 +1823,10 @@
                 cardTop: document.getElementById('previewTo')?.textContent || '',
                 cardMiddle: order.customPhrase || order.selectedPhrase || '',
                 cardBottom: document.getElementById('previewFrom')?.textContent || '',
-                deliveryDate: date,
+                // 時間同時放在日期和地址：試算表的日期欄可能只顯示日期，地址欄一定看得到
+                deliveryDate: time ? `${date} ${time}` : date,
                 area: area,
-                address: address,
+                address: timeNote ? `【${timeNote}】${address}` : address,
                 payment: order.payment,
                 last5: document.getElementById('last5')?.value || '',
                 imageUrl: prod.imageUrl || ''
@@ -1798,8 +1842,9 @@
                 const out = await res.json();
                 if (!res.ok || out.status !== 'success' || !out.orderId) throw new Error(out.error || '無法確認送出結果');
                 orderSubmitted = true;
+                window.qfTrack?.('order_success', { scene: order.scene });
 
-                const message = `您好，我要確認訂單 ${out.orderId}\n品項：${order.productName} × ${order.quantity}\n${preferenceMessage}\n付款方式：${order.payment}\n請協助確認花況、配送日期與應付金額。`;
+                const message = `您好，我要確認訂單 ${out.orderId}\n品項：${order.productName} × ${order.quantity}\n送達：${date}${timeNote ? `（${timeNote}）` : ''}\n${preferenceMessage}\n付款方式：${order.payment}\n請協助確認花況、配送日期與應付金額。`;
                 const bankInfo = order.payment === '轉帳' ? `
                     <div style="background:#FFF8E7; border:1px solid #E8D9A0; border-radius:10px; padding:14px; margin:16px 0; text-align:left;">
                         <p style="font-weight:700; margin-bottom:6px;">💰 轉帳資訊</p>
@@ -1824,9 +1869,10 @@
                 document.getElementById('orderSummary').focus();
                 document.getElementById('orderSummary').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (err) {
+                window.qfTrack?.('order_failed', { scene: order.scene });
                 btn.disabled = false;
                 btn.textContent = '確認未成立後，重新送出';
-                const msg = `網站未能確認送出結果，請先協助查單，避免重複。\n訂購【${payload.scene}】【${payload.productName}】× ${payload.quantity}\n總計：$${payload.total}\n${preferenceMessage}\n卡片：${payload.cardTop}｜${payload.cardMiddle}｜${payload.cardBottom}\n送達：${date} ${area}${address}\n付款：${order.payment}\n訂購人：${buyerName} ${phone}`;
+                const msg = `網站未能確認送出結果，請先協助查單，避免重複。\n訂購【${payload.scene}】【${payload.productName}】× ${payload.quantity}\n總計：$${payload.total}\n${preferenceMessage}\n卡片：${payload.cardTop}｜${payload.cardMiddle}｜${payload.cardBottom}\n送達：${date}${timeNote ? `（${timeNote}）` : ''} ${area}${address}\n付款：${order.payment}\n訂購人：${buyerName} ${phone}`;
                 document.getElementById('orderSummary').innerHTML = `<h3>尚無法確認訂單是否收到</h3><p>請先透過官方 LINE 查詢，避免重複下單。填寫內容仍保留在此頁。</p>${lineConfirmationHtml(msg)}`;
                 document.getElementById('orderSummary').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } finally {

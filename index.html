@@ -458,6 +458,10 @@
                 <span class="intro-more">您只需提供基本資訊，我們將為您嚴格把關落款與用詞——像是往生者輩分較高、或平常信仰不同，落款用詞就有差別，這些細節我們會幫您留意。確保您的名字，穩穩地、體面地站在會場。</span>
             </p>
             <button type="button" class="intro-toggle" onclick="toggleIntro()" id="introToggleBtn">展開閱讀 ▾</button>
+            <div class="intro-actions">
+                <a href="https://line.me/R/ti/p/%40775yvfxq" class="intro-btn intro-btn-line" target="_blank" rel="noopener">LINE 詢問訂花</a>
+                <a href="yunlin-funeral/" class="intro-btn intro-btn-funeral">告別式送花怎麼選</a>
+            </div>
         </div>
     </section>
 
@@ -469,6 +473,10 @@
     .intro-more { display:none; }
     .intro-text.expanded .intro-more { display:inline; }
     .intro-toggle { margin-top:10px; background:none; border:none; color:var(--accent-gold); font-size:0.9rem; font-weight:500; cursor:pointer; padding:6px 12px; }
+    .intro-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:14px; }
+    .intro-btn { padding:12px 22px; border-radius:50px; font-size:1rem; font-weight:700; text-decoration:none; border:1px solid transparent; }
+    .intro-btn-line { background:var(--line-green); color:#fff; }
+    .intro-btn-funeral { background:#fff; color:var(--primary-green); border-color:var(--primary-green); }
     .intro-toggle:hover { text-decoration:underline; }
     </style>
 
@@ -491,7 +499,7 @@
         <div class="catalog-grid" id="catalog-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
             
             <!-- $3,500 經典款 -->
-            <div class="product-card" onclick="location.href='index-v2.html'" style="cursor: pointer;">
+            <div class="product-card" onclick="location.href='index-v2.html?product=level7'" style="cursor: pointer;">
                 <img src="images/level10.jpg" alt="蘭花禮 經典款 價位示意" class="product-img-placeholder" style="object-fit:cover;" decoding="async" width="400" height="300" onerror="this.src='images/placeholder.jpg'; this.onerror=null;">
                 <div class="product-info">
                     <span class="scene-tag" style="background:#B8860B;">熱銷入門</span>
@@ -503,7 +511,7 @@
             </div>
 
             <!-- $5,000 走道尊榮款 -->
-            <div class="product-card" onclick="location.href='index-v2.html'" style="cursor: pointer;">
+            <div class="product-card" onclick="location.href='index-v2.html?product=level10'" style="cursor: pointer;">
                 <img src="images/level10.jpg" alt="蘭花禮 走道尊榮款 實拍" class="product-img-placeholder" style="object-fit:cover;" decoding="async" width="400" height="300" onerror="this.src='images/placeholder.jpg'; this.onerror=null;">
                 <div class="product-info">
                     <span class="scene-tag" style="background:#B8860B;">最受歡迎</span>
@@ -515,7 +523,7 @@
             </div>
 
             <!-- $6,000 門面首席款 -->
-            <div class="product-card" onclick="location.href='index-v2.html'" style="cursor: pointer;">
+            <div class="product-card" onclick="location.href='index-v2.html?product=level12'" style="cursor: pointer;">
                 <img src="images/level12.png" alt="蘭花禮 門面首席款 價位示意" class="product-img-placeholder" style="object-fit:cover;" decoding="async" width="400" height="300" onerror="this.src='images/placeholder.jpg'; this.onerror=null;">
                 <div class="product-info">
                     <span class="scene-tag" style="background:#B8860B;">頂級尊榮</span>
@@ -545,6 +553,7 @@
             <p>訂購洽詢：<a href="tel:0988811607">0988-811-607</a></p>
             <p>
                 <a href="index-v2.html">一般訂花專區</a> ‧
+                <a href="yunlin-funeral/">告別式送花指南</a> ‧
                 <a href="condolence.html">輓聯產生器</a> ‧
                 <a href="greeting.html">賀詞產生器</a>
             </p>
@@ -556,6 +565,6 @@
     .bottom-section { padding: 40px 20px; background: #fff; }
     </style>
 
-    <script src="nav.js?v=2"></script>
+    <script src="nav.js?v=3"></script>
 </body>
 </html>
