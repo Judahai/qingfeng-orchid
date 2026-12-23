@@ -11,8 +11,8 @@
     // ----- 設定 -----
     const LINE_URL = 'https://line.me/R/ti/p/%40775yvfxq';
     const NAV_ITEMS = [
-        { label: '訂花', href: 'index.html', icon: svgFlower() },
-        { label: '選舉花禮', href: 'election/index.html', icon: svgVote() },
+        { label: '訂花', href: './', icon: svgFlower() },
+        { label: '選舉花禮', href: 'election/', icon: svgVote() },
         { label: '輓聯產生器', href: 'condolence.html', icon: svgScroll() },
         { label: '賀詞產生器', href: 'greeting.html', icon: svgScroll() },
         { label: '訂購須知', href: 'faq.html', icon: svgInfo() },
@@ -47,7 +47,7 @@
     // ----- 判斷當前頁面 -----
     function isActive(href) {
         const path = window.location.pathname;
-        if (href === 'index.html') {
+        if (href === './') {
             return path.endsWith('/') || path.endsWith('/index.html') || path.endsWith('/index-v2.html');
         }
         // 處理像是 'election/index.html' 這樣可能被省略為 'election/' 的情況
@@ -134,7 +134,7 @@
     const topNav = document.createElement('nav');
     topNav.className = 'qf-nav-top';
     topNav.innerHTML = `
-        <a href="index.html" class="qf-nav-brand">慶豐蘭園</a>
+        <a href="./" class="qf-nav-brand">慶豐蘭園</a>
         <div class="qf-nav-links">
             ${NAV_ITEMS.map(item => `
                 <a href="${item.href}" class="qf-nav-link${isActive(item.href) ? ' active' : ''}">
