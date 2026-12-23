@@ -29,14 +29,14 @@
   /* Accent */
   --gold:       #8f6a1e;
   --gold-dim:   #8f6a1e;
-  --green:      #4a7c59;
-  --green-light:#5d9970;
-  --line-green: #06C755;
-  --line-hover: #05b04a;
+  --green:      #8f6a1e;
+  --green-light:#a8842f;
+  --line-green: #8c1f35;
+  --line-hover: #6d1527;
 
   /* Status */
   --status-prep:    #6a6860;
-  --status-active:  #4a7c59;
+  --status-active:  #8f6a1e;
   --status-elected: #8c1f35;
 
   /* Spacing */
@@ -207,7 +207,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(74, 124, 89, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 20%, rgba(143, 106, 30, 0.15) 0%, transparent 60%),
     radial-gradient(ellipse at 70% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 50%);
   pointer-events: none;
 }
@@ -534,17 +534,17 @@ img { max-width: 100%; display: block; }
 }
 
 .official-person {
-  border-color: rgba(76, 135, 139, 0.45);
+  border-color: rgba(143, 106, 30, 0.45);
 }
 
 .official-type {
-  background: rgba(76, 135, 139, 0.12);
-  color: #76b2b5;
+  background: rgba(143, 106, 30, 0.12);
+  color: #8f6a1e;
 }
 
 .status-incumbent {
-  background: rgba(76, 135, 139, 0.16);
-  color: #83bdc0;
+  background: rgba(143, 106, 30, 0.16);
+  color: #8f6a1e;
 }
 
 .person-card .card-info-row a {
@@ -576,7 +576,7 @@ img { max-width: 100%; display: block; }
 }
 
 .official-source-row a {
-  color: #83bdc0;
+  color: #8f6a1e;
 }
 
 .event-card-linkable {
@@ -857,8 +857,8 @@ img { max-width: 100%; display: block; }
 
 .event-status-badge.is-confirmed,
 .home-event-card-status.is-confirmed {
-  color: #356846;
-  background: rgba(53, 104, 70, 0.08);
+  color: #6b4e14;
+  background: rgba(143, 106, 30, 0.08);
 }
 
 .event-status-badge.is-pending,
@@ -965,7 +965,7 @@ img { max-width: 100%; display: block; }
 }
 
 .status-active {
-  background: rgba(74, 124, 89, 0.2);
+  background: rgba(143, 106, 30, 0.2);
   color: var(--status-active);
 }
 
@@ -1038,7 +1038,7 @@ img { max-width: 100%; display: block; }
 .btn-line:hover {
   background: var(--line-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(6, 199, 85, 0.3);
+  box-shadow: 0 4px 16px rgba(109, 21, 39, 0.3);
 }
 
 .btn-call {
@@ -1047,7 +1047,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   padding: 11px 16px;
-  background: #356e72;
+  background: #6b4e14;
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1056,7 +1056,7 @@ img { max-width: 100%; display: block; }
 }
 
 .btn-call:hover {
-  background: #43868a;
+  background: #8f6a1e;
   transform: translateY(-1px);
 }
 
@@ -1092,9 +1092,9 @@ img { max-width: 100%; display: block; }
 
 /* 人物卡本機試作：同一份模板套用候選人資料 */
 .btn-person-card {
-  background: rgba(125, 105, 146, 0.12);
-  border-color: rgba(173, 145, 196, 0.55);
-  color: #d8c4e8;
+  background: rgba(140, 31, 53, 0.12);
+  border-color: rgba(140, 31, 53, 0.55);
+  color: #8c1f35;
   cursor: pointer;
   font-family: inherit;
 }
@@ -1129,7 +1129,7 @@ img { max-width: 100%; display: block; }
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   background: #fffdfb;
-  border: 1px solid #dbd3e3;
+  border: 1px solid #e0d7c5;
   border-radius: 18px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
   color: #2d2930;
@@ -1144,7 +1144,7 @@ img { max-width: 100%; display: block; }
   height: 36px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: rgba(45, 37, 51, 0.24);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
   font-size: 24px;
   line-height: 1;
@@ -1153,7 +1153,7 @@ img { max-width: 100%; display: block; }
 
 .person-detail-header {
   padding: 26px 58px 24px 24px;
-  background: linear-gradient(135deg, #5c4a6d, #7d6992);
+  background: linear-gradient(135deg, #6d1527, #8c1f35);
   color: #fff;
 }
 
@@ -1189,7 +1189,7 @@ img { max-width: 100%; display: block; }
   justify-content: space-between;
   gap: 20px;
   padding: 11px 0;
-  border-bottom: 1px solid #eee9f0;
+  border-bottom: 1px solid #e0d7c5;
   font-size: 14px;
 }
 
@@ -1228,7 +1228,7 @@ img { max-width: 100%; display: block; }
 }
 
 .person-detail-event.is-upcoming {
-  border-left: 4px solid #7d6992;
+  border-left: 4px solid #8c1f35;
 }
 
 .person-detail-action {
@@ -1249,7 +1249,7 @@ img { max-width: 100%; display: block; }
 
 .person-detail-more {
   padding: 15px 24px 20px;
-  border-top: 1px solid #eee9f0;
+  border-top: 1px solid #e0d7c5;
 }
 
 .person-detail-more > span {
@@ -1270,8 +1270,8 @@ img { max-width: 100%; display: block; }
   padding: 7px 13px;
   border: 0;
   border-radius: 999px;
-  background: #f0eaf3;
-  color: #5c4a6d;
+  background: #f6e9e6;
+  color: #6d1527;
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -1766,7 +1766,7 @@ body.person-card-open {
 }
 
 .cta-banner {
-  background: linear-gradient(135deg, rgba(74, 124, 89, 0.15), rgba(201, 168, 76, 0.1));
+  background: linear-gradient(135deg, rgba(143, 106, 30, 0.15), rgba(201, 168, 76, 0.1));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 40px;
@@ -1842,7 +1842,7 @@ body.person-card-open {
 }
 
 .footer-line-link {
-  background: #06c755;
+  background: #8c1f35;
   border-radius: 10px;
   color: #fff;
   display: inline-flex;
@@ -1853,7 +1853,7 @@ body.person-card-open {
 }
 
 .footer-line-link:hover {
-  background: #05b84e;
+  background: #8c1f35;
   color: #fff;
 }
 
@@ -1953,7 +1953,7 @@ body.person-card-open {
   margin-bottom: 14px;
   padding: 3px 10px;
   color: var(--status-active);
-  background: rgba(74, 124, 89, 0.2);
+  background: rgba(143, 106, 30, 0.2);
   border-radius: 100px;
   font-size: 0.7rem;
 }
@@ -2076,7 +2076,7 @@ body.person-card-open {
 .event-detail-badge {
   padding: 4px 11px;
   color: var(--status-active);
-  background: rgba(74, 124, 89, 0.2);
+  background: rgba(143, 106, 30, 0.2);
   border-radius: 100px;
   font-size: 0.75rem;
 }
@@ -2202,7 +2202,7 @@ body.person-card-open {
   --poster-red: #963535;
   --poster-red-dark: #762828;
   --poster-gold: #a88c4a;
-  --poster-line-green: #06c755;
+  --poster-line-green: #8c1f35;
   background: var(--poster-paper);
   color: var(--poster-text);
 }
@@ -2405,7 +2405,7 @@ body.person-card-open {
 }
 
 .poster-submit-status.is-success {
-  color: #356846;
+  color: #6b4e14;
   font-weight: 700;
 }
 
@@ -2864,8 +2864,8 @@ body.person-card-open {
 }
 
 .poster-share-button:hover {
-  background: #05b04a;
-  border-color: #05b04a;
+  background: #6d1527;
+  border-color: #6d1527;
 }
 
 .poster-download-button:disabled,
@@ -3171,7 +3171,7 @@ body.person-card-open {
 
 /* ===== 美術 v2：當選祝賀 ===== */
 :root { --berry: #8c1f35; --berry-deep: #6d1527; --brass-light: #ecd096; }
-.logo-text { color: #17392c; font-size: 1.25rem; }
+.logo-text { color: #3a2a24; font-size: 1.25rem; }
 .logo-sub { font-size: 0.75rem; letter-spacing: 0.06em; }
 .nav-link { font-size: 0.95rem; }
 .nav-link.active { background: none; color: var(--berry); box-shadow: inset 0 -2px 0 var(--berry); border-radius: 0; }
@@ -3195,7 +3195,7 @@ body.person-card-open {
 .search-section { margin-top: 0; padding-top: 48px; }
 
 .search-panel, .candidate-card, .info-card { border-radius: 6px; }
-.search-title { font-size: 1.6rem; color: #17392c; }
+.search-title { font-size: 1.6rem; color: #3a2a24; }
 .filter-label { font-size: 0.88rem; letter-spacing: 0; color: var(--text-dim); }
 .filter-select, .search-input { font-size: 1rem; background-color: #fffdf8; min-height: 46px; }
 .search-icon { display: none; }
@@ -3208,9 +3208,10 @@ body.person-card-open {
 .card-badge.status-elected { background: var(--berry); color: #fff; }
 .card-level, .card-number { font-size: 0.92rem; }
 .info-label-sm { flex: 0 0 2.6em; color: var(--text-muted); font-size: 0.9rem; }
-.btn-line, .btn-line-solid { background: var(--line-green); color: #06210f; }
-.person-card .btn-secondary { color: #17392c; background: transparent; border: 1px solid var(--border-light); }
-.load-more-btn { border-color: #17392c; color: #17392c; }
+.btn-line, .btn-line-solid { background: var(--berry); color: #fff; }
+.btn-line:hover, .btn-line-solid:hover { background: var(--berry-deep); }
+.person-card .btn-secondary { color: #3a2a24; background: transparent; border: 1px solid var(--border-light); }
+.load-more-btn { border-color: #3a2a24; color: #3a2a24; }
 
 .page-header { background: var(--berry-deep); color: #fff; padding: 72px 20px 56px; }
 .page-header .hero-bg { display: none; }
@@ -3218,16 +3219,16 @@ body.person-card-open {
 .page-header p { color: rgba(255, 255, 255, 0.86); }
 .info-section { padding-top: 48px; }
 .info-card h2 { color: var(--berry); font-size: 1.4rem; }
-.info-card h3 { color: #17392c; margin-top: 28px; font-size: 1.15rem; }
+.info-card h3 { color: #3a2a24; margin-top: 28px; font-size: 1.15rem; }
 .info-card .winner-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 20px; padding: 0; }
 .info-card .winner-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
 .info-card .winner-list strong { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; color: var(--text); margin-right: 6px; }
 .info-card .winner-list li::before { content: none; }
 .winner-area { opacity: 1; color: var(--text-dim); }
-.cta-banner { background: #17392c; border: 0; color: #fff; border-radius: 6px; }
+.cta-banner { background: #3a2a24; border: 0; color: #fff; border-radius: 6px; }
 .cta-banner h2 { color: #fff; }
 .cta-banner p { color: rgba(255, 255, 255, 0.84); }
-.footer { background: #0f271e; border: 0; }
+.footer { background: #1f1613; border: 0; }
 .footer .footer-logo { color: #fff; }
 .footer .footer-tagline, .footer .footer-links a, .footer .footer-note { color: rgba(255, 255, 255, 0.76); }
 .footer .footer-links a.active { color: #ecd096; }
@@ -3262,8 +3263,10 @@ body.person-card-open {
 @media (max-width: 560px) { .info-card .winner-list { grid-template-columns: 1fr; } }
 
 .region-index { margin: 40px 0; }
-.region-index h2 { font-family: 'Noto Serif TC', serif; font-size: 1.4rem; color: #17392c; margin-bottom: 16px; }
+.region-index h2 { font-family: 'Noto Serif TC', serif; font-size: 1.4rem; color: #3a2a24; margin-bottom: 16px; }
 .region-index div { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .region-index a { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #fff; border: 1px solid var(--border-light); border-radius: 4px; font-weight: 600; }
 .region-index a:hover { border-color: var(--berry); color: var(--berry); }
 #regions { scroll-margin-top: 80px; padding-bottom: 32px; }
+
+.footer .footer-return-link { color: rgba(255, 255, 255, 0.8); border-color: rgba(255, 255, 255, 0.35); }

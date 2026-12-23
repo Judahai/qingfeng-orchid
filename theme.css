@@ -1,6 +1,7 @@
 /* ===============================================
    慶豐蘭園 — 全站美術樣式
-   墨綠、米白、暗金；照片當主角。
+   深咖啡、酒紅、米白、暗金；照片當主角。
+   刻意不用綠色與藍色，避免與政黨顏色聯想；告別式相關頁面不用紅色。
    放在各頁 <style> 之後載入，移除這個檔案即可還原舊外觀。
    =============================================== */
 :root {
@@ -8,11 +9,12 @@
     --paper-deep: #F1EADC;
     --ink: #22271F;
     --ink-soft: #5B6057;
-    --pine: #17392C;
-    --pine-deep: #0F271E;
+    --cocoa: #3a2a24;
+    --cocoa-deep: #1f1613;
     --brass: #8F6A1E;
     --brass-light: #D9B871;
     --berry: #8C1F35;
+    --berry-deep: #6D1527;
     --rule: #E0D7C5;
     --serif: 'Noto Serif TC', serif;
 
@@ -23,8 +25,8 @@
     --text-light: #746F65;
     --accent-gold: var(--brass);
     --accent-gold-hover: #775716;
-    --primary-green: var(--pine);
-    --primary-green-hover: var(--pine-deep);
+    --primary-green: var(--cocoa);
+    --primary-green-hover: var(--cocoa-deep);
     --primary-red: var(--berry);
     --border: var(--rule);
     --shadow: 0 1px 2px rgba(60, 45, 20, 0.05);
@@ -38,7 +40,7 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 /* ---------- 頁首橫幅（輓聯、賀詞、須知） ---------- */
 .page-header {
     position: relative;
-    background: var(--pine-deep);
+    background: var(--cocoa-deep);
     color: #fff;
     text-align: left;
     padding: 0;
@@ -68,6 +70,7 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
     .page-header .page-header-inner { padding: 56px 20px 48px; }
 }
 .page-funeral { --header-photo: url('images/site/occasion-farewell.jpg'); }
+.page-joy .page-header { background: var(--berry-deep); }
 .page-joy { --header-photo: url('images/site/occasion-opening.jpg'); }
 .page-info { --header-photo: url('images/site/occasion-temple.jpg'); }
 
@@ -95,7 +98,7 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .tool-page .seo-content h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .tool-page .seo-content p { margin: 0; }
 .tool-page .cta-area { border-radius: 4px; margin-top: 64px; padding: 48px 24px; }
-.page-funeral.tool-page .cta-area { background: var(--pine); }
+.page-funeral.tool-page .cta-area { background: var(--cocoa); }
 @media (max-width: 860px) {
     .tool-page .generator-grid, .tool-page .seo-content { grid-template-columns: minmax(0, 1fr); }
     .tool-page .generator-grid { gap: 32px; }
@@ -104,35 +107,35 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 /* ---------- 訂購須知 ---------- */
 .page-info .content { max-width: 760px; padding-top: 56px; }
 .page-info .faq-section { margin-bottom: 52px; }
-.page-info .faq-section h2 { font-size: 1.5rem; color: var(--pine); border-bottom: 1px solid var(--brass); padding-bottom: 12px; }
+.page-info .faq-section h2 { font-size: 1.5rem; color: var(--cocoa); border-bottom: 1px solid var(--brass); padding-bottom: 12px; }
 .page-info .faq-q { font-size: 1.05rem; color: var(--ink); }
 .page-info .faq-a { color: var(--ink-soft); font-size: 1rem; }
 .page-info .highlight-box { background: var(--paper-deep); border: 0; border-radius: 4px; }
-.page-info .footer { background: var(--pine-deep); }
+.page-info .footer { background: var(--cocoa-deep); }
 .page-info .footer a { color: var(--brass-light); }
 
 /* ---------- 線上訂花 ---------- */
-.order-page .hero { background: var(--pine-deep); min-height: 0; padding: 88px 24px 96px; }
+.order-page .hero { background: var(--cocoa-deep); min-height: 0; padding: 88px 24px 96px; }
 .order-page .hero-photo-placeholder {
     background:
-        linear-gradient(180deg, rgba(15, 39, 30, 0.62), rgba(15, 39, 30, 0.88)),
+        linear-gradient(180deg, rgba(31, 22, 19, 0.62), rgba(31, 22, 19, 0.88)),
         url('images/site/hero.jpg') center 34% / cover no-repeat;
 }
 .order-page .hero-badge { background: none; border: 0; padding: 0; color: var(--brass-light); letter-spacing: 0.08em; }
 .order-page .hero h1 { letter-spacing: 0.06em; }
-.order-page .hero-cta { background: var(--brass-light); color: var(--pine-deep); box-shadow: none; }
+.order-page .hero-cta { background: var(--brass-light); color: var(--cocoa-deep); box-shadow: none; }
 .order-page .main-content { margin-top: -40px; position: relative; z-index: 2; }
 .order-page .order-step { background-color: #fff !important; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 20px 50px rgba(60, 45, 20, 0.1); }
-.order-page .step-title { color: var(--pine); }
+.order-page .step-title { color: var(--cocoa); }
 .order-page .scene-card, .order-page .product-card, .order-page .phrase-card { background: #fff; border-width: 1px; border-radius: 6px; box-shadow: none; }
 .order-page .scene-card { padding: 0 0 16px; overflow: hidden; }
-.order-page .scene-card-icon { margin: 0 0 14px; aspect-ratio: 4 / 3; background: var(--pine-deep) center 25% / cover no-repeat; }
+.order-page .scene-card-icon { margin: 0 0 14px; aspect-ratio: 4 / 3; background: var(--cocoa-deep) center 25% / cover no-repeat; }
 .order-page .scene-card-icon svg { display: none; }
 .order-page .scene-card:nth-child(1) .scene-card-icon { background-image: url('images/site/occasion-opening.jpg'); }
 .order-page .scene-card:nth-child(2) .scene-card-icon { background-image: url('images/site/occasion-farewell.jpg'); }
 .order-page .scene-card:nth-child(3) .scene-card-icon { background-image: url('images/site/occasion-elected.jpg'); }
 .order-page .scene-card:nth-child(4) .scene-card-icon { background-image: url('images/site/occasion-temple.jpg'); }
-.order-page .scene-card.selected, .order-page .product-card.selected, .order-page .phrase-card.selected { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine); }
+.order-page .scene-card.selected, .order-page .product-card.selected, .order-page .phrase-card.selected { border-color: var(--cocoa); box-shadow: 0 0 0 2px var(--cocoa); }
 .order-page .scene-card.funeral-variant.selected { background: #fff; }
 .order-page .scene-card.funeral-variant.selected .scene-card-title { color: var(--ink); }
 .order-page .scene-card.funeral-variant.selected .scene-card-desc { color: var(--text-light); }
@@ -140,8 +143,8 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 .order-page .product-name { font-family: var(--serif); font-size: 1.2rem; }
 .order-page .product-price { font-weight: 700; color: var(--brass); font-variant-numeric: tabular-nums; }
 .order-page .tag-btn, .order-page .form-input { background: #fff; border-color: var(--rule); }
-.order-page .tag-btn.selected { background: var(--pine); border-color: var(--pine); }
-.order-page .site-footer { background: var(--pine-deep); color: rgba(255, 255, 255, 0.72); margin-top: 48px; }
+.order-page .tag-btn.selected { background: var(--cocoa); border-color: var(--cocoa); }
+.order-page .site-footer { background: var(--cocoa-deep); color: rgba(255, 255, 255, 0.72); margin-top: 48px; }
 .order-page .site-footer a { color: var(--brass-light) !important; }
 @media (max-width: 600px) {
     .order-page .hero { padding: 60px 20px 72px; }
@@ -151,3 +154,8 @@ a:focus-visible, button:focus-visible, .scene-card:focus-visible { outline: 3px 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* LINE 按鈕：告別式情境用深咖啡，其他用酒紅；文字仍標示 LINE */
+.order-page .btn-line { background: var(--cocoa); color: #fff; }
+.order-page .btn-line:hover { background: var(--cocoa-deep); box-shadow: none; }
+.page-funeral .qf-nav-line { background: var(--cocoa) !important; }

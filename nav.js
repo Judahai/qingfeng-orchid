@@ -71,7 +71,7 @@
         }
         .qf-nav-brand {
             font-family: 'Noto Serif TC', serif;
-            font-size: 1.3rem; font-weight: 700; color: #17392c;
+            font-size: 1.3rem; font-weight: 700; color: #3a2a24;
             text-decoration: none; letter-spacing: 1px;
         }
         .qf-nav-links { display: flex; gap: 8px; align-items: center; }
@@ -83,12 +83,12 @@
             transition: all 0.2s;
         }
         .qf-nav-link svg { display: none; }
-        .qf-nav-link:hover { color: #17392c; background: #f1eadc; }
-        .qf-nav-link.active { color: #17392c; font-weight: 700; box-shadow: inset 0 -2px 0 #8f6a1e; border-radius: 0; }
+        .qf-nav-link:hover { color: #3a2a24; background: #f1eadc; }
+        .qf-nav-link.active { color: #3a2a24; font-weight: 700; box-shadow: inset 0 -2px 0 #8f6a1e; border-radius: 0; }
         .qf-nav-line {
             display: flex; align-items: center; gap: 6px;
             padding: 9px 20px; border-radius: 999px; margin-left: 8px;
-            background: #06C755; color: #06210f;
+            background: #8c1f35; color: #fff;
             text-decoration: none; font-size: 0.9rem; font-weight: 600;
             transition: transform 0.2s;
         }
@@ -113,7 +113,7 @@
             color: #6b675d; text-decoration: none; font-size: 0.72rem; font-weight: 500;
             padding: 4px 0; transition: color 0.2s;
         }
-        .qf-nav-tab.active { color: #17392c; font-weight: 700; }
+        .qf-nav-tab.active { color: #3a2a24; font-weight: 700; }
         .qf-nav-tab.active svg { stroke: #8f6a1e; }
 
         /* ===== 響應式 ===== */

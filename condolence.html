@@ -60,7 +60,7 @@
             --text-mid: #555555;
             --text-light: #999999;
             --accent-gold: #B8860B;
-            --primary-green: #1B4332;
+            --primary-green: #3a2a24;
             --border: #E8E6DF;
             --radius: 12px;
             --radius-lg: 16px;
@@ -150,14 +150,14 @@
 
         .cta-area { text-align: center; margin-top: 50px; padding: 40px; background: var(--primary-green); border-radius: var(--radius-lg); color: #fff; }
         .cta-area h3 { color: #fff; margin-bottom: 10px; }
-        .btn-line { display: inline-flex; align-items: center; justify-content: center; background: #06C755; color: #fff; padding: 14px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
-        .btn-line:hover { background: #05b04b; transform: translateY(-2px); }
+        .btn-line { display: inline-flex; align-items: center; justify-content: center; background: #d9b871; color: #1f1613; padding: 14px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
+        .btn-line:hover { background: #e6c98a; transform: translateY(-2px); }
         .btn-home { display: inline-flex; margin-top: 15px; color: rgba(255,255,255,0.7); text-decoration: none; }
         .btn-home:hover { color: #fff; }
     </style>
     <!-- 引入 html2canvas 用於產圖 -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body class="page-funeral tool-page">
 
@@ -257,14 +257,14 @@
                 <div class="action-buttons" style="margin-top: 20px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
                     <div>
                         <button type="button" class="btn" style="background: #333333; color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onclick="downloadCondolenceCard()">生成高清輓聯圖片</button>
-                        <p style="font-size: 0.8rem; color: #888; margin-top: 8px; margin-bottom: 0;">長按圖片即可儲存至手機</p>
+                        <p style="font-size: 0.8rem; color: #6b675d; margin-top: 8px; margin-bottom: 0;">長按圖片即可儲存至手機</p>
                     </div>
                     <button type="button" class="btn" style="background: white; color: #333; border: 1px solid #ccc; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px;" onclick="copyCardText()">複製純文字</button>
                     <div>
-                        <button type="button" class="btn" style="background: #2c5f8a; color: white; width: 100%; border-radius: 50px; font-size: 1.05rem; padding: 12px;" onclick="downloadWordFile()">下載 Word 檔（標楷體可列印）</button>
-                        <p style="font-size: 0.75rem; color: #999; margin: 4px 0 0;">Word 檔適合電腦開啟列印；手機請直接使用上方圖片功能</p>
+                        <button type="button" class="btn" style="background: #6b5548; color: white; width: 100%; border-radius: 50px; font-size: 1.05rem; padding: 12px;" onclick="downloadWordFile()">下載 Word 檔（標楷體可列印）</button>
+                        <p style="font-size: 0.75rem; color: #6b675d; margin: 4px 0 0;">Word 檔適合電腦開啟列印；手機請直接使用上方圖片功能</p>
                     </div>
-                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;" onclick="shareCardToFamily()">傳給家人確認落款</button>
+                    <button type="button" class="btn" style="background:#3a2a24;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;" onclick="shareCardToFamily()">傳給家人確認落款</button>
                 </div>
             </div>
         </div>
@@ -288,7 +288,7 @@
     </div>
 
     <!-- 引用現有腳本 -->
-    <script src="nav.js?v=4"></script>
+    <script src="nav.js?v=6"></script>
     <script>
         // 渲染導覽列
         if(typeof renderNav === 'function') {

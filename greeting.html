@@ -151,14 +151,14 @@
 
         .cta-area { text-align: center; margin-top: 50px; padding: 40px; background: var(--primary-red); border-radius: var(--radius-lg); color: #fff; }
         .cta-area h3 { color: #fff; margin-bottom: 10px; }
-        .btn-line { display: inline-flex; align-items: center; justify-content: center; background: #06C755; color: #fff; padding: 14px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
-        .btn-line:hover { background: #05b04b; transform: translateY(-2px); }
+        .btn-line { display: inline-flex; align-items: center; justify-content: center; background: #d9b871; color: #1f1613; padding: 14px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
+        .btn-line:hover { background: #e6c98a; transform: translateY(-2px); }
         .btn-home { display: inline-flex; margin-top: 15px; color: rgba(255,255,255,0.7); text-decoration: none; }
         .btn-home:hover { color: #fff; }
     </style>
     <!-- 引入 html2canvas 用於產圖 -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="stylesheet" href="theme.css?v=1">
+    <link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body class="page-joy tool-page">
 
@@ -225,8 +225,8 @@
                 </div>
                 <div class="action-buttons" style="margin-top: 20px; text-align: center;">
                     <button type="button" class="btn" style="background: var(--primary-red); color: white; width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 12px; box-shadow: 0 4px 15px rgba(211,47,47,0.3);" onclick="downloadGreetingCard()">生成高清賀卡圖片</button>
-                    <p style="font-size: 0.8rem; color: #888; margin-top: 8px;">長按圖片即可儲存至手機</p>
-                    <button type="button" class="btn" style="background:#06C755;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;margin-top:10px;" onclick="shareCardToFamily()">傳給家人確認用詞</button>
+                    <p style="font-size: 0.8rem; color: #6b675d; margin-top: 8px;">長按圖片即可儲存至手機</p>
+                    <button type="button" class="btn" style="background:#8c1f35;color:#fff;width:100%;border-radius:50px;font-size:1.05rem;padding:12px;margin-top:10px;" onclick="shareCardToFamily()">傳給家人確認用詞</button>
                 </div>
             </div>
         </div>
@@ -250,7 +250,7 @@
     </div>
 
     <!-- 引用現有腳本 -->
-    <script src="nav.js?v=4"></script>
+    <script src="nav.js?v=6"></script>
     <script>
         if(typeof renderNav === 'function') {
             document.getElementById('nav-placeholder').innerHTML = renderNav();
