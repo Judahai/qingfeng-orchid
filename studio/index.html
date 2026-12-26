@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="攝影棚">
+<meta name="theme-color" content="#123c30">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>蝴蝶蘭攝影棚</title>
+<meta name="claude:search" content="蝴蝶蘭攝影棚：拍一張蝴蝶蘭，自動做出純黑背景、深灰型錄、花朵特寫和陽光背景的照片。按「轉傳」複製照片，到 LINE 貼上。也能把正面、整支、現場三張排成一張看貨圖。Orchid photo studio, product photo background remover.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--leaf:#123c30;--deep:#0b2a21;--line:#2f6152;--ink:#f4faf6;--soft:#b9d3c7;--bloom:#e0157d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--leaf);color:var(--ink);font:17px/1.5 ui-rounded,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:auto;min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+header{padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+h1{font-size:21px;line-height:1.2;margin:0;font-weight:800}
+#home{min-height:44px;padding:4px 12px;font-size:16px}
+#start{flex:1;padding:4px 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+#start h2{margin:0;font-size:28px;line-height:1.25;font-weight:800}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+.kind{display:flex;flex-direction:column;gap:8px;cursor:pointer;border-radius:14px}
+.kind img{width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:14px;display:block;background:var(--deep)}
+.kind b{display:block;font-size:20px;line-height:1.3;font-weight:800}
+.kind span{font-size:16px;line-height:1.45;color:var(--soft)}.kind b{color:var(--ink)}
+.kind:active img{opacity:.85}
+.file:focus-visible+.kind{outline:3px solid #ffd34d;outline-offset:4px}
+main{flex:1;display:grid;grid-template-rows:minmax(300px,1fr) auto}
+#stage{position:relative;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%}
+#loupe{position:absolute;top:10px;width:116px;height:116px;border-radius:50%;border:3px solid var(--bloom);background:#000;pointer-events:none}
+#panel{padding:12px 16px 4px;display:flex;flex-direction:column;gap:10px}
+#ask{margin:0;font-size:25px;line-height:1.25;font-weight:800}
+#ask small{display:block;font-size:17px;line-height:1.5;font-weight:500;color:var(--soft);margin-top:4px}
+#bar{height:8px;border-radius:4px;background:var(--deep);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--bloom);transition:width .3s linear}
+#size{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 18px;font-variant-numeric:tabular-nums}
+#size div{font-size:18px;color:var(--soft);white-space:nowrap}
+#size b{font-size:46px;line-height:1.08;color:var(--ink);font-weight:800;margin:0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--leaf);border-color:var(--ink)}
+button:active,.btn:active{transform:translateY(1px)}
+:focus-visible,input:focus-visible+.btn{outline:3px solid #ffd34d;outline-offset:2px}
+.even{flex-wrap:nowrap;gap:6px}.even button{flex:1 1 auto;padding:8px 6px;font-size:16px;white-space:nowrap}
+#shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:460px}#shots button{flex-direction:column;gap:3px;padding:0 0 4px;min-height:0;border:2px solid transparent;border-radius:9px;font-size:15px;line-height:1.3;overflow:hidden;color:var(--soft);background:transparent}#shots canvas{width:100%;aspect-ratio:4/5;display:block;border-radius:7px;background:var(--deep)}#shots button[aria-pressed=true]{border-color:var(--bloom);color:var(--ink);background:transparent}
+#tip{margin:0;color:#ffd9ea}
+#facts{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px}#facts label{display:flex;align-items:center;gap:6px;font-size:18px;white-space:nowrap}#facts label:first-child{grid-column:1/3}#facts input{padding:6px 10px}#buds,#sunny{white-space:nowrap;padding:8px 10px;font-size:16px}
+footer{display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--leaf)}
+footer .btn,footer button{flex:1;min-height:58px;font-size:18px}
+.go{background:var(--bloom);border-color:var(--bloom);color:#fff}
+.file{position:absolute;opacity:0;width:1px;height:1px}
+input[type=text]{font:inherit;font-size:20px;font-weight:700;width:100%;min-height:46px;border-radius:10px;border:0;padding:6px 12px;background:#fff;color:#10231c}input::placeholder{color:#8fa39a;font-weight:500;font-size:15px}
+dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;height:100%;max-height:100%;margin:0 auto;background:var(--leaf);color:var(--ink)}
+dialog>div{padding:16px;display:grid;gap:14px}dialog h2{margin:0;font-size:23px;line-height:1.25}
+#out-all,#out-all>div{display:grid;gap:10px}#out-all{gap:26px}#out-how{margin:6px 0 0;color:var(--soft)}#line{flex:1 1 auto;text-decoration:none}dialog{overflow:auto}dialog img{max-width:100%;max-height:76vh;margin:0 auto;display:block;border-radius:6px}
+@media(min-width:760px){main{grid-template:1fr/minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}#stage{min-height:340px}#panel{padding:28px 28px 12px}footer{padding-inline:28px}footer .btn,footer button{flex:0 1 240px}.kind img{max-height:56vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>蝴蝶蘭攝影棚</h1><button id="home" hidden>換一種</button></header>
+<section id="start">
+  <h2>要拍什麼？</h2>
+  <div class="kinds">
+    <div><input class="file" id="one" type="file" accept="image/*"><label class="kind" for="one"><img src="home-pot.jpg" alt=""><span><b>拍一張</b>自動出黑鑽、精品、特寫</span></label></div>
+    <div><input class="file" id="three" type="file" accept="image/*" multiple><label class="kind" for="three"><img src="home-three.jpg" alt=""><span><b>三張排成一張</b>正面、整支、現場，給客戶看貨</span></label></div>
+  </div>
+  <p id="warn" hidden></p>
+</section>
+<main hidden>
+  <div id="stage"><canvas id="view" aria-label="修好的照片"></canvas><canvas id="loupe" width="232" height="232" hidden></canvas></div>
+  <section id="panel" aria-live="polite">
+    <p id="ask" hidden></p>
+    <div id="bar" hidden><i></i></div>
+    <div id="size" hidden></div>
+    <div id="shots" hidden></div>
+    <div id="tools" class="row even" hidden></div>
+    <div id="ways" class="row even" hidden></div>
+    <div id="facts" class="row" hidden><label>品種<input id="f-name" type="text" list="names" autocomplete="off" placeholder="不填也可以"></label><button id="sunny" type="button">陽光</button><label>開<input id="f-open" type="text" autocomplete="off">朵</label><label>約<input id="f-qty" type="text" autocomplete="off" inputmode="numeric" placeholder="不填也可以">株</label><datalist id="names"></datalist></div>
+    <div id="views" class="row even" hidden></div>
+    <p id="tip" hidden></p>
+  </section>
+</main>
+<footer hidden>
+  <button id="undo" hidden>復原</button><button id="save" class="go" hidden>轉傳</button><button id="all" hidden>五張都傳</button><button id="done" class="go" hidden>好了</button>
+  <label class="btn" id="again" for="one">再拍一盆</label>
+</footer>
+<input class="file" id="swap" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+<dialog id="out"><div><div><h2 id="out-title" aria-live="polite"></h2><p id="out-how"></p></div><div class="row even"><a class="btn go" id="line" href="https://line.me/R/nv/chat" target="_blank" rel="noopener">打開 LINE</a><button id="out-close">回去</button></div><div id="out-all"></div></div></dialog>
+<script type="module" src="app.js"></script>
+<script type="module" src="three.js"></script>
+</body>
+</html>
